@@ -4,7 +4,7 @@ lexer grammar gLexer;
 package Parse.antlr_build;
 }
 
-// Keywords
+// KEYWORDS
 VAR : 'var';
 FUN : 'fun';
 WHILE : 'while';
@@ -20,7 +20,7 @@ TYPEDEF : 'typedef';
 STRUCT : 'struct';
 UNION : 'union';
 
-// Operators
+// OPERATORS
 LESSTHAN : '<';
 DOUBLEAND : '&&';
 DOUBLEPIPE : '||';
@@ -29,9 +29,9 @@ ADD : '+';
 TILDE : '~';
 EQUALS : '=';
 DOT : '.';
-ARROW : '->';
+ARROW : '=>';
 
-// Punctuators
+// PUNCTUATORS
 LBRACE : '{';
 RBRACE : '}';
 COMMA : ',';
@@ -45,8 +45,15 @@ COLON : ':';
 LBRACKET : '[';
 RBRACKET : ']';
 
-//NUMBERS
-NUMBER : [1-9] [0-9]* ;
+// CONSTANTS
+//decimal
+//octal
+//hexadecimal
+
+// LITERALS
+
+// IDENTIFIERS
+
 
 // Comments and whitespace
 WS : [ \t\r\n]+ -> skip ;
