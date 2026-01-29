@@ -1,63 +1,27 @@
 ################################################################################
-################################################################################
-// Test file for numeric constants
+Input file: ./tests/Custom_Tests/test.g
+12345
+int i = 100;
+const x2 = 10;
+int main() {
 
-// Decimal literals
-0
-1
-5
-42
-1234567890
+}
 
-// Octal literals (starts with 0, digits 0-7)
-07
-012
-0765
-05555
-
-// Hexadecimal literals (starts with 0x or 0X, digits 0-9a-f)
-0x0
-0x1
-0xA
-0xF
-0x10
-0xdead
-0xDEAD
-0XCafe
-
-// Edge cases / tricky cases
-0x0     // hex zero
-0       // decimal zero
-07      // octal 7
-09      // invalid octal (should fail or be decimal, depending on your lexer)
-0xG1    // invalid hex (should fail)
-
-
-./tests/Custom_Tests/test.g
-DEMICAL_LITERAL 0          line=4 col=0
-DEMICAL_LITERAL 1          line=5 col=0
-DEMICAL_LITERAL 5          line=6 col=0
-DEMICAL_LITERAL 42         line=7 col=0
-DEMICAL_LITERAL 1234567890 line=8 col=0
-OCTAL_LITERAL   07         line=11 col=0
-OCTAL_LITERAL   012        line=12 col=0
-OCTAL_LITERAL   0765       line=13 col=0
-OCTAL_LITERAL   05555      line=14 col=0
-HEXADECIMAL_LITERAL 0x0        line=17 col=0
-HEXADECIMAL_LITERAL 0x1        line=18 col=0
-HEXADECIMAL_LITERAL 0xA        line=19 col=0
-HEXADECIMAL_LITERAL 0xF        line=20 col=0
-HEXADECIMAL_LITERAL 0x10       line=21 col=0
-HEXADECIMAL_LITERAL 0xdead     line=22 col=0
-HEXADECIMAL_LITERAL 0xDEAD     line=23 col=0
-HEXADECIMAL_LITERAL 0XCafe     line=24 col=0
-HEXADECIMAL_LITERAL 0x0        line=27 col=0
-DEMICAL_LITERAL 0          line=28 col=0
-OCTAL_LITERAL   07         line=29 col=0
-DEMICAL_LITERAL 0          line=30 col=0
-DEMICAL_LITERAL 9          line=30 col=1
-DEMICAL_LITERAL 0          line=31 col=0
-line 31:1 token recognition error at: 'x'
-line 31:2 token recognition error at: 'G'
-DEMICAL_LITERAL 1          line=31 col=3
+DECIMAL_LITERAL 12345      line=1 col=0
+INT             int        line=2 col=0
+ID              i          line=2 col=4
+ASSIGN          =          line=2 col=6
+DECIMAL_LITERAL 100        line=2 col=8
+SEMICOLON       ;          line=2 col=11
+CONST           const      line=3 col=0
+ID              x2         line=3 col=6
+ASSIGN          =          line=3 col=9
+DECIMAL_LITERAL 10         line=3 col=11
+SEMICOLON       ;          line=3 col=13
+INT             int        line=4 col=0
+ID              main       line=4 col=4
+LPAREN          (          line=4 col=8
+RPAREN          )          line=4 col=9
+LCURLY          {          line=4 col=11
+RCURLY          }          line=6 col=0
 EOF

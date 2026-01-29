@@ -1,29 +1,6 @@
-// Decimal literals
-0
-1
-5
-42
-1234567890
+12345
+int i = 100;
+const x2 = 10;
+int main() {
 
-// Octal literals
-07
-012
-0765
-05555
-
-// Hexadecimal literals 
-0x0
-0x1
-0xA
-0xF
-0x10
-0xdead
-0xDEAD
-0XCafe
-
-// Edge cases
-0x0
-0
-07
-09
-0xG1
+}
