@@ -47,8 +47,13 @@ RBRACKET : ']';
 
 // CONSTANTS
 //decimal
-//octal
+DEMICAL_LITERAL : '0' | [1-9][0-9]*;
+
 //hexadecimal
+HEXADECIMAL_LITERAL : ('0x' | '0X') [0-9a-fA-F]+; //note: solution defines as 'DECIMAL_LITERAL'...why?
+
+//octal
+OCTAL_LITERAL : '0' [0-7]+;
 
 // LITERALS
 

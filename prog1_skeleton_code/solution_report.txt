@@ -1,159 +1,61 @@
 ################################################################################
 ################################################################################
-typedef struct {
-    int id;
-    string name;
-} Student;
+// Test file for numeric constants
 
-fun main() {
-    // Keywords and Identifiers [cite: 7, 8, 11]
-    const var x = 10;
-    const var y = 012;      // Octal [cite: 24]
-    const var z = 0xA;      // Hexadecimal [cite: 25]
-    
-    string message = "Testing Geaux Lexer"; // String literal [cite: 26, 29]
+// Decimal literals
+0
+1
+5
+42
+1234567890
 
-    if (x < y && y || z) { // Operators 
-        x = x * + ~z;      // Complex operator sequence 
-    } else {
-        return;
-    }
+// Octal literals (starts with 0, digits 0-7)
+07
+012
+0765
+05555
 
-    while (x != 0) {
-        break;
-    }
+// Hexadecimal literals (starts with 0x or 0X, digits 0-9a-f)
+0x0
+0x1
+0xA
+0xF
+0x10
+0xdead
+0xDEAD
+0XCafe
 
-    // Punctuators and Struct/Union [cite: 8, 10]
-    Student s;
-    s.id = 1; 
-    
-    // Testing the => operator and miscellaneous punctuators [cite: 9, 10]
-    var result = (x => y);
-    int list[5] = {1, 2, 3, 4, 5}; 
-    
-    void* ptr = &list;
-}
+// Edge cases / tricky cases
+0x0     // hex zero
+0       // decimal zero
+07      // octal 7
+09      // invalid octal (should fail or be decimal, depending on your lexer)
+0xG1    // invalid hex (should fail)
+
 
 ./tests/Custom_Tests/test.g
-TYPEDEF         typedef    line=1 col=0
-STRUCT          struct     line=1 col=8
-LCURLY          {          line=1 col=15
-INT             int        line=2 col=4
-ID              id         line=2 col=8
-SEMICOLON       ;          line=2 col=10
-STRING          string     line=3 col=4
-ID              name       line=3 col=11
-SEMICOLON       ;          line=3 col=15
-RCURLY          }          line=4 col=0
-ID              Student    line=4 col=2
-SEMICOLON       ;          line=4 col=9
-FUN             fun        line=6 col=0
-ID              main       line=6 col=4
-LPAREN          (          line=6 col=8
-RPAREN          )          line=6 col=9
-LCURLY          {          line=6 col=11
-CONST           const      line=8 col=4
-VAR             var        line=8 col=10
-ID              x          line=8 col=14
-ASSIGN          =          line=8 col=16
-DECIMAL_LITERAL 10         line=8 col=18
-SEMICOLON       ;          line=8 col=20
-CONST           const      line=9 col=4
-VAR             var        line=9 col=10
-ID              y          line=9 col=14
-ASSIGN          =          line=9 col=16
-DECIMAL_LITERAL 012        line=9 col=18
-SEMICOLON       ;          line=9 col=21
-CONST           const      line=10 col=4
-VAR             var        line=10 col=10
-ID              z          line=10 col=14
-ASSIGN          =          line=10 col=16
-DECIMAL_LITERAL 0xA        line=10 col=18
-SEMICOLON       ;          line=10 col=21
-STRING          string     line=12 col=4
-ID              message    line=12 col=11
-ASSIGN          =          line=12 col=19
-STRING_LITERAL  Testing Geaux Lexer line=12 col=41
-SEMICOLON       ;          line=12 col=42
-IF              if         line=14 col=4
-LPAREN          (          line=14 col=7
-ID              x          line=14 col=8
-LT              <          line=14 col=10
-ID              y          line=14 col=12
-AND             &&         line=14 col=14
-ID              y          line=14 col=17
-OR              ||         line=14 col=19
-ID              z          line=14 col=22
-RPAREN          )          line=14 col=23
-LCURLY          {          line=14 col=25
-ID              x          line=15 col=8
-ASSIGN          =          line=15 col=10
-ID              x          line=15 col=12
-STAR            *          line=15 col=14
-ADD             +          line=15 col=16
-TILDE           ~          line=15 col=18
-ID              z          line=15 col=19
-SEMICOLON       ;          line=15 col=20
-RCURLY          }          line=16 col=4
-ELSE            else       line=16 col=6
-LCURLY          {          line=16 col=11
-RETURN          return     line=17 col=8
-SEMICOLON       ;          line=17 col=14
-RCURLY          }          line=18 col=4
-WHILE           while      line=20 col=4
-LPAREN          (          line=20 col=10
-ID              x          line=20 col=11
-NOT             !          line=20 col=13
-ASSIGN          =          line=20 col=14
-DECIMAL_LITERAL 0          line=20 col=16
-RPAREN          )          line=20 col=17
-LCURLY          {          line=20 col=19
-BREAK           break      line=21 col=8
-SEMICOLON       ;          line=21 col=13
-RCURLY          }          line=22 col=4
-ID              Student    line=25 col=4
-ID              s          line=25 col=12
-SEMICOLON       ;          line=25 col=13
-ID              s          line=26 col=4
-DOT             .          line=26 col=5
-ID              id         line=26 col=6
-ASSIGN          =          line=26 col=9
-DECIMAL_LITERAL 1          line=26 col=11
-SEMICOLON       ;          line=26 col=12
-VAR             var        line=29 col=4
-ID              result     line=29 col=8
-ASSIGN          =          line=29 col=15
-LPAREN          (          line=29 col=17
-ID              x          line=29 col=18
-ASSIGN          =          line=29 col=20
-line 29:21 token recognition error at: '>'
-ID              y          line=29 col=23
-RPAREN          )          line=29 col=24
-SEMICOLON       ;          line=29 col=25
-INT             int        line=30 col=4
-ID              list       line=30 col=8
-LSQUARE         [          line=30 col=12
-DECIMAL_LITERAL 5          line=30 col=13
-RSQUARE         ]          line=30 col=14
-ASSIGN          =          line=30 col=16
-LCURLY          {          line=30 col=18
-DECIMAL_LITERAL 1          line=30 col=19
-COMMA           ,          line=30 col=20
-DECIMAL_LITERAL 2          line=30 col=22
-COMMA           ,          line=30 col=23
-DECIMAL_LITERAL 3          line=30 col=25
-COMMA           ,          line=30 col=26
-DECIMAL_LITERAL 4          line=30 col=28
-COMMA           ,          line=30 col=29
-DECIMAL_LITERAL 5          line=30 col=31
-RCURLY          }          line=30 col=32
-SEMICOLON       ;          line=30 col=33
-VOID            void       line=32 col=4
-STAR            *          line=32 col=8
-ID              ptr        line=32 col=10
-ASSIGN          =          line=32 col=14
-BITWISEAND      &          line=32 col=16
-ID              list       line=32 col=17
-SEMICOLON       ;          line=32 col=21
-RCURLY          }          line=33 col=0
+DECIMAL_LITERAL 0          line=4 col=0
+DECIMAL_LITERAL 1          line=5 col=0
+DECIMAL_LITERAL 5          line=6 col=0
+DECIMAL_LITERAL 42         line=7 col=0
+DECIMAL_LITERAL 1234567890 line=8 col=0
+DECIMAL_LITERAL 07         line=11 col=0
+DECIMAL_LITERAL 012        line=12 col=0
+DECIMAL_LITERAL 0765       line=13 col=0
+DECIMAL_LITERAL 05555      line=14 col=0
+DECIMAL_LITERAL 0x0        line=17 col=0
+DECIMAL_LITERAL 0x1        line=18 col=0
+DECIMAL_LITERAL 0xA        line=19 col=0
+DECIMAL_LITERAL 0xF        line=20 col=0
+DECIMAL_LITERAL 0x10       line=21 col=0
+DECIMAL_LITERAL 0xdead     line=22 col=0
+DECIMAL_LITERAL 0xDEAD     line=23 col=0
+DECIMAL_LITERAL 0XCafe     line=24 col=0
+DECIMAL_LITERAL 0x0        line=27 col=0
+DECIMAL_LITERAL 0          line=28 col=0
+DECIMAL_LITERAL 07         line=29 col=0
+DECIMAL_LITERAL 0          line=30 col=0
+DECIMAL_LITERAL 9          line=30 col=1
+DECIMAL_LITERAL 0          line=31 col=0
+ID              xG1        line=31 col=1
 EOF

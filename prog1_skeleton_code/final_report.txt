@@ -236,3 +236,337 @@ Binary files report.txt and solution_report.txt differ
 +SEMICOLON       ;          line=32 col=21
 +RCURLY          }          line=33 col=0
  EOF
+--- report.txt	2026-01-29 14:02:02.755214100 -0600
++++ solution_report.txt	2026-01-29 14:02:03.117345100 -0600
+@@ -4,11 +4,8 @@
+ 
+ ./tests/Custom_Tests/test.g
+ INT             int        line=1 col=0
+-line 1:4 token recognition error at: 'te'
+-line 1:6 token recognition error at: 'sts'
+-EQUALS          =          line=1 col=10
+-line 1:12 token recognition error at: '2'
+-line 1:13 token recognition error at: '0'
+-line 1:14 token recognition error at: '0'
++ID              tests      line=1 col=4
++ASSIGN          =          line=1 col=10
++DECIMAL_LITERAL 200        line=1 col=12
+ SEMICOLON       ;          line=1 col=15
+ EOF
+--- report.txt	2026-01-29 14:08:26.982231500 -0600
++++ solution_report.txt	2026-01-29 14:08:27.523831700 -0600
+@@ -3,5 +3,5 @@
+ 9
+ 
+ ./tests/Custom_Tests/test.g
+-line 1:0 token recognition error at: '9'
++DECIMAL_LITERAL 9          line=1 col=0
+ EOF
+--- report.txt	2026-01-29 14:19:24.196348100 -0600
++++ solution_report.txt	2026-01-29 14:19:25.131977000 -0600
+@@ -3,5 +3,7 @@
+ 23452359.9436
+ 
+ ./tests/Custom_Tests/test.g
+-NUMBER          23452359.9436 line=1 col=0
++DECIMAL_LITERAL 23452359   line=1 col=0
++DOT             .          line=1 col=8
++DECIMAL_LITERAL 9436       line=1 col=9
+ EOF
+--- report.txt	2026-01-29 14:20:57.290071100 -0600
++++ solution_report.txt	2026-01-29 14:20:57.738804300 -0600
+@@ -3,17 +3,7 @@
+ 23452359.9436
+ 
+ ./tests/Custom_Tests/test.g
+-DEMICAL_LITERAL 2          line=1 col=0
+-DEMICAL_LITERAL 3          line=1 col=1
+-DEMICAL_LITERAL 4          line=1 col=2
+-DEMICAL_LITERAL 5          line=1 col=3
+-DEMICAL_LITERAL 2          line=1 col=4
+-DEMICAL_LITERAL 3          line=1 col=5
+-DEMICAL_LITERAL 5          line=1 col=6
+-DEMICAL_LITERAL 9          line=1 col=7
++DECIMAL_LITERAL 23452359   line=1 col=0
+ DOT             .          line=1 col=8
+-DEMICAL_LITERAL 9          line=1 col=9
+-DEMICAL_LITERAL 4          line=1 col=10
+-DEMICAL_LITERAL 3          line=1 col=11
+-DEMICAL_LITERAL 6          line=1 col=12
++DECIMAL_LITERAL 9436       line=1 col=9
+ EOF
+--- report.txt	2026-01-29 14:21:09.547062900 -0600
++++ solution_report.txt	2026-01-29 14:21:10.166079000 -0600
+@@ -3,8 +3,7 @@
+ 23452359.9436
+ 
+ ./tests/Custom_Tests/test.g
+-warning(146): gLexer.g4:49:0: non-fragment lexer rule DEMICAL_LITERAL can match the empty string
+-DEMICAL_LITERAL 23452359   line=1 col=0
++DECIMAL_LITERAL 23452359   line=1 col=0
+ DOT             .          line=1 col=8
+-DEMICAL_LITERAL 9436       line=1 col=9
++DECIMAL_LITERAL 9436       line=1 col=9
+ EOF
+--- report.txt	2026-01-29 14:34:21.537725300 -0600
++++ solution_report.txt	2026-01-29 14:34:22.527212200 -0600
+@@ -3,8 +3,6 @@
+ 0x4fH8b
+ 
+ ./tests/Custom_Tests/test.g
+-HEXADECIMAL_LITERAL 0x4f       line=1 col=0
+-line 1:4 token recognition error at: 'H'
+-DEMICAL_LITERAL 8          line=1 col=5
+-line 1:6 token recognition error at: 'b'
++DECIMAL_LITERAL 0x4f       line=1 col=0
++ID              H8b        line=1 col=4
+ EOF
+--- report.txt	2026-01-29 14:35:28.191640300 -0600
++++ solution_report.txt	2026-01-29 14:35:29.232679800 -0600
+@@ -3,5 +3,5 @@
+ 0xa9b8fe9
+ 
+ ./tests/Custom_Tests/test.g
+-HEXADECIMAL_LITERAL 0xa9b8fe9  line=1 col=0
++DECIMAL_LITERAL 0xa9b8fe9  line=1 col=0
+ EOF
+--- report.txt	2026-01-29 14:43:18.639300300 -0600
++++ solution_report.txt	2026-01-29 14:43:19.644600500 -0600
+@@ -34,34 +34,28 @@
+ 
+ 
+ ./tests/Custom_Tests/test.g
+-DEMICAL_LITERAL 0          line=4 col=0
+-DEMICAL_LITERAL 1          line=5 col=0
+-DEMICAL_LITERAL 5          line=6 col=0
+-DEMICAL_LITERAL 42         line=7 col=0
+-DEMICAL_LITERAL 1234567890 line=8 col=0
+-OCTAL_LITERAL   07         line=11 col=0
+-OCTAL_LITERAL   012        line=12 col=0
+-OCTAL_LITERAL   0765       line=13 col=0
+-OCTAL_LITERAL   05555      line=14 col=0
+-HEXADECIMAL_LITERAL 0x0        line=17 col=0
+-HEXADECIMAL_LITERAL 0x1        line=18 col=0
+-HEXADECIMAL_LITERAL 0xA        line=19 col=0
+-HEXADECIMAL_LITERAL 0xF        line=20 col=0
+-HEXADECIMAL_LITERAL 0x10       line=21 col=0
+-HEXADECIMAL_LITERAL 0xdead     line=22 col=0
+-HEXADECIMAL_LITERAL 0xDEAD     line=23 col=0
+-DEMICAL_LITERAL 0          line=24 col=0
+-line 24:1 token recognition error at: 'X'
+-line 24:2 token recognition error at: 'C'
+-line 24:3 token recognition error at: 'a'
+-line 24:4 token recognition error at: 'fe'
+-HEXADECIMAL_LITERAL 0x0        line=27 col=0
+-DEMICAL_LITERAL 0          line=28 col=0
+-OCTAL_LITERAL   07         line=29 col=0
+-DEMICAL_LITERAL 0          line=30 col=0
+-DEMICAL_LITERAL 9          line=30 col=1
+-DEMICAL_LITERAL 0          line=31 col=0
+-line 31:1 token recognition error at: 'x'
+-line 31:2 token recognition error at: 'G'
+-DEMICAL_LITERAL 1          line=31 col=3
++DECIMAL_LITERAL 0          line=4 col=0
++DECIMAL_LITERAL 1          line=5 col=0
++DECIMAL_LITERAL 5          line=6 col=0
++DECIMAL_LITERAL 42         line=7 col=0
++DECIMAL_LITERAL 1234567890 line=8 col=0
++DECIMAL_LITERAL 07         line=11 col=0
++DECIMAL_LITERAL 012        line=12 col=0
++DECIMAL_LITERAL 0765       line=13 col=0
++DECIMAL_LITERAL 05555      line=14 col=0
++DECIMAL_LITERAL 0x0        line=17 col=0
++DECIMAL_LITERAL 0x1        line=18 col=0
++DECIMAL_LITERAL 0xA        line=19 col=0
++DECIMAL_LITERAL 0xF        line=20 col=0
++DECIMAL_LITERAL 0x10       line=21 col=0
++DECIMAL_LITERAL 0xdead     line=22 col=0
++DECIMAL_LITERAL 0xDEAD     line=23 col=0
++DECIMAL_LITERAL 0XCafe     line=24 col=0
++DECIMAL_LITERAL 0x0        line=27 col=0
++DECIMAL_LITERAL 0          line=28 col=0
++DECIMAL_LITERAL 07         line=29 col=0
++DECIMAL_LITERAL 0          line=30 col=0
++DECIMAL_LITERAL 9          line=30 col=1
++DECIMAL_LITERAL 0          line=31 col=0
++ID              xG1        line=31 col=1
+ EOF
+--- report.txt	2026-01-29 14:55:58.701424600 -0600
++++ solution_report.txt	2026-01-29 14:55:58.999488500 -0600
+@@ -34,34 +34,28 @@
+ 
+ 
+ ./tests/Custom_Tests/test.g
+-DEMICAL_LITERAL 0          line=4 col=0
+-DEMICAL_LITERAL 1          line=5 col=0
+-DEMICAL_LITERAL 5          line=6 col=0
+-DEMICAL_LITERAL 42         line=7 col=0
+-DEMICAL_LITERAL 1234567890 line=8 col=0
+-OCTAL_LITERAL   07         line=11 col=0
+-OCTAL_LITERAL   012        line=12 col=0
+-OCTAL_LITERAL   0765       line=13 col=0
+-OCTAL_LITERAL   05555      line=14 col=0
+-HEXADECIMAL_LITERAL 0x0        line=17 col=0
+-HEXADECIMAL_LITERAL 0x1        line=18 col=0
+-HEXADECIMAL_LITERAL 0xA        line=19 col=0
+-HEXADECIMAL_LITERAL 0xF        line=20 col=0
+-HEXADECIMAL_LITERAL 0x10       line=21 col=0
+-HEXADECIMAL_LITERAL 0xdead     line=22 col=0
+-HEXADECIMAL_LITERAL 0xDEAD     line=23 col=0
+-DEMICAL_LITERAL 0          line=24 col=0
+-line 24:1 token recognition error at: 'X'
+-line 24:2 token recognition error at: 'C'
+-line 24:3 token recognition error at: 'a'
+-line 24:4 token recognition error at: 'fe'
+-HEXADECIMAL_LITERAL 0x0        line=27 col=0
+-DEMICAL_LITERAL 0          line=28 col=0
+-OCTAL_LITERAL   07         line=29 col=0
+-DEMICAL_LITERAL 0          line=30 col=0
+-DEMICAL_LITERAL 9          line=30 col=1
+-DEMICAL_LITERAL 0          line=31 col=0
+-line 31:1 token recognition error at: 'x'
+-line 31:2 token recognition error at: 'G'
+-DEMICAL_LITERAL 1          line=31 col=3
++DECIMAL_LITERAL 0          line=4 col=0
++DECIMAL_LITERAL 1          line=5 col=0
++DECIMAL_LITERAL 5          line=6 col=0
++DECIMAL_LITERAL 42         line=7 col=0
++DECIMAL_LITERAL 1234567890 line=8 col=0
++DECIMAL_LITERAL 07         line=11 col=0
++DECIMAL_LITERAL 012        line=12 col=0
++DECIMAL_LITERAL 0765       line=13 col=0
++DECIMAL_LITERAL 05555      line=14 col=0
++DECIMAL_LITERAL 0x0        line=17 col=0
++DECIMAL_LITERAL 0x1        line=18 col=0
++DECIMAL_LITERAL 0xA        line=19 col=0
++DECIMAL_LITERAL 0xF        line=20 col=0
++DECIMAL_LITERAL 0x10       line=21 col=0
++DECIMAL_LITERAL 0xdead     line=22 col=0
++DECIMAL_LITERAL 0xDEAD     line=23 col=0
++DECIMAL_LITERAL 0XCafe     line=24 col=0
++DECIMAL_LITERAL 0x0        line=27 col=0
++DECIMAL_LITERAL 0          line=28 col=0
++DECIMAL_LITERAL 07         line=29 col=0
++DECIMAL_LITERAL 0          line=30 col=0
++DECIMAL_LITERAL 9          line=30 col=1
++DECIMAL_LITERAL 0          line=31 col=0
++ID              xG1        line=31 col=1
+ EOF
+--- report.txt	2026-01-29 14:56:34.782772900 -0600
++++ solution_report.txt	2026-01-29 14:56:35.035704700 -0600
+@@ -34,34 +34,28 @@
+ 
+ 
+ ./tests/Custom_Tests/test.g
+-DEMICAL_LITERAL 0          line=4 col=0
+-DEMICAL_LITERAL 1          line=5 col=0
+-DEMICAL_LITERAL 5          line=6 col=0
+-DEMICAL_LITERAL 42         line=7 col=0
+-DEMICAL_LITERAL 1234567890 line=8 col=0
+-OCTAL_LITERAL   07         line=11 col=0
+-OCTAL_LITERAL   012        line=12 col=0
+-OCTAL_LITERAL   0765       line=13 col=0
+-OCTAL_LITERAL   05555      line=14 col=0
+-HEXADECIMAL_LITERAL 0x0        line=17 col=0
+-HEXADECIMAL_LITERAL 0x1        line=18 col=0
+-HEXADECIMAL_LITERAL 0xA        line=19 col=0
+-HEXADECIMAL_LITERAL 0xF        line=20 col=0
+-HEXADECIMAL_LITERAL 0x10       line=21 col=0
+-HEXADECIMAL_LITERAL 0xdead     line=22 col=0
+-HEXADECIMAL_LITERAL 0xDEAD     line=23 col=0
+-DEMICAL_LITERAL 0          line=24 col=0
+-line 24:1 token recognition error at: 'X'
+-line 24:2 token recognition error at: 'C'
+-line 24:3 token recognition error at: 'a'
+-line 24:4 token recognition error at: 'fe'
+-HEXADECIMAL_LITERAL 0x0        line=27 col=0
+-DEMICAL_LITERAL 0          line=28 col=0
+-OCTAL_LITERAL   07         line=29 col=0
+-DEMICAL_LITERAL 0          line=30 col=0
+-DEMICAL_LITERAL 9          line=30 col=1
+-DEMICAL_LITERAL 0          line=31 col=0
+-line 31:1 token recognition error at: 'x'
+-line 31:2 token recognition error at: 'G'
+-DEMICAL_LITERAL 1          line=31 col=3
++DECIMAL_LITERAL 0          line=4 col=0
++DECIMAL_LITERAL 1          line=5 col=0
++DECIMAL_LITERAL 5          line=6 col=0
++DECIMAL_LITERAL 42         line=7 col=0
++DECIMAL_LITERAL 1234567890 line=8 col=0
++DECIMAL_LITERAL 07         line=11 col=0
++DECIMAL_LITERAL 012        line=12 col=0
++DECIMAL_LITERAL 0765       line=13 col=0
++DECIMAL_LITERAL 05555      line=14 col=0
++DECIMAL_LITERAL 0x0        line=17 col=0
++DECIMAL_LITERAL 0x1        line=18 col=0
++DECIMAL_LITERAL 0xA        line=19 col=0
++DECIMAL_LITERAL 0xF        line=20 col=0
++DECIMAL_LITERAL 0x10       line=21 col=0
++DECIMAL_LITERAL 0xdead     line=22 col=0
++DECIMAL_LITERAL 0xDEAD     line=23 col=0
++DECIMAL_LITERAL 0XCafe     line=24 col=0
++DECIMAL_LITERAL 0x0        line=27 col=0
++DECIMAL_LITERAL 0          line=28 col=0
++DECIMAL_LITERAL 07         line=29 col=0
++DECIMAL_LITERAL 0          line=30 col=0
++DECIMAL_LITERAL 9          line=30 col=1
++DECIMAL_LITERAL 0          line=31 col=0
++ID              xG1        line=31 col=1
+ EOF
+--- report.txt	2026-01-29 14:57:58.294049300 -0600
++++ solution_report.txt	2026-01-29 14:57:58.571265000 -0600
+@@ -34,30 +34,28 @@
+ 
+ 
+ ./tests/Custom_Tests/test.g
+-DEMICAL_LITERAL 0          line=4 col=0
+-DEMICAL_LITERAL 1          line=5 col=0
+-DEMICAL_LITERAL 5          line=6 col=0
+-DEMICAL_LITERAL 42         line=7 col=0
+-DEMICAL_LITERAL 1234567890 line=8 col=0
+-OCTAL_LITERAL   07         line=11 col=0
+-OCTAL_LITERAL   012        line=12 col=0
+-OCTAL_LITERAL   0765       line=13 col=0
+-OCTAL_LITERAL   05555      line=14 col=0
+-HEXADECIMAL_LITERAL 0x0        line=17 col=0
+-HEXADECIMAL_LITERAL 0x1        line=18 col=0
+-HEXADECIMAL_LITERAL 0xA        line=19 col=0
+-HEXADECIMAL_LITERAL 0xF        line=20 col=0
+-HEXADECIMAL_LITERAL 0x10       line=21 col=0
+-HEXADECIMAL_LITERAL 0xdead     line=22 col=0
+-HEXADECIMAL_LITERAL 0xDEAD     line=23 col=0
+-HEXADECIMAL_LITERAL 0XCafe     line=24 col=0
+-HEXADECIMAL_LITERAL 0x0        line=27 col=0
+-DEMICAL_LITERAL 0          line=28 col=0
+-OCTAL_LITERAL   07         line=29 col=0
+-DEMICAL_LITERAL 0          line=30 col=0
+-DEMICAL_LITERAL 9          line=30 col=1
+-DEMICAL_LITERAL 0          line=31 col=0
+-line 31:1 token recognition error at: 'x'
+-line 31:2 token recognition error at: 'G'
+-DEMICAL_LITERAL 1          line=31 col=3
++DECIMAL_LITERAL 0          line=4 col=0
++DECIMAL_LITERAL 1          line=5 col=0
++DECIMAL_LITERAL 5          line=6 col=0
++DECIMAL_LITERAL 42         line=7 col=0
++DECIMAL_LITERAL 1234567890 line=8 col=0
++DECIMAL_LITERAL 07         line=11 col=0
++DECIMAL_LITERAL 012        line=12 col=0
++DECIMAL_LITERAL 0765       line=13 col=0
++DECIMAL_LITERAL 05555      line=14 col=0
++DECIMAL_LITERAL 0x0        line=17 col=0
++DECIMAL_LITERAL 0x1        line=18 col=0
++DECIMAL_LITERAL 0xA        line=19 col=0
++DECIMAL_LITERAL 0xF        line=20 col=0
++DECIMAL_LITERAL 0x10       line=21 col=0
++DECIMAL_LITERAL 0xdead     line=22 col=0
++DECIMAL_LITERAL 0xDEAD     line=23 col=0
++DECIMAL_LITERAL 0XCafe     line=24 col=0
++DECIMAL_LITERAL 0x0        line=27 col=0
++DECIMAL_LITERAL 0          line=28 col=0
++DECIMAL_LITERAL 07         line=29 col=0
++DECIMAL_LITERAL 0          line=30 col=0
++DECIMAL_LITERAL 9          line=30 col=1
++DECIMAL_LITERAL 0          line=31 col=0
++ID              xG1        line=31 col=1
+ EOF
