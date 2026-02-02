@@ -70,13 +70,10 @@ ID : (LETTER | '_') (LETTER | DIGIT | '_')* ;
 STRING_LITERAL
     : '"'               // Match opening double-quote
       (~["\r\n])*       // Match content inside (no quotes, no newlines)
-      '"'               // Match closing double-quote
-      // Remove quotes from string
-      {
-          setText(getText().substring(1, getText().length() - 1));
-      }
+      '"'               // Match closing double-quotes
     ;
 
 // Comments and whitespace
 WS : [ \t\r\n]+ -> skip ;
 COMMENT : '//' ~[\r\n]* -> skip ;
+

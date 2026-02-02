@@ -8,3 +8,34 @@
 +STRING_LITERAL  I am a string. line=17 col=33
  SEMICOLON       ;          line=17 col=34
  EOF
+Binary files report.txt and solution_report.txt differ
+--- report.txt	2026-02-02 16:40:27.293503900 -0600
++++ solution_report.txt	2026-02-02 16:40:27.557106700 -0600
+@@ -65,6 +65,6 @@
+ STRING          string     line=17 col=0
+ ID              myString   line=17 col=7
+ ASSIGN          =          line=17 col=16
+-STRING_LITERAL  I am a string. line=17 col=18
++STRING_LITERAL  I am a string. line=17 col=33
+ SEMICOLON       ;          line=17 col=34
+ EOF
+--- report.txt	2026-02-02 16:40:45.514811700 -0600
++++ solution_report.txt	2026-02-02 16:40:45.810456000 -0600
+@@ -65,6 +65,6 @@
+ STRING          string     line=17 col=0
+ ID              myString   line=17 col=7
+ ASSIGN          =          line=17 col=16
+-STRING_LITERAL  I am a string. line=17 col=18
++STRING_LITERAL  I am a string. line=17 col=33
+ SEMICOLON       ;          line=17 col=34
+ EOF
+--- report.txt	2026-02-02 16:41:05.491399000 -0600
++++ solution_report.txt	2026-02-02 16:41:05.887196200 -0600
+@@ -65,6 +65,6 @@
+ STRING          string     line=17 col=0
+ ID              myString   line=17 col=7
+ ASSIGN          =          line=17 col=16
+-STRING_LITERAL  "I am a string." line=17 col=18
++STRING_LITERAL  I am a string. line=17 col=33
+ SEMICOLON       ;          line=17 col=34
+ EOF
