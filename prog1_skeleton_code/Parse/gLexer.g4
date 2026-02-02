@@ -4,6 +4,11 @@ lexer grammar gLexer;
 package Parse.antlr_build;
 }
 
+@members {
+    StringBuilder sb = new StringBuilder();
+}
+
+
 // KEYWORDS
 VAR : 'var';
 FUN : 'fun';
@@ -60,6 +65,17 @@ fragment HEXADECIMAL_LITERAL : '0' [xX] [0-9a-fA-F]+ ;
 fragment LETTER : [a-zA-Z];
 DIGIT : [0-9];
 ID : (LETTER | '_') (LETTER | DIGIT | '_')* ;
+
+// STRINGS
+STRING_LITERAL
+    : '"'               // Match opening double-quote
+      (~["\r\n])*       // Match content inside (no quotes, no newlines)
+      '"'               // Match closing double-quote
+      // Remove quotes from string
+      {
+          setText(getText().substring(1, getText().length() - 1));
+      }
+    ;
 
 // Comments and whitespace
 WS : [ \t\r\n]+ -> skip ;

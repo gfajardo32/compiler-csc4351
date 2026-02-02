@@ -1,16 +1,10 @@
---- report.txt	2026-02-02 15:49:52.011604400 -0600
-+++ solution_report.txt	2026-02-02 15:49:52.306664900 -0600
-@@ -64,12 +64,6 @@
+--- report.txt	2026-02-02 16:20:23.055004100 -0600
++++ solution_report.txt	2026-02-02 16:20:23.315110700 -0600
+@@ -64,6 +64,6 @@
  STRING          string     line=17 col=0
  ID              myString   line=17 col=7
  ASSIGN          =          line=17 col=16
--line 17:18 token recognition error at: '"'
--ID              I          line=17 col=19
--ID              am         line=17 col=21
--ID              a          line=17 col=24
--STRING          string     line=17 col=26
--DOT             .          line=17 col=32
--line 17:33 token recognition error at: '"'
+-STRING_LITERAL  I am a string. line=17 col=18
 +STRING_LITERAL  I am a string. line=17 col=33
  SEMICOLON       ;          line=17 col=34
  EOF
