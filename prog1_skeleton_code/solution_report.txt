@@ -1,27 +1,69 @@
 ################################################################################
 Input file: ./tests/Custom_Tests/test.g
-12345
-int i = 100;
-const x2 = 10;
-int main() {
+// Keywords Test
+var fun while const void return if else break int typedef struct union
 
-}
+// Integer Constants (No suffixes allowed)
+0 42 0755 0xABC123 0 123456789
 
-DECIMAL_LITERAL 12345      line=1 col=0
-INT             int        line=2 col=0
-ID              i          line=2 col=4
-ASSIGN          =          line=2 col=6
-DECIMAL_LITERAL 100        line=2 col=8
-SEMICOLON       ;          line=2 col=11
-CONST           const      line=3 col=0
-ID              x2         line=3 col=6
-ASSIGN          =          line=3 col=9
-DECIMAL_LITERAL 10         line=3 col=11
-SEMICOLON       ;          line=3 col=13
-INT             int        line=4 col=0
-ID              main       line=4 col=4
-LPAREN          (          line=4 col=8
-RPAREN          )          line=4 col=9
-LCURLY          {          line=4 col=11
-RCURLY          }          line=6 col=0
+// Identifier Test (Following C89 spec)
+myVariable _hidden_count var2 structure_123
+
+// Operators Test
+< && || * + ~ =>
+
+// Punctuators Test
+{ } ( ) & | ! ~ ; : [ ]
+
+// Strings Test
+string myString = "I am a string.";
+
+VAR             var        line=2 col=0
+FUN             fun        line=2 col=4
+WHILE           while      line=2 col=8
+CONST           const      line=2 col=14
+VOID            void       line=2 col=20
+RETURN          return     line=2 col=25
+IF              if         line=2 col=32
+ELSE            else       line=2 col=35
+BREAK           break      line=2 col=40
+INT             int        line=2 col=46
+TYPEDEF         typedef    line=2 col=50
+STRUCT          struct     line=2 col=58
+UNION           union      line=2 col=65
+DECIMAL_LITERAL 0          line=5 col=0
+DECIMAL_LITERAL 42         line=5 col=2
+DECIMAL_LITERAL 0755       line=5 col=5
+DECIMAL_LITERAL 0xABC123   line=5 col=10
+DECIMAL_LITERAL 0          line=5 col=19
+DECIMAL_LITERAL 123456789  line=5 col=21
+ID              myVariable line=8 col=0
+ID              _hidden_count line=8 col=11
+ID              var2       line=8 col=25
+ID              structure_123 line=8 col=30
+LT              <          line=11 col=0
+AND             &&         line=11 col=2
+OR              ||         line=11 col=5
+STAR            *          line=11 col=8
+ADD             +          line=11 col=10
+TILDE           ~          line=11 col=12
+ASSIGN          =          line=11 col=14
+line 11:15 token recognition error at: '>'
+LCURLY          {          line=14 col=0
+RCURLY          }          line=14 col=2
+LPAREN          (          line=14 col=4
+RPAREN          )          line=14 col=6
+BITWISEAND      &          line=14 col=8
+BITWISEOR       |          line=14 col=10
+NOT             !          line=14 col=12
+TILDE           ~          line=14 col=14
+SEMICOLON       ;          line=14 col=16
+COLON           :          line=14 col=18
+LSQUARE         [          line=14 col=20
+RSQUARE         ]          line=14 col=22
+STRING          string     line=17 col=0
+ID              myString   line=17 col=7
+ASSIGN          =          line=17 col=16
+STRING_LITERAL  I am a string. line=17 col=33
+SEMICOLON       ;          line=17 col=34
 EOF

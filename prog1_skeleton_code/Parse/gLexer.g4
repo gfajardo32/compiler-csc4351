@@ -21,15 +21,15 @@ STRUCT : 'struct';
 UNION : 'union';
 
 // OPERATORS
-LESSTHAN : '<';
-DOUBLEAND : '&&';
-DOUBLEPIPE : '||';
-MUL : '*';
+LT : '<';
+AND : '&&';
+OR : '||';
+STAR : '*';
 ADD : '+';
 TILDE : '~';
 ASSIGN : '=';
 DOT : '.';
-ARROW : '=>';
+//ARROW : '=>';
 
 // PUNCTUATORS
 LCURLY : '{';
@@ -37,23 +37,24 @@ RCURLY : '}';
 COMMA : ',';
 LPAREN : '(';
 RPAREN : ')';
-AND : '&';
-PIPE : '|';
+BITWISEAND : '&';
+BITWISEOR : '|';
 NOT : '!';
 SEMICOLON : ';';
 COLON : ':';
-LBRACKET : '[';
-RBRACKET : ']';
+LSQUARE : '[';
+RSQUARE : ']';
 
 // CONSTANTS
-//decimal
-DECIMAL_LITERAL : '0' | [1-9][0-9]*;
+DECIMAL_LITERAL
+    : DECIMAL
+    | OCTAL_LITERAL
+    | HEXADECIMAL_LITERAL
+    ;
 
-//hexadecimal
-HEXADECIMAL_LITERAL : ('0x' | '0X') [0-9a-fA-F]+; //note: solution defines as 'DECIMAL_LITERAL'...why?
-
-//octal
-OCTAL_LITERAL : '0' [0-7]+;
+fragment DECIMAL     : '0' | [1-9][0-9]* ;
+fragment OCTAL_LITERAL       : '0' [0-7]+ ;
+fragment HEXADECIMAL_LITERAL : '0' [xX] [0-9a-fA-F]+ ;
 
 // IDENTIFIERS
 fragment LETTER : [a-zA-Z];
