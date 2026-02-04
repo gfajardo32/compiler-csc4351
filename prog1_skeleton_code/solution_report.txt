@@ -16,7 +16,10 @@ myVariable _hidden_count var2 structure_123
 { } ( ) & | ! ~ ; : [ ]
 
 // Strings Test
-string myString = "I am a string.";
+string myString = "Hello\nWorld!";
+string myString1 = "Hello\tWorld!";
+string myString2 = "Hello\World!";
+string myString3 = "Hello\\nWorld!";
 
 ./tests/Custom_Tests/test.g
 VAR             var        line=2 col=0
@@ -65,6 +68,22 @@ RSQUARE         ]          line=14 col=22
 STRING          string     line=17 col=0
 ID              myString   line=17 col=7
 ASSIGN          =          line=17 col=16
-STRING_LITERAL  I am a string. line=17 col=33
-SEMICOLON       ;          line=17 col=34
+STRING_LITERAL  Hello
+World! line=17 col=32
+SEMICOLON       ;          line=17 col=33
+STRING          string     line=18 col=0
+ID              myString1  line=18 col=7
+ASSIGN          =          line=18 col=17
+STRING_LITERAL  Hello	World! line=18 col=33
+SEMICOLON       ;          line=18 col=34
+STRING          string     line=19 col=0
+ID              myString2  line=19 col=7
+ASSIGN          =          line=19 col=17
+STRING_LITERAL  Hello\World! line=19 col=32
+SEMICOLON       ;          line=19 col=33
+STRING          string     line=20 col=0
+ID              myString3  line=20 col=7
+ASSIGN          =          line=20 col=17
+STRING_LITERAL  Hello\nWorld! line=20 col=34
+SEMICOLON       ;          line=20 col=35
 EOF

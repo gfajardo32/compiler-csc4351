@@ -34,7 +34,7 @@ ADD : '+';
 TILDE : '~';
 ASSIGN : '=';
 DOT : '.';
-//ARROW : '=>';
+ARROW : '->';
 
 // PUNCTUATORS
 LCURLY : '{';
@@ -68,10 +68,11 @@ ID : (LETTER | '_') (LETTER | DIGIT | '_')* ;
 
 // STRINGS
 STRING_LITERAL
-    : '"'               // Match opening double-quote
-      (~["\r\n])*       // Match content inside (no quotes, no newlines)
-      '"'               // Match closing double-quotes
-    ;
+    : '"' 
+      ( '\\' .        // backslash followed by any char (escape sequence)
+      | ~["\\\r\n] )*  // OR any char except quote, backslash, newline
+      '"'
+      ;
 
 // Comments and whitespace
 WS : [ \t\r\n]+ -> skip ;

@@ -14,4 +14,4 @@ myVariable _hidden_count var2 structure_123
 { } ( ) & | ! ~ ; : [ ]
 
 // Strings Test
-string myString = "I am a string.";
+string myString = "Hello\nWorld!";
