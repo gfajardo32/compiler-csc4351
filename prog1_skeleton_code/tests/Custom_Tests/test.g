@@ -8,7 +8,7 @@ var fun while const void return if else break int typedef struct union
 myVariable _hidden_count var2 structure_123
 
 // Operators Test
-< && || * + ~ =>
+< && || * + ~ ->
 
 // Punctuators Test
 { } ( ) & | ! ~ ; : [ ]

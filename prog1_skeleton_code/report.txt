@@ -1,5 +1,5 @@
 ################################################################################
-Input file: ./tests/Custom_Tests/test.g
+################################################################################
 // Keywords Test
 var fun while const void return if else break int typedef struct union
 
@@ -10,7 +10,7 @@ var fun while const void return if else break int typedef struct union
 myVariable _hidden_count var2 structure_123
 
 // Operators Test
-< && || * + ~ =>
+< && || * + ~ ->
 
 // Punctuators Test
 { } ( ) & | ! ~ ; : [ ]
@@ -19,6 +19,7 @@ myVariable _hidden_count var2 structure_123
 string myString = "Hello\nWorld!";
 
 
+./tests/Custom_Tests/test.g
 VAR             var        line=2 col=0
 FUN             fun        line=2 col=4
 WHILE           while      line=2 col=8
@@ -48,8 +49,7 @@ OR              ||         line=11 col=5
 STAR            *          line=11 col=8
 ADD             +          line=11 col=10
 TILDE           ~          line=11 col=12
-ASSIGN          =          line=11 col=14
-line 11:15 token recognition error at: '>'
+ARROW           ->         line=11 col=14
 LCURLY          {          line=14 col=0
 RCURLY          }          line=14 col=2
 LPAREN          (          line=14 col=4

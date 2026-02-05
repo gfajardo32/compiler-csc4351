@@ -96,7 +96,7 @@ OR : '||';
 STAR : '*';
 ADD : '+';
 TILDE : '~';
-ARROW : '=>';
+ARROW : '->';
 ASSIGN : '=';
 DOT : '.';
 
