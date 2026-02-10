@@ -29,7 +29,9 @@ package Parse.antlr_build;
                 case 'f': out.append('\f'); break;
                 case 'v': out.append((char)11); break; // vertical tab
                 case 'a': out.append((char)7); break;  // bell
-                case '\\': out.append('\\'); break;
+                case '\\': 
+                    out.append('\\'); 
+                    break;
                 case '"': 
                     out.append('\\'); 
                     out.append('"'); 
