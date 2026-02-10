@@ -30,7 +30,10 @@ package Parse.antlr_build;
                 case 'v': out.append((char)11); break; // vertical tab
                 case 'a': out.append((char)7); break;  // bell
                 case '\\': out.append('\\'); break;
-                case '"': out.append('"'); break;
+                case '"': 
+                    out.append('\\'); 
+                    out.append('"'); 
+                    break;
                 case '\'': out.append('\''); break;
                 case '?': out.append('?'); break;
                 case 'x': {
@@ -143,4 +146,5 @@ STRING_LITERAL
 
 // Comments and whitespace
 WS : [ \t\r\n]+ -> skip ;
-COMMENT : '//' ~[\r\n]* -> skip ;
+LINE_COMMENT : '//' ~[\r\n]* -> skip ;
+BLOCK_COMMENT : '/*' .*? '*/' -> skip ;
