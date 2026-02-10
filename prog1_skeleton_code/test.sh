@@ -1,6 +1,6 @@
 export CLASSPATH=".;bin;lib/*"
 
-testfiles=($(find ./tests/Custom_Tests/ -type f))
+testfiles=($(find ./tests/ -type f))
        echo "################################################################################" > report.txt
        for testfile in "${testfiles[@]}"; do
          # Generate report
@@ -12,7 +12,7 @@ testfiles=($(find ./tests/Custom_Tests/ -type f))
          ./run.sh $testfile >> report.txt 2>&1
        done
 
-testfiles=($(find ./tests/Custom_Tests/ -type f))
+testfiles=($(find ./tests/ -type f))
        echo "################################################################################" > solution_report.txt
        for testfile in "${testfiles[@]}"; do
          # Generate report

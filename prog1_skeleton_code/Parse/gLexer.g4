@@ -75,7 +75,7 @@ package Parse.antlr_build;
 
 // KEYWORDS
 VAR : 'var';
-FUN : 'fun';
+FUN : 'fun'; 
 WHILE : 'while';
 CONST : 'const';
 STRING : 'string';
@@ -99,7 +99,6 @@ TILDE : '~';
 ARROW : '->';
 ASSIGN : '=';
 DOT : '.';
-
 
 // PUNCTUATORS
 LCURLY : '{';
@@ -126,6 +125,12 @@ fragment DECIMAL     : '0' | [1-9][0-9]* ;
 fragment OCTAL_LITERAL       : '0' [0-7]+ ;
 fragment HEXADECIMAL_LITERAL : '0' [xX] [0-9a-fA-F]+ ;
 
+// IDENTIFIERS
+fragment LETTER : [a-zA-Z];
+fragment DIGIT : [0-9];
+ID : (LETTER | '_') (LETTER | DIGIT | '_')* ;
+
+
 // STRINGS
 STRING_LITERAL
     : '"'
@@ -136,12 +141,6 @@ STRING_LITERAL
       { setText(decodeEscapes(getText())); }
     ;
 
-// IDENTIFIERS
-fragment LETTER : [a-zA-Z];
-fragment DIGIT : [0-9];
-ID : (LETTER | '_') (LETTER | DIGIT | '_')* ;
-
 // Comments and whitespace
 WS : [ \t\r\n]+ -> skip ;
 COMMENT : '//' ~[\r\n]* -> skip ;
-

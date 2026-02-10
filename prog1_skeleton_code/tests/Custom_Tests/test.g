@@ -1,17 +1,24 @@
-// Keywords Test
-var fun while const void return if else break int typedef struct union
+// Keywords
+var fun while const string void return if else break int typedef struct union
 
-// Integer Constants (No suffixes allowed)
-0 42 0755 0xABC123 0 123456789
+// Operators
+< && || * + ~ -> = .
 
-// Identifier Test (Following C89 spec)
-myVariable _hidden_count var2 structure_123
+// Punctuators
+{ } ( ) [ ] & | ! ; , :
 
-// Operators Test
-< && || * + ~ ->
+// Constants
+0 123 077 0xFF 0Xabc
 
-// Punctuators Test
-{ } ( ) & | ! ~ ; : [ ]
+// Strings
+"simple"
+"escaped\n\t\"\\"
+"\101"   // octal
+"\x41"   // hex
+"\a\v\?"
 
-// Strings Test
-string myString = "Hello\nWorld!";
+// Identifiers
+myVar _hiddenName a1_b2 C_VAR
+
+// Comments and whitespace
+// This is a comment
