@@ -4,7 +4,9 @@ package Parse;
 import java.util.ArrayList;
 import Absyn.*;
 import java.util.Optional;
-import Parse.antlr_build.Parse.*;
+import Parse.antlr_build.gParser;
+import Parse.antlr_build.gParserBaseVisitor;
+
 import org.antlr.v4.runtime.ParserRuleContext;
 
 
@@ -29,6 +31,18 @@ import org.antlr.v4.runtime.ParserRuleContext;
 public class ASTBuilder extends gParserBaseVisitor<Absyn> {
 
    @Override
+   public Absyn visit__(gParser.__Context ctx) {
+      return IfStmt( //create the right Absyn node
+            0, //position
+            visit(ctx.expr()), //peel the expr layer
+            visit(ctx.statement()), //peel the statement layer
+            new EmptyStmt(0) //no else, so use the EmptyStmt Absyn node
+      );
+   }
+
+//PROGRAM
+   //visitProgram
+      @Override
    public Absyn visitProgram(gParser.ProgramContext ctx) {
       DeclList decls = new DeclList(0);
       for (gParser.DeclarationContext dctx : ctx.declaration()) {
@@ -37,15 +51,40 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return decls;
    }
 
-   @Override
-   public Absyn visit__(gParser.__Context ctx) {
-      return IfStmt(
-            0,
-            visit(ctx.expr()),
-            visit(ctx.statement()),
-            new EmptyStmt(0)
-      );
-   }
+//DECLARATIONS
+   //visitVarDecl
+   //visitFunDecl
+   //visitTypeDefDecl
+   //visitStructOrUnionDecl
+
+//STATEMENTS
+   //visitCompStmt
+   //visitIfStmt
+   //visitIfElseStmt
+   //visitWhileStmt
+   //visitExprStmt
+   //visitReturnStmt
+   //visitBreakStmt
+
+//EXPRESSIONS
+   //visitParenExp
+   //visitBinOp
+   //visitFunExp
+   //visitArrayExp
+   //visitUnaryExp
+   //visitAssignExp
+   //visitDecLit
+   //visitID
+   //visitStrLit
+
+//TYPES
+   //visitType
+   //visitEmptyArrayBrackets
+   //visitExprArrayBrackets
+
+//OTHER
+   //visitInitialization
+   //visitInitializer
+   //visitParameters
 
 }
-
