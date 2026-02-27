@@ -52,9 +52,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new VarDecl(pos, type, name, init);
    }
    //visitFunDecl
-   
-   //FUN type ID LPAREN parameters? RPAREN statement #FunDecl
-   @Override
+      @Override
    public Absyn visitFunDecl(gParser.FunDeclContext ctx) {
       int pos = ctx.FUN().getSymbol().getLine();
       String name = ctx.ID().getText();
@@ -86,7 +84,6 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       for (gParser.StatementContext sctx : ctx.statement()) {
          Absyn res = visit(sctx);
          if (res != null) {
-            // Access the internal .list
             stmts.list.add((Stmt) res);
          }
       }
@@ -150,7 +147,6 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       String name = ctx.type_name().getText();
       int pointerCount = ctx.STAR().size();
       DeclList brackets = new DeclList(0);
-      // This assumes your Absyn has a NameTy class for things like "int" or "void"
       return new Type(pos, isConst, name, pointerCount, brackets);
    }
    //visitEmptyArrayBrackets
