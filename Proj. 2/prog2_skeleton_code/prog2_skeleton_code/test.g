@@ -1,5 +1,6 @@
-fun	 			string UC2 () {
-   var const int x = 0;
-   +C|x4<0();
+fun void test() {
+    if (1 < 2) {
+        var int x = 10;
+ 
+    }
 }
-

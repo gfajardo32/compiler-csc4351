@@ -10,13 +10,14 @@ export CLASSPATH=$CLASSPATH:$(pwd)/.solution/prog1/*
 
 # Clean up previous build
 make clean
-mkdir -p ./Parse/antlr_build/Parse
+mkdir -p ./Parse/antlr_build
 
 # Generate ANTLR files
 java -jar ./lib/antlr-4.13.2-complete.jar \
-   -visitor Parse/gParser.g4 \
+   -visitor \
+   -package Parse.antlr_build \
    -o ./Parse/antlr_build \
-  -lib ./Parse/antlr_build/Parse/ -lib ./.solution/prog1/
+   Parse/gParser.g4
 
 # Compile the project
 find . -name "*.java" > sources.txt
