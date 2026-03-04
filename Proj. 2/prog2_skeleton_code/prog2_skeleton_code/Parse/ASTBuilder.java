@@ -29,6 +29,8 @@ import org.antlr.v4.runtime.ParserRuleContext;
 
 public class ASTBuilder extends gParserBaseVisitor<Absyn> {
 
+//---PROGRAM---
+   //visitProgram
    @Override
    public Absyn visitProgram(gParser.ProgramContext ctx) {
       DeclList decls = new DeclList(0);
@@ -38,10 +40,8 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return decls;
    }
 
-//Program
-   //visitProgram
 
-//DECLARATIONS
+//---DECLARATIONS---
    //visitVarDecl
    @Override
    public Absyn visitVarDecl(gParser.VarDeclContext ctx) {
@@ -51,6 +51,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       Exp init = (ctx.initialization() != null) ? (Exp) visit(ctx.initialization()) : null;
       return new VarDecl(pos, type, name, init);
    }
+
    //visitFunDecl
       @Override
    public Absyn visitFunDecl(gParser.FunDeclContext ctx) {
@@ -72,7 +73,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    //visitStructMember
    //visitUnionMember
 
-//STATEMENTS
+//---STATEMENTS---
    //visitCompStmt
    @Override
    public Absyn visitCompStmt(gParser.CompStmtContext ctx) {
@@ -115,7 +116,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new BreakStmt(pos);
    }
 
-//EXPRESSIONS
+//---EXPRESSIONS---
    //visitCompStmt
    //visitBinOp
    @Override
@@ -144,7 +145,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    //visitVarExp
    //visitLiteral
 
-//TYPES
+//---TYPES---
    //visitType
    @Override
    public Absyn visitType(gParser.TypeContext ctx) {
@@ -160,7 +161,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    //visitParameter
    //visitExpList
 
-//OTHER
+//---OTHER---
    //visitInitialization
    //visitInitializer
    //visitParameters
