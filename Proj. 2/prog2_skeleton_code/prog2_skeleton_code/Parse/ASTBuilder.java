@@ -112,7 +112,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    }
 
 //EXPRESSIONS
-   //visitParenExp
+   //visitParenExp MATTHEW
    //visitBinOp
    @Override
    public Absyn visitBinOp(gParser.BinOpContext ctx) {
@@ -123,9 +123,9 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new BinOp(pos, left, operator, right);
    }
 
-   //visitFunExp
-   //visitArrayExp
-   //visitUnaryExp
+   //visitFunExp MATTHEW
+   //visitArrayExp MATTHEW
+   //visitUnaryExp MATTHEW
    //visitAssignExp
    //visitDecLit
    @Override
