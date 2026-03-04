@@ -29,7 +29,6 @@ import org.antlr.v4.runtime.ParserRuleContext;
 
 public class ASTBuilder extends gParserBaseVisitor<Absyn> {
 
-//---PROGRAM---
    //visitProgram
    @Override
    public Absyn visitProgram(gParser.ProgramContext ctx) {
@@ -40,8 +39,6 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return decls;
    }
 
-
-//---DECLARATIONS---
    //visitVarDecl
    @Override
    public Absyn visitVarDecl(gParser.VarDeclContext ctx) {
@@ -65,15 +62,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
 
       return new FunDecl(pos, returnType, name, params, body);
    }
-   
-   //visitStructDecl
-   //visitUnionDecl
-   //visitTypedef
-   //visitImportDecl
-   //visitStructMember
-   //visitUnionMember
 
-//---STATEMENTS---
    //visitCompStmt
    @Override
    public Absyn visitCompStmt(gParser.CompStmtContext ctx) {
@@ -108,7 +97,6 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    //visitWhileStmt  Guido 
    //visitExprStmt   Guido
    //visitReturnStmt Guido
-   //visitEmptyStmt  Guido
    //visitBreakStmt  
    public Absyn visitBreakStmt(gParser.BreakStmtContext ctx) {
       System.out.println("Visiting Break Statement");
@@ -116,8 +104,6 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new BreakStmt(pos);
    }
 
-//---EXPRESSIONS---
-   //visitCompStmt
    //visitBinOp
    @Override
    public Absyn visitBinOp(gParser.BinOpContext ctx) {
@@ -128,10 +114,6 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new BinOp(pos, left, operator, right);
    }
 
-   //visitFunExp MATTHEW
-   //visitArrayExp MATTHEW
-   //visitUnaryExp MATTHEW
-   //visitAssignExp
    //visitDecLit
    @Override
    public Absyn visitDecLit(gParser.DecLitContext ctx) {
@@ -140,12 +122,6 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new DecLit(pos, value);
    }
 
-   //visitID
-   //visitStrLit
-   //visitVarExp
-   //visitLiteral
-
-//---TYPES---
    //visitType
    @Override
    public Absyn visitType(gParser.TypeContext ctx) {
@@ -156,13 +132,21 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       DeclList brackets = new DeclList(0);
       return new Type(pos, isConst, name, pointerCount, brackets);
    }
+
+   //visitTypeDefDecl
    //visitEmptyArrayBrackets
    //visitExprArrayBrackets
-   //visitParameter
-   //visitExpList
-
-//---OTHER---
+   //visitIfElseStmt
+   //visitStructorUnionDecl
    //visitInitialization
-   //visitInitializer
-   //visitParameters
+   //visitInitalizer
+   //visitParenExp
+   //visitUnaryExp
+   //visitArrayExp
+   //visitFunExp
+   //visitAssignExp
+   //visitID
+   //visitStrLit
+   
+
 }
