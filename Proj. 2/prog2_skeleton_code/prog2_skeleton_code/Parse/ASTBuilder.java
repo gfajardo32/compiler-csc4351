@@ -65,8 +65,12 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new FunDecl(pos, returnType, name, params, body);
    }
    
-   //visitTypeDefDecl
-   //visitStructOrUnionDecl
+   //visitStructDecl
+   //visitUnionDecl
+   //visitTypedef
+   //visitImportDecl
+   //visitStructMember
+   //visitUnionMember
 
 //STATEMENTS
    //visitCompStmt
@@ -100,10 +104,10 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new IfStmt(pos, condition, if_statement, else_statement);
    }
 
-   //visitIfElseStmt Guido
    //visitWhileStmt  Guido 
    //visitExprStmt   Guido
    //visitReturnStmt Guido
+   //visitEmptyStmt  Guido
    //visitBreakStmt  
    public Absyn visitBreakStmt(gParser.BreakStmtContext ctx) {
       System.out.println("Visiting Break Statement");
@@ -112,7 +116,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    }
 
 //EXPRESSIONS
-   //visitParenExp MATTHEW
+   //visitCompStmt
    //visitBinOp
    @Override
    public Absyn visitBinOp(gParser.BinOpContext ctx) {
@@ -137,6 +141,8 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
 
    //visitID
    //visitStrLit
+   //visitVarExp
+   //visitLiteral
 
 //TYPES
    //visitType
@@ -151,6 +157,8 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    }
    //visitEmptyArrayBrackets
    //visitExprArrayBrackets
+   //visitParameter
+   //visitExpList
 
 //OTHER
    //visitInitialization
