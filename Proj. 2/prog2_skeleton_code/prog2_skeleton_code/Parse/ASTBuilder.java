@@ -95,9 +95,32 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    }
 
    //visitWhileStmt  Guido 
+   @Override
+   public Absyn visitWhileStmt(gParser.WhileStmtContext ctx) {
+      int pos = ctx.getStart().getLine();
+      Exp expression = (Exp) visit(ctx.expr());
+       Stmt statement = (Stmt) visit(ctx.statement());
+      return new WhileStmt(pos, expression, statement);
+   }
+
    //visitExprStmt   Guido
+   @Override
+   public Absyn visitExprStmt(gParser.ExprStmtContext ctx) {
+      int pos = ctx.getStart().getLine();
+      Exp expression = (Exp) visit(ctx.expr());
+      return new ExprStmt(pos, expression);
+   }
+
    //visitReturnStmt Guido
-   //visitBreakStmt  
+   @Override
+   public Absyn visitReturnStmt(gParser.ReturnStmtContext ctx) {
+      int pos = ctx.getStart().getLine();
+      Exp expression = (Exp) visit(ctx.initializer());
+      return new ReturnStmt(pos, expression);
+   }
+
+   //visitBreakStmt
+   @Override
    public Absyn visitBreakStmt(gParser.BreakStmtContext ctx) {
       System.out.println("Visiting Break Statement");
       int pos = ctx.BREAK().getSymbol().getLine();
@@ -123,8 +146,8 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    }
 
    //visitType
-   @Override
-   public Absyn visitType(gParser.TypeContext ctx) {
+      @Override
+      public Absyn visitType(gParser.TypeContext ctx) {
       int pos = ctx.getStart().getLine();
       boolean isConst = (ctx.CONST() != null);
       String name = ctx.type_name().getText();
@@ -136,7 +159,15 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    //visitTypeDefDecl
    //visitEmptyArrayBrackets
    //visitExprArrayBrackets
-   //visitIfElseStmt
+   //visitIfElseStmt Guido
+   @Override
+   public Absyn visitIfElseStmt(gParser.IfElseStmtContext ctx) {
+      int pos = ctx.getStart().getLine();
+      Exp condition = (Exp) visit(ctx.expr());
+      Stmt thenStmt = (Stmt) visit(ctx.statement(0));
+      Stmt elseStmt = (Stmt) visit(ctx.statement(1));
+      return new IfStmt(pos, condition, thenStmt, elseStmt);
+   }
    //visitStructorUnionDecl
    //visitInitialization
    //visitInitalizer
@@ -147,6 +178,6 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    //visitAssignExp
    //visitID
    //visitStrLit
-   
+
 
 }
