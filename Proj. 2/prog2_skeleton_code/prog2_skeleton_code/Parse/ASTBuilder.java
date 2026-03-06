@@ -232,7 +232,14 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    }
 
    //visitFunExp
-   //visitAssignExp
+   //visitAssignExp DS
+   @Override
+   public Absyn visitAssignExp(gParser.AssignExpContext ctx) {
+      int pos = ctx.getStart().getLine();
+      Exp left = (Exp) visit(ctx.expr(0));
+      Exp right = (Exp) visit(ctx.expr(1));
+      return new AssignExp(pos, left, right);
+   }
 
    //visitID -Matthew
    @Override
