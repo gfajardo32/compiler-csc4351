@@ -93,7 +93,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       Stmt else_statement = new EmptyStmt(pos);
       return new IfStmt(pos, condition, if_statement, else_statement);
    }
-   //visitWhileStmt  Guido 
+   //visitWhileStmt  -Guido 
    @Override
    public Absyn visitWhileStmt(gParser.WhileStmtContext ctx) {
       int pos = ctx.getStart().getLine();
@@ -102,7 +102,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new WhileStmt(pos, expression, statement);
    }
 
-   //visitExprStmt   Guido
+   //visitExprStmt   -Guido
    @Override
    public Absyn visitExprStmt(gParser.ExprStmtContext ctx) {
       int pos = ctx.getStart().getLine();
@@ -110,7 +110,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new ExprStmt(pos, expression);
    }
 
-   //visitReturnStmt Guido
+   //visitReturnStmt -Guido
    @Override
    public Absyn visitReturnStmt(gParser.ReturnStmtContext ctx) {
       int pos = ctx.getStart().getLine();
@@ -171,7 +171,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    //    return new ExprArrayBrackets(pos, size);
    // }
 
-   //visitIfElseStmt Guido
+   //visitIfElseStmt -Guido
    @Override
    public Absyn visitIfElseStmt(gParser.IfElseStmtContext ctx) {
       int pos = ctx.getStart().getLine();
@@ -197,15 +197,15 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    //visitInitialization DS
    @Override
    public Absyn visitInitialization(gParser.InitializationContext ctx) {
-    if (ctx.initializer() == null) {
-        return null;
-    }
-    return visit(ctx.initializer());
-}
+      int pos = ctx.getStart().getLine();
+      Exp left = (Exp) visit(ctx.expr(0));
+      Exp right = (Exp) visit(ctx.expr(1));
+      return new Initialization(pos, left, right);
+   }
 
    //visitInitalizer DS
    @Override
-   public Absyn visitInitializer(gParser.InitalizerContext ctx) {
+   public Absyn visitInitalizer(gParser.InitalizerContext ctx) {
       int pos = ctx.getStart().getLine();
       Exp value = (Exp) visit(ctx.expr());
       return new Initalizer(pos, value);
@@ -231,7 +231,19 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
     return new ArrayExp(pos, array, args);
    }
 
-   //visitFunExp
+   //visitFunExp -Guido
+   @Override
+   public Absyn visitFunExp(gParser.FunExpContext ctx) {
+      int pos = ctx.getStart().getLine();
+      Exp name = (Exp) visit(ctx.expr(0));
+      ExpList params = null;
+      for (int i = ctx.expr().size() - 1; i >= 1; i--) {
+         Exp arg = (Exp) visit(ctx.expr(i));
+         params = new ExpList(arg, params);
+    }
+
+    return new FunExp(pos, name, params);
+}
    //visitAssignExp DS
    @Override
    public Absyn visitAssignExp(gParser.AssignExpContext ctx) {
@@ -249,5 +261,11 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new ID(pos, name);
    }
 
-   //visitStrLit
+   //visitStrLit - Guido
+   @Override
+   public Absyn visitStrLit(gParser.StrLitContext ctx) { 
+      int pos = ctx.getStart().getLine();
+      String value = ctx.STRING_LITERAL().getText();
+      return new StrLit(pos, value);
+}
 }
