@@ -197,11 +197,11 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    //visitInitialization DS
    @Override
    public Absyn visitInitialization(gParser.InitializationContext ctx) {
-      int pos = ctx.getStart().getLine();
-      Exp left = (Exp) visit(ctx.expr(0));
-      Exp right = (Exp) visit(ctx.expr(1));
-      return new Initialization(pos, left, right);
-   }
+    if (ctx.initializer() == null) {
+        return null;
+    }
+    return visit(ctx.initializer());
+}
 
    //visitInitalizer DS
    @Override
