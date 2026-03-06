@@ -156,9 +156,28 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new Type(pos, isConst, name, pointerCount, brackets);
    }
 
-   //visitTypeDefDecl
-   //visitEmptyArrayBrackets
-   //visitExprArrayBrackets
+   //visitTypeDefDecl   MV
+   @Override
+   public Absyn visitTypeDefDecl(gParser.TypeDefDeclContext ctx) {
+      int pos = ctx.TYPEDEF().getSymbol().getLine();
+      Type type = (Type) visit(ctx.type());
+      String name = ctx.ID().getText();
+      return new TypeDefDecl(pos, type, name);
+   }
+   //visitEmptyArrayBrackets  MV
+   @Override
+   public Absyn visitEmptyArrayBrackets(gParser.EmptyArrayBracketsContext ctx) {
+      int pos = ctx.getStart().getLine();
+      return new EmptyArrayBrackets(pos);
+   }
+   //visitExprArrayBrackets  MV
+   @Override
+   public Absyn visitExprArrayBrackets(gParser.ExprArrayBracketsContext ctx) {
+      int pos = ctx.getStart().getLine();
+      Exp size = (Exp) visit(ctx.expr());
+      return new ExprArrayBrackets(pos, size);
+   }
+
    //visitIfElseStmt Guido
    @Override
    public Absyn visitIfElseStmt(gParser.IfElseStmtContext ctx) {
@@ -168,7 +187,18 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       Stmt elseStmt = (Stmt) visit(ctx.statement(1));
       return new IfStmt(pos, condition, thenStmt, elseStmt);
    }
-   //visitStructorUnionDecl
+   //visitStructorUnionDecl  MV
+   @Override
+   public Absyn visitStructorUnionDecl(gParser.StructorUnionDeclContext ctx) {
+      int pos = ctx.getStart().getLine();
+      String name = ctx.ID().getText();
+      DeclList fields = new DeclList(pos);
+      for (gParser.DeclarationContext dctx : ctx.declaration()) {
+         Absyn res = visit(dctx);
+         if (res != null) fields.list.add((Decl) res);
+      }
+      return new StructorUnionDecl(pos, name, fields);
+   }
    //visitInitialization
    //visitInitalizer
    //visitParenExp
