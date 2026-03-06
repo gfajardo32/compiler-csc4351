@@ -29,7 +29,7 @@ import org.antlr.v4.runtime.ParserRuleContext;
 
 public class ASTBuilder extends gParserBaseVisitor<Absyn> {
 
-   //visitProgram
+   //visitProgram -Matthew
    @Override
    public Absyn visitProgram(gParser.ProgramContext ctx) {
       DeclList decls = new DeclList(0);
@@ -39,7 +39,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return decls;
    }
 
-   //visitVarDecl
+   //visitVarDecl -Matthew
    @Override
    public Absyn visitVarDecl(gParser.VarDeclContext ctx) {
       int pos = ctx.VAR().getSymbol().getLine();
@@ -49,7 +49,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new VarDecl(pos, type, name, init);
    }
 
-   //visitFunDecl
+   //visitFunDecl -Matthew
       @Override
    public Absyn visitFunDecl(gParser.FunDeclContext ctx) {
       int pos = ctx.FUN().getSymbol().getLine();
@@ -63,7 +63,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new FunDecl(pos, returnType, name, params, body);
    }
 
-   //visitCompStmt
+   //visitCompStmt -Matthew
    @Override
    public Absyn visitCompStmt(gParser.CompStmtContext ctx) {
       int pos = ctx.LCURLY().getSymbol().getLine();
@@ -84,16 +84,15 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new CompStmt(pos, decls, stmts);
    }
 
-   //visitIfStmt
+   //visitIfStmt -Matthew
    @Override
    public Absyn visitIfStmt(gParser.IfStmtContext ctx) {
       int pos = ctx.IF().getSymbol().getLine();
-      Exp condition = (Exp) visit(ctx.expr());
+      Exp condition = (Exp) visit(ctx.expr());  // single expr, this is fine
       Stmt if_statement = (Stmt) visit(ctx.statement());
       Stmt else_statement = new EmptyStmt(pos);
       return new IfStmt(pos, condition, if_statement, else_statement);
    }
-
    //visitWhileStmt  Guido 
    @Override
    public Absyn visitWhileStmt(gParser.WhileStmtContext ctx) {
@@ -119,7 +118,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new ReturnStmt(pos, expression);
    }
 
-   //visitBreakStmt
+   //visitBreakStmt -Matthew
    @Override
    public Absyn visitBreakStmt(gParser.BreakStmtContext ctx) {
       System.out.println("Visiting Break Statement");
@@ -127,7 +126,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new BreakStmt(pos);
    }
 
-   //visitBinOp
+   //visitBinOp -Matthew
    @Override
    public Absyn visitBinOp(gParser.BinOpContext ctx) {
       int pos = ctx.op.getLine();
@@ -137,7 +136,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new BinOp(pos, left, operator, right);
    }
 
-   //visitDecLit
+   //visitDecLit -Matthew
    @Override
    public Absyn visitDecLit(gParser.DecLitContext ctx) {
       int pos = ctx.getStart().getLine();
@@ -145,38 +144,32 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       return new DecLit(pos, value);
    }
 
-   //visitType
-      @Override
-      public Absyn visitType(gParser.TypeContext ctx) {
+   //visitTypeDefDecl   MV
+   @Override
+   public Absyn visitTypedefDecl(gParser.TypedefDeclContext ctx) {
+      int pos = ctx.TYPEDEF().getSymbol().getLine();
+      Type type = (Type) visit(ctx.type());
+      String name = ctx.ID().getText();
+      return new Typedef(pos, type, name);
+   }
+   //visitEmptyArrayBrackets  MV
+   @Override
+   public Absyn visitType(gParser.TypeContext ctx) {
       int pos = ctx.getStart().getLine();
       boolean isConst = (ctx.CONST() != null);
       String name = ctx.type_name().getText();
       int pointerCount = ctx.STAR().size();
       DeclList brackets = new DeclList(0);
+      // brackets_list is optional - skip for now, add when Absyn classes exist
       return new Type(pos, isConst, name, pointerCount, brackets);
    }
-
-   //visitTypeDefDecl   MV
-   @Override
-   public Absyn visitTypeDefDecl(gParser.TypeDefDeclContext ctx) {
-      int pos = ctx.TYPEDEF().getSymbol().getLine();
-      Type type = (Type) visit(ctx.type());
-      String name = ctx.ID().getText();
-      return new TypeDefDecl(pos, type, name);
-   }
-   //visitEmptyArrayBrackets  MV
-   @Override
-   public Absyn visitEmptyArrayBrackets(gParser.EmptyArrayBracketsContext ctx) {
-      int pos = ctx.getStart().getLine();
-      return new EmptyArrayBrackets(pos);
-   }
    //visitExprArrayBrackets  MV
-   @Override
-   public Absyn visitExprArrayBrackets(gParser.ExprArrayBracketsContext ctx) {
-      int pos = ctx.getStart().getLine();
-      Exp size = (Exp) visit(ctx.expr());
-      return new ExprArrayBrackets(pos, size);
-   }
+   // @Override
+   // public Absyn visitExprArrayBrackets(gParser.ExprArrayBracketsContext ctx) {
+   //    int pos = ctx.getStart().getLine();
+   //    Exp size = (Exp) visit(ctx.expr(0));
+   //    return new ExprArrayBrackets(pos, size);
+   // }
 
    //visitIfElseStmt Guido
    @Override
@@ -189,25 +182,50 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    }
    //visitStructorUnionDecl  MV
    @Override
-   public Absyn visitStructorUnionDecl(gParser.StructorUnionDeclContext ctx) {
+   public Absyn visitStructOrUnionDecl(gParser.StructOrUnionDeclContext ctx) {
       int pos = ctx.getStart().getLine();
-      String name = ctx.ID().getText();
+      String name = ctx.ID(0).getText();          // <-- ID(0), not ID()
       DeclList fields = new DeclList(pos);
-      for (gParser.DeclarationContext dctx : ctx.declaration()) {
-         Absyn res = visit(dctx);
-         if (res != null) fields.list.add((Decl) res);
+      for (int i = 0; i < ctx.type().size(); i++) {
+         Type fieldType = (Type) visit(ctx.type(i));
+         String fieldName = ctx.ID(i + 1).getText(); // field names start at ID(1)
+         fields.list.add(new VarDecl(pos, fieldType, fieldName, null));
       }
-      return new StructorUnionDecl(pos, name, fields);
+      return new StructDecl(pos, name, fields);
    }
+   
    //visitInitialization
    //visitInitalizer
-   //visitParenExp
+   //visitParenExp -Matthew
+   @Override
+   public Absyn visitParenExp(gParser.ParenExpContext ctx) {
+      int pos = ctx.getStart().getLine();
+      return visit(ctx.expr());
+   }
+
    //visitUnaryExp
-   //visitArrayExp
+
+   //visitArrayExp -Matthew
+   @Override
+   public Absyn visitArrayExp(gParser.ArrayExpContext ctx) {
+      int pos = ctx.getStart().getLine();
+      Exp array = (Exp) visit(ctx.expr(0));
+      Exp index = (Exp) visit(ctx.expr(1));
+      ExpList args = new ExpList(pos);
+      args.list.add(index);
+    return new ArrayExp(pos, array, args);
+   }
+
    //visitFunExp
    //visitAssignExp
-   //visitID
+
+   //visitID -Matthew
+   @Override
+   public Absyn visitID(gParser.IDContext ctx) {
+      int pos = ctx.getStart().getLine();
+      String name = ctx.ID().getText();
+      return new ID(pos, name);
+   }
+
    //visitStrLit
-
-
 }
