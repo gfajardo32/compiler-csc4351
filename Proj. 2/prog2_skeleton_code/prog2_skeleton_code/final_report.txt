@@ -1,120 +1,6 @@
---- report.txt	2026-03-06 18:34:25.446593478 -0600
-+++ solution_report.txt	2026-03-06 18:34:40.471697544 -0600
-@@ -75,42 +75,52 @@
-     ),
-     O,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        Z = 
--          EmptyExp())
--      VarDecl(
-+        Z
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        f = 
--          EmptyExp())
--      VarDecl(
-+        f
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        g8N = 
--          EmptyExp())
--      VarDecl(
-+        g8N
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        W = 
--          EmptyExp())
-+        W
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -161,7 +171,15 @@
-     M,
-     Decllist(),
-     Return(
--      StrLit()
-+      ExpList(
-+        StrLit()
-+        ID(b94)
-+        BinOp(
-+          StrLit(),
-+          ->,
-+          StrLit()
-+        )
-+      )
-     )
-   )
-   FunDecl(
-@@ -200,24 +218,24 @@
-     ),
-     S,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        W = 
--          EmptyExp())
--      VarDecl(
-+        W
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        HE = 
--          EmptyExp())
-+        HE
-+      )
-     ),
-     ExprStmt(
-       BinOp(
-@@ -253,24 +271,34 @@
+--- report.txt	2026-03-06 19:02:29.522253509 -0600
++++ solution_report.txt	2026-03-06 19:02:41.869309238 -0600
+@@ -271,16 +271,16 @@
    StructDecl(
      j,
      DeclList(
@@ -135,19 +21,9 @@
          Type(
            Constant: false,
            Base Type: string,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -297,8 +297,8 @@
+             ]
+           )
          ),
 -        a = 
 -          EmptyExp())
@@ -156,80 +32,7 @@
      )
    )
    FunDecl(
-@@ -282,33 +310,43 @@
-     ),
-     y2,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 5,
-           Decllist()
-         ),
--        I33 = 
--          EmptyExp())
--      VarDecl(
-+        I33
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 3,
-           Decllist()
-         ),
--        f = 
--          EmptyExp())
--      VarDecl(
-+        f
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        oj9L = 
--          EmptyExp())
-+        oj9L
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -382,15 +420,15 @@
-     ),
-     bl,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        i = 
--          EmptyExp())
-+        i
-+      )
-     ),
-     BreakStmt()
-   )
-@@ -418,33 +456,49 @@
+@@ -456,16 +456,16 @@
    UnionDecl(
    c,
      DeclList(
@@ -250,25 +53,9 @@
          Type(
            Constant: false,
            Base Type: void,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              FunExp(
-+                StrLit(),
-+                ExpList(
-+                  StrLit()
-+                )
-+              )
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                +,
-+                StrLit()
-+              )
-+            ]
-+          )
+@@ -488,17 +488,17 @@
+             ]
+           )
          ),
 -        jJ = 
 -          EmptyExp())
@@ -289,25 +76,8 @@
      )
    )
  )
-@@ -468,10 +522,23 @@
-       Constant: true,
-       Base Type: int,
-       Pointer Stars: 1,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
+@@ -538,7 +538,7 @@
+       )
      ),
      K23g3 = 
 -      EmptyExp())
@@ -315,20 +85,7 @@
    VarDecl(
      Type(
        Constant: true,
-@@ -480,91 +547,99 @@
-       Decllist()
-     ),
-     K9 = 
--      DecLit(0))
-+      ExpList(
-+        DecLit(0)
-+        ExpList(
-+          StrLit()
-+        )
-+        ExpList(
-+          DecLit(0)
-+        )
-+      ))
+@@ -559,87 +559,87 @@
    UnionDecl(
    Y,
      DeclList(
@@ -443,244 +200,7 @@
      )
    )
  )
-@@ -591,16 +666,59 @@
-       Decllist()
-     ),
-     i = 
--      StrLit())
-+      ExpList(
-+        ExpList(
-+          StrLit()
-+        )
-+        DecLit(0)
-+      ))
-   VarDecl(
-     Type(
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            <,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          StrLit(I)
-+        ]
-+        [
-+          UnaryExp(
-+            StrLit(),
-+            !
-+          )
-+        ]
-+        [
-+          FunExp(
-+            StrLit(),
-+            Explist()
-+          )
-+        ]
-+        [
-+          DecLit(25)
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            +,
-+            StrLit()
-+          )
-+        ]
-+      )
-     ),
-     I2 = 
--      StrLit())
-+      ExpList(
-+        ExpList(
-+          StrLit()
-+          ID(W3)
-+        )
-+      ))
-   FunDecl(
-     Type(
-       Constant: false,
-@@ -610,15 +728,15 @@
-     ),
-     N,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        u = 
--          EmptyExp())
-+        u
-+      )
-     ),
-     ExprStmt(
-       BinOp(
-@@ -641,42 +759,68 @@
-     ),
-     m,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
-         ),
--        dXg0 = 
--          EmptyExp())
--      VarDecl(
-+        dXg0
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        pJ = 
--          EmptyExp())
--      VarDecl(
-+        pJ
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        y = 
--          EmptyExp())
--      VarDecl(
-+        y
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 3,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
-         ),
--        L = 
--          EmptyExp())
-+        L
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -694,51 +838,55 @@
-     ),
-     d,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        be5 = 
--          EmptyExp())
--      VarDecl(
-+        be5
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        fY = 
--          EmptyExp())
--      VarDecl(
-+        fY
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        r = 
--          EmptyExp())
--      VarDecl(
-+        r
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        NF1 = 
--          EmptyExp())
--      VarDecl(
-+        NF1
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
-         ),
--        w6 = 
--          EmptyExp())
-+        w6
-+      )
-     ),
-     BreakStmt()
-   )
-@@ -750,7 +898,7 @@
+@@ -898,7 +898,7 @@
        Decllist()
      ),
      h = 
@@ -689,7 +209,7 @@
    VarDecl(
      Type(
        Constant: false,
-@@ -759,7 +907,7 @@
+@@ -907,7 +907,7 @@
        Decllist()
      ),
      K = 
@@ -698,7 +218,7 @@
  )
  ################################################################################
  typedef	int T;var  	  T		F	;
-@@ -784,7 +932,7 @@
+@@ -932,7 +932,7 @@
        Decllist()
      ),
      F = 
@@ -707,109 +227,7 @@
  )
  ################################################################################
  typedef 	int	 T;var 	const	 string l ={"",{""},{l9T}};fun		  int[][][][][]	 w91   ( T**	 qj6,  	 int	 VbVi9596, 	 string*	N, 	void	 x)if(0&T3={""})if(P|b73ciO3Udg)while(0)break;	else	m;
-@@ -809,52 +957,76 @@
-       Decllist()
-     ),
-     l = 
--      StrLit())
-+      ExpList(
-+        StrLit()
-+        ExpList(
-+          StrLit()
-+        )
-+        ExpList(
-+          ID(l9T)
-+        )
-+      ))
-   FunDecl(
-     Type(
-       Constant: false,
-       Base Type: int,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     w91,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 2,
-           Decllist()
-         ),
--        qj6 = 
--          EmptyExp())
--      VarDecl(
-+        qj6
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        VbVi9596 = 
--          EmptyExp())
--      VarDecl(
-+        VbVi9596
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 1,
-           Decllist()
-         ),
--        N = 
--          EmptyExp())
--      VarDecl(
-+        N
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        x = 
--          EmptyExp())
-+        x
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -864,7 +1036,9 @@
-             &,
-             ID(T3)
-           ),
--          StrLit()
-+          ExpList(
-+            StrLit()
-+          )
-         ),
-       Then: 
-         IfStmt(
-@@ -909,24 +1083,35 @@
+@@ -1083,7 +1083,7 @@
    UnionDecl(
    q6,
      DeclList(
@@ -818,13 +236,9 @@
          Type(
            Constant: false,
            Base Type: string,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -1094,9 +1094,9 @@
+             ]
+           )
          ),
 -        DzmB = 
 -          EmptyExp())
@@ -835,16 +249,9 @@
          Type(
            Constant: false,
            Base Type: T,
-           Pointer Stars: 2,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -1110,8 +1110,8 @@
+             ]
+           )
          ),
 -        R = 
 -          EmptyExp())
@@ -853,7 +260,7 @@
      )
    )
  )
-@@ -948,47 +1133,47 @@
+@@ -1133,47 +1133,47 @@
    UnionDecl(
    e,
      DeclList(
@@ -913,49 +320,7 @@
      )
    )
    FunDecl(
-@@ -996,7 +1181,40 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            &,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            &,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            ||,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          StrLit(P
-+)
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            &,
-+            StrLit()
-+          )
-+        ]
-+      )
-     ),
-     y,
-     Decllist(),
-@@ -1011,7 +1229,7 @@
+@@ -1229,7 +1229,7 @@
                Decllist()
              ),
              t = 
@@ -964,7 +329,7 @@
            VarDecl(
              Type(
                Constant: true,
-@@ -1049,6 +1267,7 @@
+@@ -1267,6 +1267,7 @@
                  StrLit(),
                  ExpList(
                    StrLit(\")
@@ -972,7 +337,7 @@
                  )
                ),
              Then: 
-@@ -1074,15 +1293,15 @@
+@@ -1292,15 +1293,15 @@
                  UnionDecl(
                  r,
                    DeclList(
@@ -991,7 +356,7 @@
                    )
                  )
                )
-@@ -1095,15 +1314,15 @@
+@@ -1313,15 +1314,15 @@
                  UnionDecl(
                  R2U,
                    DeclList(
@@ -1010,7 +375,7 @@
                    )
                  )
                )
-@@ -1135,15 +1354,15 @@
+@@ -1353,15 +1354,15 @@
    StructDecl(
      mH6,
      DeclList(
@@ -1029,24 +394,7 @@
      )
    )
    FunDecl(
-@@ -1151,7 +1370,15 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            *,
-+            StrLit()
-+          )
-+        ]
-+      )
-     ),
-     RV,
-     Decllist(),
-@@ -1165,7 +1392,7 @@
+@@ -1391,7 +1392,7 @@
        Decllist()
      ),
      hA = 
@@ -1055,37 +403,7 @@
    FunDecl(
      Type(
        Constant: false,
-@@ -1175,15 +1402,15 @@
-     ),
-     A,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        R1 = 
--          EmptyExp())
-+        R1
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -1208,7 +1435,9 @@
-         ),
-       Else: 
-         Return(
--          StrLit()
-+          ExpList(
-+            StrLit()
-+          )
-         )
-     )
-   )
-@@ -1231,33 +1460,33 @@
+@@ -1459,33 +1460,33 @@
    StructDecl(
      ih,
      DeclList(
@@ -1128,7 +446,7 @@
      )
    )
  )
-@@ -1336,7 +1565,7 @@
+@@ -1564,7 +1565,7 @@
        Decllist()
      ),
      y = 
@@ -1137,24 +455,7 @@
  )
  ################################################################################
  typedef	int 	T;fun 		void	O  ()"n"*0&t4S|"\'";
-@@ -1399,7 +1628,15 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            <,
-+            StrLit()
-+          )
-+        ]
-+      )
-     ),
-     f,
-     Decllist(),
-@@ -1431,15 +1668,15 @@
+@@ -1667,15 +1668,15 @@
    UnionDecl(
    K,
      DeclList(
@@ -1173,7 +474,7 @@
      )
    )
  )
-@@ -1461,15 +1698,15 @@
+@@ -1697,15 +1698,15 @@
    StructDecl(
      J,
      DeclList(
@@ -1192,88 +493,7 @@
      )
    )
  )
-@@ -1497,33 +1734,46 @@
-     ),
-     i,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 3,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        S3 = 
--          EmptyExp())
--      VarDecl(
-+        S3
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        j = 
--          EmptyExp())
--      VarDecl(
-+        j
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        R = 
--          EmptyExp())
-+        R
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -1541,12 +1791,21 @@
-       Constant: false,
-       Base Type: void,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          ID(k)
-+        ]
-+      )
-     ),
-     J70,
-     Decllist(),
-     Return(
--      DecLit(0)
-+      ExpList(
-+        DecLit(0)
-+        ExpList(
-+          StrLit()
-+        )
-+      )
-     )
-   )
-   VarDecl(
-@@ -1557,7 +1816,7 @@
+@@ -1815,7 +1816,7 @@
        Decllist()
      ),
      p2 = 
@@ -1282,7 +502,7 @@
    VarDecl(
      Type(
        Constant: false,
-@@ -1566,25 +1825,29 @@
+@@ -1824,7 +1825,7 @@
        Decllist()
      ),
      e7 = 
@@ -1291,33 +511,7 @@
    FunDecl(
      Type(
        Constant: false,
-       Base Type: int,
-       Pointer Stars: 1,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     y2,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        G = 
--          EmptyExp())
-+        G
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -1592,15 +1855,19 @@
+@@ -1854,7 +1855,7 @@
            UnionDecl(
            d,
              DeclList(
@@ -1326,13 +520,9 @@
                  Type(
                    Constant: false,
                    Base Type: void,
-                   Pointer Stars: 0,
--                  Decllist()
-+                  DeclList(
-+                    [
-+                      EmptyExp()
-+                    ]
-+                  )
+@@ -1865,8 +1866,8 @@
+                     ]
+                   )
                  ),
 -                H30Q9z162 = 
 -                  EmptyExp())
@@ -1341,53 +531,7 @@
              )
            )
          )
-@@ -1616,9 +1883,11 @@
-       Decllist()
-     ),
-     v6 = 
--      AssignExp(
--        ID(w3),
--        StrLit()
-+      ExpList(
-+        AssignExp(
-+          ID(w3),
-+          StrLit()
-+        )
-       ))
-   FunDecl(
-     Type(
-@@ -1629,24 +1898,24 @@
-     ),
-     B84,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        n2 = 
--          EmptyExp())
--      VarDecl(
-+        n2
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        fk0 = 
--          EmptyExp())
-+        fk0
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -1693,7 +1962,7 @@
+@@ -1961,7 +1962,7 @@
        Decllist()
      ),
      a = 
@@ -1396,7 +540,7 @@
  )
  ################################################################################
  typedef int 		 	 	T;var	 		 string	p ;
-@@ -1718,7 +1987,7 @@
+@@ -1986,7 +1987,7 @@
        Decllist()
      ),
      p = 
@@ -1405,7 +549,7 @@
  )
  ################################################################################
  typedef int	 T;union V{ 		 void** 	w;	 	 int*[][]	M3; 			 void a;}
-@@ -1738,33 +2007,40 @@
+@@ -2006,16 +2007,16 @@
    UnionDecl(
    V,
      DeclList(
@@ -1426,16 +570,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -2029,17 +2030,17 @@
+             ]
+           )
          ),
 -        M3 = 
 -          EmptyExp())
@@ -1456,7 +593,7 @@
      )
    )
  )
-@@ -1851,24 +2127,24 @@
+@@ -2126,24 +2127,24 @@
    StructDecl(
      T6,
      DeclList(
@@ -1487,7 +624,7 @@
      )
    )
  )
-@@ -1895,7 +2171,7 @@
+@@ -2170,7 +2171,7 @@
        Decllist()
      ),
      q7A = 
@@ -1496,71 +633,8 @@
  )
  ################################################################################
  typedef 		 	int	T;fun    	int  	o8					()return "\53\76";
-@@ -1950,15 +2226,15 @@
-     ),
-     w,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        l = 
--          EmptyExp())
-+        l
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -1988,7 +2264,18 @@
-       Constant: false,
-       Base Type: void,
-       Pointer Stars: 2,
--      Decllist()
-+      DeclList(
-+        [
-+          ID(c)
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            +,
-+            StrLit()
-+          )
-+        ]
-+      )
-     ),
-     K1,
-     Decllist(),
-@@ -2000,7 +2287,9 @@
-         ),
-       Then: 
-         Return(
--          StrLit()
-+          ExpList(
-+            StrLit()
-+          )
-         ),
-       Else: 
-         EmptyStmt()
-@@ -2011,31 +2300,40 @@
-       Constant: true,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          ArrayExp(
-+            StrLit(),
-+            ExpList(
-+              StrLit()
-+            )
-+          )
-+        ]
-+      )
+@@ -2311,28 +2312,28 @@
+       )
      ),
      p = 
 -      EmptyExp())
@@ -1595,7 +669,7 @@
      )
    )
  )
-@@ -2062,7 +2360,7 @@
+@@ -2359,7 +2360,7 @@
        Decllist()
      ),
      te3zn = 
@@ -1604,7 +678,7 @@
  )
  ################################################################################
  typedef 			int 	T;fun	  	void   hy9w  ()if(X->0*0+0)if("j")return "";struct		 O79{ int***[022055][""<""]	 	 f;}
-@@ -2121,15 +2419,26 @@
+@@ -2418,14 +2419,14 @@
    StructDecl(
      O79,
      DeclList(
@@ -1614,19 +688,16 @@
            Constant: false,
            Base Type: int,
            Pointer Stars: 3,
--          Decllist()
-+          DeclList(
-+            [
+           DeclList(
+             [
+-              DecLit(22055)
 +              DecLit(9261)
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                <,
-+                StrLit()
-+              )
-+            ]
-+          )
+             ]
+             [
+               BinOp(
+@@ -2436,8 +2437,8 @@
+             ]
+           )
          ),
 -        f = 
 -          EmptyExp())
@@ -1635,177 +706,7 @@
      )
    )
  )
-@@ -2157,24 +2466,24 @@
-     ),
-     DpE0,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        Qa4s = 
--          EmptyExp())
--      VarDecl(
-+        Qa4s
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        N = 
--          EmptyExp())
-+        N
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -2194,87 +2503,108 @@
-     ),
-     Zy,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        qn = 
--          EmptyExp())
--      VarDecl(
-+        qn
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        mX = 
--          EmptyExp())
--      VarDecl(
-+        mX
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        b6 = 
--          EmptyExp())
--      VarDecl(
-+        b6
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        k4N = 
--          EmptyExp())
--      VarDecl(
-+        k4N
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        W = 
--          EmptyExp())
--      VarDecl(
-+        W
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        GN5 = 
--          EmptyExp())
--      VarDecl(
-+        GN5
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        IhV = 
--          EmptyExp())
--      VarDecl(
-+        IhV
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        oT5f = 
--          EmptyExp())
--      VarDecl(
-+        oT5f
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        x = 
--          EmptyExp())
-+        x
-+      )
-     ),
-     ExprStmt(
-       BinOp(
-@@ -2303,15 +2633,15 @@
+@@ -2632,15 +2633,15 @@
    StructDecl(
      m,
      DeclList(
@@ -1824,27 +725,8 @@
      )
    )
    VarDecl(
-@@ -2319,10 +2649,25 @@
-       Constant: true,
-       Base Type: T,
-       Pointer Stars: 2,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            |,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            <,
-+            StrLit()
-+          )
-+        ]
-+      )
+@@ -2666,7 +2667,7 @@
+       )
      ),
      cktp = 
 -      EmptyExp())
@@ -1852,7 +734,7 @@
  )
  ################################################################################
  typedef int	T;var				 	 	 string v8 =""(0)->("");
-@@ -2376,38 +2721,38 @@
+@@ -2720,38 +2721,38 @@
    UnionDecl(
    Y,
      DeclList(
@@ -1900,34 +782,7 @@
      )
    )
    FunDecl(
-@@ -2419,15 +2764,22 @@
-     ),
-     Bz,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        Vf = 
--          EmptyExp())
-+        Vf
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -2540,7 +2892,7 @@
+@@ -2891,7 +2892,7 @@
        Decllist()
      ),
      DB6E3 = 
@@ -1936,7 +791,7 @@
    VarDecl(
      Type(
        Constant: true,
-@@ -2549,7 +2901,7 @@
+@@ -2900,7 +2901,7 @@
        Decllist()
      ),
      axQ = 
@@ -1945,69 +800,7 @@
    FunDecl(
      Type(
        Constant: false,
-@@ -2559,33 +2911,40 @@
-     ),
-     W,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 1,
-           Decllist()
-         ),
--        E = 
--          EmptyExp())
--      VarDecl(
-+        E
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 2,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        Pa = 
--          EmptyExp())
--      VarDecl(
-+        Pa
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        e = 
--          EmptyExp())
-+        e
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -2600,7 +2959,9 @@
-         ),
-       Then: 
-         Return(
--          StrLit()
-+          ExpList(
-+            StrLit()
-+          )
-         ),
-       Else: 
-         WhileStmt(
-@@ -2634,60 +2995,91 @@
+@@ -2994,16 +2995,16 @@
    StructDecl(
      FW,
      DeclList(
@@ -2028,13 +821,9 @@
          Type(
            Constant: false,
            Base Type: T,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -3014,27 +3015,27 @@
+             ]
+           )
          ),
 -        c = 
 -          EmptyExp())
@@ -2069,13 +858,9 @@
          Type(
            Constant: false,
            Base Type: T,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              ID(D)
-+            ]
-+          )
+@@ -3045,9 +3046,9 @@
+             ]
+           )
          ),
 -        S5 = 
 -          EmptyExp())
@@ -2086,32 +871,9 @@
          Type(
            Constant: false,
            Base Type: T,
-           Pointer Stars: 4,
--          Decllist()
-+          DeclList(
-+            [
-+              ArrayExp(
-+                StrLit(),
-+                ExpList(
-+                  StrLit()
-+                )
-+              )
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                |,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                ||,
-+                StrLit()
-+              )
-+            ]
-+          )
+@@ -3077,8 +3078,8 @@
+             ]
+           )
          ),
 -        x6c7L = 
 -          EmptyExp())
@@ -2120,66 +882,7 @@
      )
    )
    VarDecl(
-@@ -2698,34 +3090,50 @@
-       Decllist()
-     ),
-     s9n = 
--      StrLit())
-+      ExpList(
-+        StrLit()
-+        DecLit(0)
-+        ExpList(
-+          StrLit()
-+        )
-+        DecLit(113)
-+      ))
-   FunDecl(
-     Type(
-       Constant: false,
-       Base Type: void,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          ArrayExp(
-+            StrLit(),
-+            ExpList(
-+              StrLit()
-+            )
-+          )
-+        ]
-+      )
-     ),
-     V,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        D = 
--          EmptyExp())
--      VarDecl(
-+        D
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        n = 
--          EmptyExp())
-+        n
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -2758,37 +3166,50 @@
+@@ -3165,11 +3166,11 @@
        Decllist()
      ),
      tO = 
@@ -2193,22 +896,9 @@
          Type(
            Constant: false,
            Base Type: void,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -3189,26 +3190,26 @@
+             ]
+           )
          ),
 -        BN = 
 -          EmptyExp())
@@ -2241,26 +931,7 @@
      )
    )
  )
-@@ -2825,15 +3246,15 @@
-     ),
-     m2Ldl,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        Yu = 
--          EmptyExp())
-+        Yu
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -2859,24 +3280,58 @@
+@@ -3279,16 +3280,16 @@
    UnionDecl(
    nW,
      DeclList(
@@ -2281,43 +952,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              BinOp(
-+                StrLit(),
-+                &,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              ID(t)
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                ->,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              UnaryExp(
-+                StrLit(),
-+                &
-+              )
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                <,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              StrLit(n)
-+            ]
-+          )
+@@ -3329,8 +3330,8 @@
+             ]
+           )
          ),
 -        L = 
 -          EmptyExp())
@@ -2326,81 +963,8 @@
      )
    )
  )
-@@ -2904,15 +3359,15 @@
-     ),
-     U,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        R = 
--          EmptyExp())
-+        R
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -2926,7 +3381,9 @@
-         ),
-       Then: 
-         Return(
--          StrLit()
-+          ExpList(
-+            StrLit()
-+          )
-         ),
-       Else: 
-         EmptyStmt()
-@@ -2953,13 +3410,29 @@
-       Constant: true,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     aJ0 = 
--      BinOp(
--        StrLit(),
--        &,
--        StrLit()
-+      ExpList(
-+        BinOp(
-+          StrLit(),
-+          &,
-+          StrLit()
-+        )
-+        ExpList(
-+          StrLit()
-+          StrLit(')
-+        )
-       ))
- )
- ################################################################################
-@@ -2982,10 +3455,14 @@
-       Constant: true,
-       Base Type: void,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+      )
+@@ -3461,7 +3462,7 @@
+       )
      ),
      t47 = 
 -      EmptyExp())
@@ -2408,7 +972,7 @@
  )
  ################################################################################
  typedef	int			T;union	Z97{	T D;  int*	WX6;	 	void J4;	 	int b;}
-@@ -3005,42 +3482,42 @@
+@@ -3481,42 +3482,42 @@
    UnionDecl(
    Z97,
      DeclList(
@@ -2463,20 +1027,7 @@
      )
    )
  )
-@@ -3064,7 +3541,11 @@
-       Constant: true,
-       Base Type: void,
-       Pointer Stars: 4,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     c69 = 
-       AssignExp(
-@@ -3087,7 +3568,7 @@
+@@ -3567,7 +3568,7 @@
        Decllist()
      ),
      m = 
@@ -2485,7 +1036,7 @@
  )
  ################################################################################
  typedef int	T;struct  u{	int	U;}fun	 		 int***[][][]	o	()return ""*""+""."";
-@@ -3107,15 +3588,15 @@
+@@ -3587,15 +3588,15 @@
    StructDecl(
      u,
      DeclList(
@@ -2504,26 +1055,7 @@
      )
    )
    FunDecl(
-@@ -3123,7 +3604,17 @@
-       Constant: false,
-       Base Type: int,
-       Pointer Stars: 3,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     o,
-     Decllist(),
-@@ -3162,33 +3653,47 @@
+@@ -3652,25 +3653,25 @@
    UnionDecl(
    e,
      DeclList(
@@ -2556,23 +1088,9 @@
          Type(
            Constant: false,
            Base Type: void,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              BinOp(
-+                StrLit(),
-+                |,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              FunExp(
-+                StrLit(),
-+                Explist()
-+              )
-+            ]
-+          )
+@@ -3691,8 +3692,8 @@
+             ]
+           )
          ),
 -        H6CO18a = 
 -          EmptyExp())
@@ -2581,7 +1099,7 @@
      )
    )
    VarDecl(
-@@ -3199,7 +3704,7 @@
+@@ -3703,7 +3704,7 @@
        Decllist()
      ),
      Q = 
@@ -2590,7 +1108,7 @@
    FunDecl(
      Type(
        Constant: false,
-@@ -3239,33 +3744,41 @@
+@@ -3743,7 +3744,7 @@
    StructDecl(
      Fp,
      DeclList(
@@ -2599,13 +1117,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -3754,9 +3755,9 @@
+             ]
+           )
          ),
 -        M54aE = 
 -          EmptyExp())
@@ -2616,13 +1130,9 @@
          Type(
            Constant: false,
            Base Type: T,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -3767,17 +3768,17 @@
+             ]
+           )
          ),
 -        llw2 = 
 -          EmptyExp())
@@ -2643,7 +1153,7 @@
      )
    )
    VarDecl(
-@@ -3276,28 +3789,60 @@
+@@ -3788,11 +3789,11 @@
        Decllist()
      ),
      R = 
@@ -2657,41 +1167,9 @@
          Type(
            Constant: false,
            Base Type: void,
-           Pointer Stars: 4,
--          Decllist()
-+          DeclList(
-+            [
-+              BinOp(
-+                StrLit(),
-+                +,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              StrLit()
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                *,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                &&,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                ->,
-+                StrLit()
-+              )
-+            ]
-+          )
+@@ -3831,17 +3832,17 @@
+             ]
+           )
          ),
 -        O = 
 -          EmptyExp())
@@ -2712,26 +1190,7 @@
      )
    )
  )
-@@ -3321,7 +3866,17 @@
-       Constant: false,
-       Base Type: string,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     j,
-     Decllist(),
-@@ -3343,6 +3898,12 @@
+@@ -3897,6 +3898,12 @@
              DecLit(0),
              ExpList(
                DecLit(0)
@@ -2744,7 +1203,7 @@
              )
            ),
            !
-@@ -3380,7 +3941,7 @@
+@@ -3934,7 +3941,7 @@
        Decllist()
      ),
      ipA = 
@@ -2753,16 +1212,8 @@
  )
  ################################################################################
  typedef int	 T;var const   	int***[]    U ;fun	     void**[][]  k	(	string[""][""][""]	 m,	 T***	b,	void  	z, void*	s, int[""] Dc)if(m6="".""&&"x\b")return	{""};struct	  		aE{		T	 q;	string*	 	 IsfVE; string[""&""][""||""][""+""][""]	K;}var const	 void*[""*""]	 q	;fun		 string	FI 		( string	  j6,	  string**[""][""][""] a, 	 void W0,  T u,	T****[][][]	C,  int*[][] 	T81ZLW)if(FV50|0<z5q+A)while(0&k)while(0)break;	else			""();struct		D{		int	 	 D;	T		c374;		T*	wtT;  void*[][]			oWs88;}var			const		int	C  =g854()();fun 	 void a 	  ( 		 void rx)break;
-@@ -3402,64 +3963,89 @@
-       Constant: true,
-       Base Type: int,
-       Pointer Stars: 3,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+      )
+@@ -3963,7 +3970,7 @@
+       )
      ),
      U = 
 -      EmptyExp())
@@ -2770,111 +1221,7 @@
    FunDecl(
      Type(
        Constant: false,
-       Base Type: void,
-       Pointer Stars: 2,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     k,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        m = 
--          EmptyExp())
--      VarDecl(
-+        m
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 3,
-           Decllist()
-         ),
--        b = 
--          EmptyExp())
--      VarDecl(
-+        b
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        z = 
--          EmptyExp())
--      VarDecl(
-+        z
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 1,
-           Decllist()
-         ),
--        s = 
--          EmptyExp())
--      VarDecl(
-+        s
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        Dc = 
--          EmptyExp())
-+        Dc
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -3477,7 +4063,9 @@
-         ),
-       Then: 
-         Return(
--          StrLit()
-+          ExpList(
-+            StrLit()
-+          )
-         ),
-       Else: 
-         EmptyStmt()
-@@ -3486,33 +4074,58 @@
+@@ -4067,25 +4074,25 @@
    StructDecl(
      aE,
      DeclList(
@@ -2907,34 +1254,9 @@
          Type(
            Constant: false,
            Base Type: string,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              BinOp(
-+                StrLit(),
-+                &,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                ||,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                +,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
+@@ -4117,8 +4124,8 @@
+             ]
+           )
          ),
 -        K = 
 -          EmptyExp())
@@ -2943,20 +1265,8 @@
      )
    )
    VarDecl(
-@@ -3520,10 +4133,18 @@
-       Constant: true,
-       Base Type: void,
-       Pointer Stars: 1,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            *,
-+            StrLit()
-+          )
-+        ]
-+      )
+@@ -4137,7 +4144,7 @@
+       )
      ),
      q = 
 -      EmptyExp())
@@ -2964,116 +1274,7 @@
    FunDecl(
      Type(
        Constant: false,
-@@ -3533,60 +4154,87 @@
-     ),
-     FI,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        j6 = 
--          EmptyExp())
--      VarDecl(
-+        j6
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 2,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        a = 
--          EmptyExp())
--      VarDecl(
-+        a
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        W0 = 
--          EmptyExp())
--      VarDecl(
-+        W0
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        u = 
--          EmptyExp())
--      VarDecl(
-+        u
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 4,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
-         ),
--        C = 
--          EmptyExp())
--      VarDecl(
-+        C
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
-         ),
--        T81ZLW = 
--          EmptyExp())
-+        T81ZLW
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -3631,42 +4279,49 @@
+@@ -4272,34 +4279,34 @@
    StructDecl(
      D,
      DeclList(
@@ -3118,16 +1319,9 @@
          Type(
            Constant: false,
            Base Type: void,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -4313,8 +4320,8 @@
+             ]
+           )
          ),
 -        oWs88 = 
 -          EmptyExp())
@@ -3136,26 +1330,7 @@
      )
    )
    VarDecl(
-@@ -3693,15 +4348,15 @@
-     ),
-     a,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        rx = 
--          EmptyExp())
-+        rx
-+      )
-     ),
-     BreakStmt()
-   )
-@@ -3724,15 +4379,15 @@
+@@ -4372,15 +4379,15 @@
    StructDecl(
      F6,
      DeclList(
@@ -3174,7 +1349,7 @@
      )
    )
  )
-@@ -3754,65 +4409,69 @@
+@@ -4402,34 +4409,34 @@
    UnionDecl(
    d7X,
      DeclList(
@@ -3219,13 +1394,9 @@
          Type(
            Constant: false,
            Base Type: void,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -4440,31 +4447,31 @@
+             ]
+           )
          ),
 -        x = 
 -          EmptyExp())
@@ -3263,61 +1434,7 @@
      )
    )
    FunDecl(
-@@ -3820,34 +4479,65 @@
-       Constant: false,
-       Base Type: string,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            ->,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          UnaryExp(
-+            StrLit(),
-+            &
-+          )
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            .,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          ID(A306)
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            <,
-+            StrLit()
-+          )
-+        ]
-+      )
-     ),
-     Wakt,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        WW92 = 
--          EmptyExp())
-+        WW92
-+      )
-     ),
-     BreakStmt()
-   )
+@@ -4522,15 +4529,15 @@
    UnionDecl(
    OLRd973,
      DeclList(
@@ -3336,57 +1453,7 @@
      )
    )
  )
-@@ -3875,24 +4565,24 @@
-     ),
-     r,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        j = 
--          EmptyExp())
--      VarDecl(
-+        j
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        c = 
--          EmptyExp())
-+        c
-+      )
-     ),
-     Return(
-       DecLit(7)
-@@ -3903,7 +4593,17 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     U8,
-     Decllist(),
-@@ -3942,33 +4642,33 @@
+@@ -4635,33 +4642,33 @@
    StructDecl(
      u,
      DeclList(
@@ -3429,24 +1496,7 @@
      )
    )
    FunDecl(
-@@ -3976,7 +4676,15 @@
-       Constant: false,
-       Base Type: void,
-       Pointer Stars: 1,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            <,
-+            StrLit()
-+          )
-+        ]
-+      )
-     ),
-     q,
-     Decllist(),
-@@ -4023,15 +4731,15 @@
+@@ -4724,15 +4731,15 @@
    StructDecl(
      o,
      DeclList(
@@ -3465,16 +1515,8 @@
      )
    )
    VarDecl(
-@@ -4039,22 +4747,26 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+      )
+@@ -4747,19 +4754,19 @@
+       )
      ),
      Y = 
 -      EmptyExp())
@@ -3497,7 +1539,7 @@
      )
    )
  )
-@@ -4076,42 +4788,46 @@
+@@ -4781,25 +4788,25 @@
    UnionDecl(
    w,
      DeclList(
@@ -3530,13 +1572,9 @@
          Type(
            Constant: false,
            Base Type: string,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+          )
+@@ -4810,17 +4817,17 @@
+             ]
+           )
          ),
 -        K = 
 -          EmptyExp())
@@ -3557,7 +1595,7 @@
      )
    )
    VarDecl(
-@@ -4122,7 +4838,7 @@
+@@ -4831,7 +4838,7 @@
        Decllist()
      ),
      x = 
@@ -3566,50 +1604,7 @@
  )
  ################################################################################
  typedef	int 		T;fun  		void*   X3	 ( string m, 	void[""]	c482)return 		 {"",{""}};union y{ 	void	j;}
-@@ -4148,41 +4864,50 @@
-     ),
-     X3,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        m = 
--          EmptyExp())
--      VarDecl(
-+        m
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        c482 = 
--          EmptyExp())
-+        c482
-+      )
-     ),
-     Return(
--      StrLit()
-+      ExpList(
-+        StrLit()
-+        ExpList(
-+          StrLit()
-+        )
-+      )
-     )
-   )
+@@ -4892,15 +4899,15 @@
    UnionDecl(
    y,
      DeclList(
@@ -3628,24 +1623,7 @@
      )
    )
  )
-@@ -4206,7 +4931,15 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            &&,
-+            StrLit()
-+          )
-+        ]
-+      )
-     ),
-     m45 = 
-       FunExp(
-@@ -4232,24 +4965,24 @@
+@@ -4958,24 +4965,24 @@
    UnionDecl(
    R228,
      DeclList(
@@ -3676,75 +1654,8 @@
      )
    )
  )
-@@ -4277,33 +5010,47 @@
-     ),
-     C,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        O = 
--          EmptyExp())
--      VarDecl(
-+        O
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
-         ),
--        hO = 
--          EmptyExp())
--      VarDecl(
-+        hO
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 1,
-           Decllist()
-         ),
--        E = 
--          EmptyExp())
-+        E
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -4386,10 +5133,14 @@
-       Constant: false,
-       Base Type: string,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+      )
+@@ -5133,7 +5140,7 @@
+       )
      ),
      Lcl5 = 
 -      EmptyExp())
@@ -3752,7 +1663,7 @@
  )
  ################################################################################
  typedef 		 int	  T;var	const  	int		zg		;
-@@ -4414,7 +5165,7 @@
+@@ -5158,7 +5165,7 @@
        Decllist()
      ),
      zg = 
@@ -3761,50 +1672,7 @@
  )
  ################################################################################
  typedef 	int   				 T;var   	 	 T****[""("")]["\40"] K34	={{0}};
-@@ -4436,10 +5187,26 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 4,
--      Decllist()
-+      DeclList(
-+        [
-+          FunExp(
-+            StrLit(),
-+            ExpList(
-+              StrLit()
-+            )
-+          )
-+        ]
-+        [
-+          StrLit( )
-+        ]
-+      )
-     ),
-     K34 = 
--      DecLit(0))
-+      ExpList(
-+        ExpList(
-+          DecLit(0)
-+        )
-+      ))
- )
- ################################################################################
- typedef	int  T;var const 	int* 	B 			   ={0,{""},0()};struct f{	string		w43238;}var  			void  	 H	 			 	=""&&0*(0);struct	b3{ 	 	int**[][]	J;}
-@@ -4464,19 +5231,28 @@
-       Decllist()
-     ),
-     B = 
--      DecLit(0))
-+      ExpList(
-+        DecLit(0)
-+        ExpList(
-+          StrLit()
-+        )
-+        FunExp(
-+          DecLit(0),
-+          Explist()
-+        )
-+      ))
+@@ -5237,15 +5244,15 @@
    StructDecl(
      f,
      DeclList(
@@ -3823,7 +1691,7 @@
      )
    )
    VarDecl(
-@@ -4499,15 +5275,22 @@
+@@ -5268,7 +5275,7 @@
    StructDecl(
      b3,
      DeclList(
@@ -3832,16 +1700,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 2,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -5282,8 +5289,8 @@
+             ]
+           )
          ),
 -        J = 
 -          EmptyExp())
@@ -3850,7 +1711,7 @@
      )
    )
  )
-@@ -4534,7 +5317,7 @@
+@@ -5310,7 +5317,7 @@
        Decllist()
      ),
      x = 
@@ -3859,7 +1720,7 @@
  )
  ################################################################################
  typedef	int T;struct j{ 	int***[][][]  ugN3;}struct	Y0{ int[""+""] e;}
-@@ -4554,29 +5337,47 @@
+@@ -5330,7 +5337,7 @@
    StructDecl(
      j,
      DeclList(
@@ -3868,19 +1729,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 3,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -5347,14 +5354,14 @@
+             ]
+           )
          ),
 -        ugN3 = 
 -          EmptyExp())
@@ -3896,17 +1747,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              BinOp(
-+                StrLit(),
-+                +,
-+                StrLit()
-+              )
-+            ]
-+          )
+@@ -5369,8 +5376,8 @@
+             ]
+           )
          ),
 -        e = 
 -          EmptyExp())
@@ -3915,62 +1758,7 @@
      )
    )
  )
-@@ -4604,24 +5405,24 @@
-     ),
-     x,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        V86 = 
--          EmptyExp())
--      VarDecl(
-+        V86
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        M = 
--          EmptyExp())
-+        M
-+      )
-     ),
-     WhileStmt(
-       Check:
-@@ -4676,7 +5477,22 @@
-       Constant: false,
-       Base Type: void,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          FunExp(
-+            StrLit(),
-+            ExpList(
-+              StrLit()
-+              StrLit()
-+              StrLit()
-+              StrLit()
-+              StrLit()
-+              StrLit()
-+              StrLit()
-+            )
-+          )
-+        ]
-+      )
-     ),
-     u,
-     Decllist(),
-@@ -4788,15 +5604,22 @@
+@@ -5597,7 +5604,7 @@
    StructDecl(
      Jx,
      DeclList(
@@ -3979,16 +1767,9 @@
          Type(
            Constant: false,
            Base Type: void,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -5611,8 +5618,8 @@
+             ]
+           )
          ),
 -        f = 
 -          EmptyExp())
@@ -3997,199 +1778,7 @@
      )
    )
  )
-@@ -4820,28 +5643,51 @@
-       Constant: false,
-       Base Type: int,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          FunExp(
-+            StrLit(),
-+            ExpList(
-+              StrLit()
-+            )
-+          )
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            &,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            +,
-+            StrLit()
-+          )
-+        ]
-+      )
-     ),
-     Q34,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        F = 
--          EmptyExp())
--      VarDecl(
-+        F
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        l = 
--          EmptyExp())
-+        l
-+      )
-     ),
-     BreakStmt()
-   )
-@@ -4850,10 +5696,19 @@
-       Constant: true,
-       Base Type: string,
-       Pointer Stars: 1,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     V = 
--      StrLit())
-+      ExpList(
-+        ExpList(
-+          StrLit()
-+          DecLit(0)
-+        )
-+      ))
-   FunDecl(
-     Type(
-       Constant: false,
-@@ -4863,33 +5718,41 @@
-     ),
-     Na,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 2,
-           Decllist()
-         ),
--        X = 
--          EmptyExp())
--      VarDecl(
-+        X
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        F0 = 
--          EmptyExp())
--      VarDecl(
-+        F0
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+          )
-         ),
--        VP = 
--          EmptyExp())
-+        VP
-+      )
-     ),
-     BreakStmt()
-   )
-@@ -4925,28 +5788,49 @@
-       Constant: false,
-       Base Type: string,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            &,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          UnaryExp(
-+            StrLit(),
-+            !
-+          )
-+        ]
-+      )
-     ),
-     eGx,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
-         ),
--        d3 = 
--          EmptyExp())
--      VarDecl(
-+        d3
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        L = 
--          EmptyExp())
-+        L
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -4986,24 +5870,32 @@
+@@ -5863,7 +5870,7 @@
    StructDecl(
      a,
      DeclList(
@@ -4198,17 +1787,9 @@
          Type(
            Constant: false,
            Base Type: T,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              BinOp(
-+                StrLit(),
-+                <,
-+                StrLit()
-+              )
-+            ]
-+          )
+@@ -5878,17 +5885,17 @@
+             ]
+           )
          ),
 -        wCMS5 = 
 -          EmptyExp())
@@ -4229,7 +1810,7 @@
      )
    )
  )
-@@ -5038,6 +5930,13 @@
+@@ -5923,6 +5930,13 @@
              StrLit(J	),
              ExpList(
                ID(u)
@@ -4243,31 +1824,7 @@
              )
            ),
            |,
-@@ -5088,15 +5987,19 @@
-     ),
-     f,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
-         ),
--        H5 = 
--          EmptyExp())
-+        H5
-+      )
-     ),
-     WhileStmt(
-       Check:
-@@ -5137,38 +6040,63 @@
+@@ -6026,16 +6040,16 @@
    UnionDecl(
    b,
      DeclList(
@@ -4288,34 +1845,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 4,
--          Decllist()
-+          DeclList(
-+            [
-+              BinOp(
-+                StrLit(),
-+                ||,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                |,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              StrLit()
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                +,
-+                StrLit()
-+              )
-+            ]
-+          )
+@@ -6067,22 +6081,22 @@
+             ]
+           )
          ),
 -        z = 
 -          EmptyExp())
@@ -4341,7 +1873,7 @@
      )
    )
  )
-@@ -5190,47 +6118,51 @@
+@@ -6104,30 +6118,30 @@
    StructDecl(
      p,
      DeclList(
@@ -4379,13 +1911,9 @@
          Type(
            Constant: false,
            Base Type: string,
-           Pointer Stars: 3,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -6138,17 +6152,17 @@
+             ]
+           )
          ),
 -        N0 = 
 -          EmptyExp())
@@ -4406,7 +1934,7 @@
      )
    )
    VarDecl(
-@@ -5241,7 +6173,7 @@
+@@ -6159,7 +6173,7 @@
        Decllist()
      ),
      I = 
@@ -4415,59 +1943,7 @@
    FunDecl(
      Type(
        Constant: false,
-@@ -5318,15 +6250,15 @@
-     ),
-     q,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        G = 
--          EmptyExp())
-+        G
-+      )
-     ),
-     ExprStmt(
-       StrLit()
-@@ -5337,31 +6269,55 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 1,
--      Decllist()
-+      DeclList(
-+        [
-+          FunExp(
-+            StrLit(),
-+            Explist()
-+          )
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            .,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          FunExp(
-+            StrLit(),
-+            Explist()
-+          )
-+        ]
-+      )
-     ),
-     oI06h = 
--      ID(W2))
-+      ExpList(
-+        ExpList(
-+          ID(W2)
-+        )
-+      ))
+@@ -6286,24 +6300,24 @@
    StructDecl(
      cbg,
      DeclList(
@@ -4498,26 +1974,7 @@
      )
    )
    FunDecl(
-@@ -5373,15 +6329,15 @@
-     ),
-     n,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        Ch = 
--          EmptyExp())
-+        Ch
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -5389,24 +6345,24 @@
+@@ -6331,24 +6345,24 @@
            StructDecl(
              fn,
              DeclList(
@@ -4548,7 +2005,7 @@
              )
            )
          )
-@@ -5463,28 +6419,32 @@
+@@ -6405,20 +6419,20 @@
        Decllist()
      ),
      t = 
@@ -4574,13 +2031,9 @@
          Type(
            Constant: false,
            Base Type: T,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -6429,8 +6443,8 @@
+             ]
+           )
          ),
 -        m7 = 
 -          EmptyExp())
@@ -4589,7 +2042,7 @@
      )
    )
  )
-@@ -5511,7 +6471,7 @@
+@@ -6457,7 +6471,7 @@
        Decllist()
      ),
      y6 = 
@@ -4598,120 +2051,7 @@
  )
  ################################################################################
  typedef	int	T;var 	  		 const				 		T****  y	 =Q+p&&0;
-@@ -5566,7 +6526,14 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     l1Llx,
-     Decllist(),
-@@ -5598,9 +6565,11 @@
-       Decllist()
-     ),
-     d25K829 = 
--      AssignExp(
--        ID(V),
--        StrLit()
-+      ExpList(
-+        AssignExp(
-+          ID(V),
-+          StrLit()
-+        )
-       ))
-   FunDecl(
-     Type(
-@@ -5611,24 +6580,24 @@
-     ),
-     L,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 1,
-           Decllist()
-         ),
--        d4 = 
--          EmptyExp())
--      VarDecl(
-+        d4
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 2,
-           Decllist()
-         ),
--        j7 = 
--          EmptyExp())
-+        j7
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -5658,13 +6627,25 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     KMfJ = 
--      BinOp(
--        StrLit(),
--        <,
--        StrLit()
-+      ExpList(
-+        BinOp(
-+          StrLit(),
-+          <,
-+          StrLit()
-+        )
-+        ExpList(
-+          StrLit()
-+        )
-       ))
-   VarDecl(
-     Type(
-@@ -5674,7 +6655,18 @@
-       Decllist()
-     ),
-     Q5l = 
--      StrLit())
-+      ExpList(
-+        StrLit()
-+        ID(gUz5)
-+        ExpList(
-+          StrLit()
-+        )
-+        BinOp(
-+          ID(K4),
-+          +,
-+          StrLit(Z	)
-+        )
-+      ))
- )
- ################################################################################
- typedef	int	T;union 	dHgD{  	T D;}
-@@ -5694,15 +6686,15 @@
+@@ -6672,15 +6686,15 @@
    UnionDecl(
    dHgD,
      DeclList(
@@ -4730,7 +2070,7 @@
      )
    )
  )
-@@ -5724,42 +6716,42 @@
+@@ -6702,42 +6716,42 @@
    UnionDecl(
    s,
      DeclList(
@@ -4785,79 +2125,7 @@
      )
    )
  )
-@@ -5787,51 +6779,55 @@
-     ),
-     w,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 1,
-           Decllist()
-         ),
--        Q3 = 
--          EmptyExp())
--      VarDecl(
-+        Q3
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        r26 = 
--          EmptyExp())
--      VarDecl(
-+        r26
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 2,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
-         ),
--        X2 = 
--          EmptyExp())
--      VarDecl(
-+        X2
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        P8o74 = 
--          EmptyExp())
--      VarDecl(
-+        P8o74
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        d393 = 
--          EmptyExp())
-+        d393
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -5839,33 +6835,37 @@
+@@ -6821,16 +6835,16 @@
            StructDecl(
              V,
              DeclList(
@@ -4878,13 +2146,9 @@
                  Type(
                    Constant: false,
                    Base Type: void,
-                   Pointer Stars: 1,
--                  Decllist()
-+                  DeclList(
-+                    [
-+                      EmptyExp()
-+                    ]
-+                  )
+@@ -6841,17 +6855,17 @@
+                     ]
+                   )
                  ),
 -                F2 = 
 -                  EmptyExp())
@@ -4905,26 +2169,7 @@
              )
            )
          )
-@@ -5907,15 +6907,15 @@
-                   ),
-                   m,
-                   DeclList(
--                    VarDecl(
-+                    Parameter(
-                       Type(
-                         Constant: false,
-                         Base Type: void,
-                         Pointer Stars: 0,
-                         Decllist()
-                       ),
--                      IY = 
--                        EmptyExp())
-+                      IY
-+                    )
-                   ),
-                   BreakStmt()
-                 )
-@@ -5949,7 +6949,7 @@
+@@ -6935,7 +6949,7 @@
                      Decllist()
                    ),
                    F = 
@@ -4933,7 +2178,7 @@
                  VarDecl(
                    Type(
                      Constant: false,
-@@ -5958,7 +6958,7 @@
+@@ -6944,7 +6958,7 @@
                      Decllist()
                    ),
                    y1R3n = 
@@ -4942,7 +2187,7 @@
                )
              Statements:
                 StmtList(
-@@ -5972,24 +6972,24 @@
+@@ -6958,24 +6972,24 @@
                        UnionDecl(
                        k2,
                          DeclList(
@@ -4973,7 +2218,7 @@
                          )
                        )
                        VarDecl(
-@@ -6000,7 +7000,7 @@
+@@ -6986,7 +7000,7 @@
                            Decllist()
                          ),
                          w = 
@@ -4982,7 +2227,7 @@
                      )
                    Statements:
                       StmtList()
-@@ -6066,15 +7066,15 @@
+@@ -7052,15 +7066,15 @@
    UnionDecl(
    hH,
      DeclList(
@@ -5001,26 +2246,7 @@
      )
    )
    FunDecl(
-@@ -6086,15 +7086,15 @@
-     ),
-     qZ2,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        w4 = 
--          EmptyExp())
-+        w4
-+      )
-     ),
-     IfStmt(
-       Check: 
-@@ -6204,15 +7204,15 @@
+@@ -7190,15 +7204,15 @@
    UnionDecl(
    W,
      DeclList(
@@ -5039,54 +2265,7 @@
      )
    )
  )
-@@ -6236,7 +7236,17 @@
-       Constant: false,
-       Base Type: int,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     gN,
-     Decllist(),
-@@ -6247,19 +7257,23 @@
-       Constant: false,
-       Base Type: T,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     g,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 5,
-           Decllist()
-         ),
--        ji = 
--          EmptyExp())
-+        ji
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -6290,7 +7304,7 @@
+@@ -7290,7 +7304,7 @@
        Decllist()
      ),
      A = 
@@ -5095,7 +2274,7 @@
    VarDecl(
      Type(
        Constant: false,
-@@ -6299,7 +7313,7 @@
+@@ -7299,7 +7313,7 @@
        Decllist()
      ),
      G1 = 
@@ -5104,24 +2283,7 @@
    VarDecl(
      Type(
        Constant: true,
-@@ -6308,28 +7322,48 @@
-       Decllist()
-     ),
-     hJ = 
--      DecLit(0))
-+      ExpList(
-+        DecLit(0)
-+        ArrayExp(
-+          StrLit(),
-+          ExpList(
-+            StrLit()
-+          )
-+        )
-+        ExpList(
-+          StrLit()
-+          StrLit(A)
-+        )
-+      ))
+@@ -7324,16 +7338,16 @@
    UnionDecl(
    e8,
      DeclList(
@@ -5142,17 +2304,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              BinOp(
-+                StrLit(),
-+                *,
-+                StrLit()
-+              )
-+            ]
-+          )
+@@ -7348,8 +7362,8 @@
+             ]
+           )
          ),
 -        e = 
 -          EmptyExp())
@@ -5161,20 +2315,7 @@
      )
    )
  )
-@@ -6353,7 +7387,11 @@
-       Constant: false,
-       Base Type: void,
-       Pointer Stars: 3,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     o,
-     Decllist(),
-@@ -6410,19 +7448,19 @@
+@@ -7434,19 +7448,19 @@
        Decllist()
      ),
      Wd = 
@@ -5198,7 +2339,7 @@
      )
    )
  )
-@@ -6444,33 +7482,33 @@
+@@ -7468,33 +7482,33 @@
    UnionDecl(
    n,
      DeclList(
@@ -5241,66 +2382,7 @@
      )
    )
    FunDecl(
-@@ -6482,57 +7520,61 @@
-     ),
-     z,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        k = 
--          EmptyExp())
--      VarDecl(
-+        k
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+          )
-         ),
--        wP = 
--          EmptyExp())
--      VarDecl(
-+        wP
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        n = 
--          EmptyExp())
--      VarDecl(
-+        n
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        Wx = 
--          EmptyExp())
-+        Wx
-+      )
-     ),
-     BreakStmt()
-   )
+@@ -7552,15 +7566,15 @@
    StructDecl(
      b,
      DeclList(
@@ -5319,54 +2401,7 @@
      )
    )
  )
-@@ -6556,35 +7598,77 @@
-       Constant: false,
-       Base Type: void,
-       Pointer Stars: 1,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            ||,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          ID(qZ3q)
-+        ]
-+        [
-+          StrLit()
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            ->,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            <,
-+            StrLit()
-+          )
-+        ]
-+      )
-     ),
-     Ei,
-     Decllist(),
-     Return(
--      StrLit()
-+      ExpList(
-+        StrLit()
-+        ID(DZDY)
-+        ExpList(
-+          StrLit()
-+        )
-+      )
-     )
-   )
+@@ -7629,16 +7643,16 @@
    UnionDecl(
    Md,
      DeclList(
@@ -5387,17 +2422,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 1,
--          Decllist()
-+          DeclList(
-+            [
-+              BinOp(
-+                StrLit(),
-+                ->,
-+                StrLit()
-+              )
-+            ]
-+          )
+@@ -7653,8 +7667,8 @@
+             ]
+           )
          ),
 -        Eq = 
 -          EmptyExp())
@@ -5406,7 +2433,7 @@
      )
    )
  )
-@@ -6606,24 +7690,24 @@
+@@ -7676,24 +7690,24 @@
    UnionDecl(
    w,
      DeclList(
@@ -5437,26 +2464,16 @@
      )
    )
    VarDecl(
-@@ -6634,24 +7718,38 @@
-       Decllist()
-     ),
-     w = 
--      ArrayExp(
--        StrLit(),
-+      ExpList(
-+        ArrayExp(
-+          StrLit(),
-+          ExpList(
+@@ -7709,6 +7723,8 @@
+           StrLit(),
+           ExpList(
+             StrLit()
 +            StrLit()
 +            StrLit()
-+            StrLit()
-+          )
-+        )
-         ExpList(
--          StrLit()
-+          ID(V)
+           )
          )
-       ))
+         ExpList(
+@@ -7718,7 +7734,7 @@
    UnionDecl(
    L4,
      DeclList(
@@ -5465,16 +2482,14 @@
          Type(
            Constant: false,
            Base Type: string,
-           Pointer Stars: 2,
--          Decllist()
-+          DeclList(
-+            [
-+              DecLit(2)
-+            ]
-+            [
+@@ -7728,12 +7744,12 @@
+               DecLit(2)
+             ]
+             [
+-              DecLit(641032)
 +              DecLit(213530)
-+            ]
-+          )
+             ]
+           )
          ),
 -        ZM = 
 -          EmptyExp())
@@ -5483,7 +2498,7 @@
      )
    )
    VarDecl(
-@@ -6662,28 +7760,38 @@
+@@ -7744,11 +7760,11 @@
        Decllist()
      ),
      D = 
@@ -5497,19 +2512,9 @@
          Type(
            Constant: false,
            Base Type: string,
-           Pointer Stars: 2,
--          Decllist()
-+          DeclList(
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+            [
-+              EmptyExp()
-+            ]
-+          )
+@@ -7765,17 +7781,17 @@
+             ]
+           )
          ),
 -        l = 
 -          EmptyExp())
@@ -5530,7 +2535,7 @@
      )
    )
    FunDecl(
-@@ -6700,42 +7808,60 @@
+@@ -7792,16 +7808,16 @@
    StructDecl(
      n,
      DeclList(
@@ -5551,13 +2556,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 4,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+          )
+@@ -7812,9 +7828,9 @@
+             ]
+           )
          ),
 -        c2 = 
 -          EmptyExp())
@@ -5568,23 +2569,9 @@
          Type(
            Constant: false,
            Base Type: int,
-           Pointer Stars: 2,
--          Decllist()
-+          DeclList(
-+            [
-+              BinOp(
-+                StrLit(),
-+                |,
-+                StrLit()
-+              )
-+            ]
-+            [
-+              DecLit(0)
-+            ]
-+            [
-+              DecLit(62446)
-+            ]
-+          )
+@@ -7835,17 +7851,17 @@
+             ]
+           )
          ),
 -        M = 
 -          EmptyExp())
@@ -5605,26 +2592,7 @@
      )
    )
  )
-@@ -6763,15 +7889,15 @@
-     ),
-     np,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: void,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        nY57 = 
--          EmptyExp())
-+        nY57
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -6806,7 +7932,7 @@
+@@ -7916,7 +7932,7 @@
        Decllist()
      ),
      y = 
@@ -5633,41 +2601,7 @@
  )
  ################################################################################
  typedef   int  T;fun 			string****[][][]	K	( string 	O3TD)0||w55.W96&&"";var						string		e3	 	  ;var const 			 	T t6			 ="\xE\10z\26\x3";
-@@ -6828,19 +7954,29 @@
-       Constant: false,
-       Base Type: string,
-       Pointer Stars: 4,
--      Decllist()
-+      DeclList(
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+        [
-+          EmptyExp()
-+        ]
-+      )
-     ),
-     K,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: string,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        O3TD = 
--          EmptyExp())
-+        O3TD
-+      )
-     ),
-     ExprStmt(
-       BinOp(
-@@ -6866,7 +8002,7 @@
+@@ -7986,7 +8002,7 @@
        Decllist()
      ),
      e3 = 
@@ -5676,7 +2610,7 @@
    VarDecl(
      Type(
        Constant: true,
-@@ -6906,15 +8042,15 @@
+@@ -8026,15 +8042,15 @@
    StructDecl(
      e1,
      DeclList(
@@ -5695,49 +2629,7 @@
      )
    )
    FunDecl(
-@@ -6922,12 +8058,39 @@
-       Constant: false,
-       Base Type: void,
-       Pointer Stars: 0,
--      Decllist()
-+      DeclList(
-+        [
-+          UnaryExp(
-+            StrLit(),
-+            &
-+          )
-+        ]
-+        [
-+          DecLit(15)
-+        ]
-+        [
-+          FunExp(
-+            StrLit(),
-+            Explist()
-+          )
-+        ]
-+        [
-+          FunExp(
-+            StrLit(),
-+            Explist()
-+          )
-+        ]
-+      )
-     ),
-     Qbh3,
-     Decllist(),
-     Return(
--      ID(O)
-+      ExpList(
-+        ID(O)
-+        ExpList(
-+          StrLit()
-+        )
-+      )
-     )
-   )
- )
-@@ -6975,7 +8138,7 @@
+@@ -8122,7 +8138,7 @@
                Decllist()
              ),
              zt = 
@@ -5746,7 +2638,7 @@
          )
        Statements:
           StmtList()
-@@ -7000,47 +8163,47 @@
+@@ -8147,47 +8163,47 @@
    StructDecl(
      sm,
      DeclList(
@@ -5806,50 +2698,7 @@
      )
    )
  )
-@@ -7068,27 +8231,35 @@
-     ),
-     M36,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: int,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        aq = 
--          EmptyExp())
--      VarDecl(
-+        aq
-+      )
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 0,
-           Decllist()
-         ),
--        dr = 
--          EmptyExp())
-+        dr
-+      )
-     ),
-     Return(
--      StrLit()
-+      ExpList(
-+        StrLit()
-+        DecLit(0)
-+        BinOp(
-+          StrLit(),
-+          &&,
-+          StrLit()
-+        )
-+      )
-     )
-   )
-   VarDecl(
-@@ -7099,7 +8270,7 @@
+@@ -8254,7 +8270,7 @@
        Decllist()
      ),
      Js = 
@@ -5858,26 +2707,7 @@
    FunDecl(
      Type(
        Constant: false,
-@@ -7109,15 +8280,15 @@
-     ),
-     Z4,
-     DeclList(
--      VarDecl(
-+      Parameter(
-         Type(
-           Constant: false,
-           Base Type: T,
-           Pointer Stars: 2,
-           Decllist()
-         ),
--        i4 = 
--          EmptyExp())
-+        i4
-+      )
-     ),
-     CompStmt(
-       Declarations:
-@@ -7139,19 +8310,19 @@
+@@ -8294,19 +8310,19 @@
                      Decllist()
                    ),
                    P = 
@@ -5901,41 +2731,8 @@
                    )
                  )
                  FunDecl(
-@@ -7245,16 +8416,38 @@
-       Decllist()
-     ),
-     x = 
--      StrLit())
-+      ExpList(
-+        StrLit()
-+        BinOp(
-+          ID(J4),
-+          ||,
-+          ID(W)
-+        )
-+      ))
-   VarDecl(
-     Type(
-       Constant: true,
-       Base Type: int,
-       Pointer Stars: 4,
--      Decllist()
-+      DeclList(
-+        [
-+          BinOp(
-+            StrLit(),
-+            &&,
-+            StrLit()
-+          )
-+        ]
-+        [
-+          BinOp(
-+            StrLit(),
-+            +,
-+            StrLit()
-+          )
-+        ]
-+      )
+@@ -8431,7 +8447,7 @@
+       )
      ),
      l = 
 -      EmptyExp())
@@ -5943,7 +2740,7 @@
  )
  ################################################################################
  typedef  int			   T;var 	const	  T	 Mow	;var const  	T h3 	={{"j"}};fun				  		  int***		 L 	()J->E*"".0;struct MW{ void	  L;}fun 		 string		 b6 (){	}var 		 	  	string Nx	;
-@@ -7279,7 +8472,7 @@
+@@ -8456,7 +8472,7 @@
        Decllist()
      ),
      Mow = 
@@ -5952,20 +2749,7 @@
    VarDecl(
      Type(
        Constant: true,
-@@ -7288,7 +8481,11 @@
-       Decllist()
-     ),
-     h3 = 
--      StrLit(j))
-+      ExpList(
-+        ExpList(
-+          StrLit(j)
-+        )
-+      ))
-   FunDecl(
-     Type(
-       Constant: false,
-@@ -7317,15 +8514,15 @@
+@@ -8498,15 +8514,15 @@
    StructDecl(
      MW,
      DeclList(
@@ -5984,7 +2768,7 @@
      )
    )
    FunDecl(
-@@ -7352,7 +8549,7 @@
+@@ -8533,7 +8549,7 @@
        Decllist()
      ),
      Nx = 
@@ -5993,7 +2777,7 @@
  )
  ################################################################################
  typedef		int	T;struct 	lY7C0{ 	string*	H90;}
-@@ -7372,15 +8569,15 @@
+@@ -8553,15 +8569,15 @@
    StructDecl(
      lY7C0,
      DeclList(
@@ -6012,7 +2796,7 @@
      )
    )
  )
-@@ -7407,7 +8604,7 @@
+@@ -8588,7 +8604,7 @@
        Decllist()
      ),
      pV = 
@@ -6021,7 +2805,7 @@
    FunDecl(
      Type(
        Constant: false,
-@@ -7422,79 +8619,94 @@
+@@ -8603,30 +8619,30 @@
    StructDecl(
      C,
      DeclList(
@@ -6059,20 +2843,9 @@
          Type(
            Constant: false,
            Base Type: void,
-           Pointer Stars: 5,
--          Decllist()
-+          DeclList(
-+            [
-+              StrLit()
-+            ]
-+            [
-+              BinOp(
-+                StrLit(),
-+                <,
-+                StrLit()
-+              )
-+            ]
-+          )
+@@ -8644,41 +8660,41 @@
+             ]
+           )
          ),
 -        ao6 = 
 -          EmptyExp())
@@ -6124,13 +2897,9 @@
          Type(
            Constant: false,
            Base Type: string,
-           Pointer Stars: 0,
--          Decllist()
-+          DeclList(
-+            [
-+              DecLit(966)
-+            ]
-+          )
+@@ -8689,8 +8705,8 @@
+             ]
+           )
          ),
 -        Uv = 
 -          EmptyExp())
