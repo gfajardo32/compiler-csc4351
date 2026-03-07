@@ -114,9 +114,9 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       String name = ctx.ID().getText();
       Type type = (Type) visit(ctx.type());
       Absyn initResult = visit(ctx.initialization());
-      Exp init = (initResult != null) ? (Exp) initResult : new EmptyExp(pos);
+      Exp init = (initResult != null) ? (Exp) initResult : new ExpList(pos);
       return new VarDecl(pos, type, name, init);
-   }
+   }  
 
    //visitFunDecl -Matthew
    @Override
@@ -147,7 +147,11 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       for (int i = 0; i < ctx.type().size(); i++) {
          Type fieldType = (Type) visit(ctx.type(i));
          String fieldName = ctx.ID(i + 1).getText();
-         fields.list.add(new VarDecl(pos, fieldType, fieldName, new EmptyExp(pos)));
+         if (ctx.STRUCT() != null) {
+               fields.list.add(new StructMember(pos, fieldType, fieldName));
+         } else {
+               fields.list.add(new UnionMember(pos, fieldType, fieldName));
+         }
       }
       if (ctx.STRUCT() != null) {
          return new StructDecl(pos, name, fields);
@@ -197,7 +201,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    @Override
    public Absyn visitInitialization(gParser.InitializationContext ctx) {
       if (ctx.ASSIGN() == null) {
-         return null;
+         return new ExpList(0);
       }
       int pos = ctx.getStart().getLine();
       return visit(ctx.initializer());
@@ -247,6 +251,8 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       int value;
       if (text.startsWith("0x") || text.startsWith("0X")) {
          value = Integer.parseInt(text.substring(2), 16);
+      } else if (text.startsWith("0") && text.length() > 1) {
+         value = Integer.parseInt(text, 8);  // octal
       } else {
          value = Integer.parseInt(text);
       }
@@ -304,9 +310,10 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
    public Absyn visitArrayExp(gParser.ArrayExpContext ctx) {
       int pos = ctx.getStart().getLine();
       Exp array = (Exp) visit(ctx.expr(0));
-      Exp index = (Exp) visit(ctx.expr(1));
       ExpList args = new ExpList(pos);
-      args.list.add(index);
+      for (int i = 1; i < ctx.expr().size(); i++) {
+         args.list.add((Exp) visit(ctx.expr(i)));
+      }
       return new ArrayExp(pos, array, args);
    }
 

@@ -271,16 +271,16 @@ DeclList(
   StructDecl(
     j,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 1,
           Decllist()
         ),
-        hT = 
-          EmptyExp())
-      VarDecl(
+        hT
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
@@ -297,8 +297,8 @@ DeclList(
             ]
           )
         ),
-        a = 
-          EmptyExp())
+        a
+      )
     )
   )
   FunDecl(
@@ -456,16 +456,16 @@ DeclList(
   UnionDecl(
   c,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        N = 
-          EmptyExp())
-      VarDecl(
+        N
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
@@ -488,17 +488,17 @@ DeclList(
             ]
           )
         ),
-        jJ = 
-          EmptyExp())
-      VarDecl(
+        jJ
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        ATi = 
-          EmptyExp())
+        ATi
+      )
     )
   )
 )
@@ -538,7 +538,7 @@ DeclList(
       )
     ),
     K23g3 = 
-      EmptyExp())
+      Explist())
   VarDecl(
     Type(
       Constant: true,
@@ -559,87 +559,87 @@ DeclList(
   UnionDecl(
   Y,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        d = 
-          EmptyExp())
-      VarDecl(
+        d
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        r = 
-          EmptyExp())
-      VarDecl(
+        r
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        Qn = 
-          EmptyExp())
-      VarDecl(
+        Qn
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        B9 = 
-          EmptyExp())
-      VarDecl(
+        B9
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 2,
           Decllist()
         ),
-        r = 
-          EmptyExp())
-      VarDecl(
+        r
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        Y = 
-          EmptyExp())
-      VarDecl(
+        Y
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        uqh0L4 = 
-          EmptyExp())
-      VarDecl(
+        uqh0L4
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        f9O1 = 
-          EmptyExp())
-      VarDecl(
+        f9O1
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        h9 = 
-          EmptyExp())
+        h9
+      )
     )
   )
 )
@@ -898,7 +898,7 @@ DeclList(
       Decllist()
     ),
     h = 
-      EmptyExp())
+      Explist())
   VarDecl(
     Type(
       Constant: false,
@@ -907,7 +907,7 @@ DeclList(
       Decllist()
     ),
     K = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef	int T;var  	  T		F	;
@@ -932,7 +932,7 @@ DeclList(
       Decllist()
     ),
     F = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef 	int	 T;var 	const	 string l ={"",{""},{l9T}};fun		  int[][][][][]	 w91   ( T**	 qj6,  	 int	 VbVi9596, 	 string*	N, 	void	 x)if(0&T3={""})if(P|b73ciO3Udg)while(0)break;	else	m;
@@ -1083,7 +1083,7 @@ DeclList(
   UnionDecl(
   q6,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
@@ -1094,9 +1094,9 @@ DeclList(
             ]
           )
         ),
-        DzmB = 
-          EmptyExp())
-      VarDecl(
+        DzmB
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
@@ -1110,8 +1110,8 @@ DeclList(
             ]
           )
         ),
-        R = 
-          EmptyExp())
+        R
+      )
     )
   )
 )
@@ -1133,47 +1133,47 @@ DeclList(
   UnionDecl(
   e,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        q8 = 
-          EmptyExp())
-      VarDecl(
+        q8
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        B = 
-          EmptyExp())
-      VarDecl(
+        B
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        yL = 
-          EmptyExp())
+        yL
+      )
     )
   )
   UnionDecl(
   S,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 1,
           Decllist()
         ),
-        O = 
-          EmptyExp())
+        O
+      )
     )
   )
   FunDecl(
@@ -1229,7 +1229,7 @@ DeclList(
               Decllist()
             ),
             t = 
-              EmptyExp())
+              Explist())
           VarDecl(
             Type(
               Constant: true,
@@ -1267,6 +1267,7 @@ DeclList(
                 StrLit(),
                 ExpList(
                   StrLit(\")
+                  StrLit(h)
                 )
               ),
             Then: 
@@ -1292,15 +1293,15 @@ DeclList(
                 UnionDecl(
                 r,
                   DeclList(
-                    VarDecl(
+                    UnionMember(
                       Type(
                         Constant: false,
                         Base Type: void,
                         Pointer Stars: 0,
                         Decllist()
                       ),
-                      d = 
-                        EmptyExp())
+                      d
+                    )
                   )
                 )
               )
@@ -1313,15 +1314,15 @@ DeclList(
                 UnionDecl(
                 R2U,
                   DeclList(
-                    VarDecl(
+                    UnionMember(
                       Type(
                         Constant: false,
                         Base Type: string,
                         Pointer Stars: 0,
                         Decllist()
                       ),
-                      e = 
-                        EmptyExp())
+                      e
+                    )
                   )
                 )
               )
@@ -1353,15 +1354,15 @@ DeclList(
   StructDecl(
     mH6,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        K = 
-          EmptyExp())
+        K
+      )
     )
   )
   FunDecl(
@@ -1391,7 +1392,7 @@ DeclList(
       Decllist()
     ),
     hA = 
-      DecLit(30020))
+      DecLit(12304))
   FunDecl(
     Type(
       Constant: false,
@@ -1459,33 +1460,33 @@ DeclList(
   StructDecl(
     ih,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        c974C = 
-          EmptyExp())
-      VarDecl(
+        c974C
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        KM = 
-          EmptyExp())
-      VarDecl(
+        KM
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        Mh9 = 
-          EmptyExp())
+        Mh9
+      )
     )
   )
 )
@@ -1564,7 +1565,7 @@ DeclList(
       Decllist()
     ),
     y = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef	int 	T;fun 		void	O  ()"n"*0&t4S|"\'";
@@ -1667,15 +1668,15 @@ DeclList(
   UnionDecl(
   K,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        u = 
-          EmptyExp())
+        u
+      )
     )
   )
 )
@@ -1697,15 +1698,15 @@ DeclList(
   StructDecl(
     J,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        Lx5 = 
-          EmptyExp())
+        Lx5
+      )
     )
   )
 )
@@ -1815,7 +1816,7 @@ DeclList(
       Decllist()
     ),
     p2 = 
-      EmptyExp())
+      Explist())
   VarDecl(
     Type(
       Constant: false,
@@ -1824,7 +1825,7 @@ DeclList(
       Decllist()
     ),
     e7 = 
-      EmptyExp())
+      Explist())
   FunDecl(
     Type(
       Constant: false,
@@ -1854,7 +1855,7 @@ DeclList(
           UnionDecl(
           d,
             DeclList(
-              VarDecl(
+              UnionMember(
                 Type(
                   Constant: false,
                   Base Type: void,
@@ -1865,8 +1866,8 @@ DeclList(
                     ]
                   )
                 ),
-                H30Q9z162 = 
-                  EmptyExp())
+                H30Q9z162
+              )
             )
           )
         )
@@ -1961,7 +1962,7 @@ DeclList(
       Decllist()
     ),
     a = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef int 		 	 	T;var	 		 string	p ;
@@ -1986,7 +1987,7 @@ DeclList(
       Decllist()
     ),
     p = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef int	 T;union V{ 		 void** 	w;	 	 int*[][]	M3; 			 void a;}
@@ -2006,16 +2007,16 @@ DeclList(
   UnionDecl(
   V,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 2,
           Decllist()
         ),
-        w = 
-          EmptyExp())
-      VarDecl(
+        w
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -2029,17 +2030,17 @@ DeclList(
             ]
           )
         ),
-        M3 = 
-          EmptyExp())
-      VarDecl(
+        M3
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        a = 
-          EmptyExp())
+        a
+      )
     )
   )
 )
@@ -2126,24 +2127,24 @@ DeclList(
   StructDecl(
     T6,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        J6t = 
-          EmptyExp())
-      VarDecl(
+        J6t
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        s4 = 
-          EmptyExp())
+        s4
+      )
     )
   )
 )
@@ -2170,7 +2171,7 @@ DeclList(
       Decllist()
     ),
     q7A = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef 		 	int	T;fun    	int  	o8					()return "\53\76";
@@ -2311,28 +2312,28 @@ DeclList(
       )
     ),
     p = 
-      EmptyExp())
+      Explist())
   UnionDecl(
   U2t,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 1,
           Decllist()
         ),
-        em0 = 
-          EmptyExp())
-      VarDecl(
+        em0
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        S = 
-          EmptyExp())
+        S
+      )
     )
   )
 )
@@ -2359,7 +2360,7 @@ DeclList(
       Decllist()
     ),
     te3zn = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef 			int 	T;fun	  	void   hy9w  ()if(X->0*0+0)if("j")return "";struct		 O79{ int***[022055][""<""]	 	 f;}
@@ -2418,14 +2419,14 @@ DeclList(
   StructDecl(
     O79,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 3,
           DeclList(
             [
-              DecLit(22055)
+              DecLit(9261)
             ]
             [
               BinOp(
@@ -2436,8 +2437,8 @@ DeclList(
             ]
           )
         ),
-        f = 
-          EmptyExp())
+        f
+      )
     )
   )
 )
@@ -2632,15 +2633,15 @@ DeclList(
   StructDecl(
     m,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 5,
           Decllist()
         ),
-        X = 
-          EmptyExp())
+        X
+      )
     )
   )
   VarDecl(
@@ -2666,7 +2667,7 @@ DeclList(
       )
     ),
     cktp = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef int	T;var				 	 	 string v8 =""(0)->("");
@@ -2720,38 +2721,38 @@ DeclList(
   UnionDecl(
   Y,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        J = 
-          EmptyExp())
+        J
+      )
     )
   )
   StructDecl(
     Tf,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        E = 
-          EmptyExp())
-      VarDecl(
+        E
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        j = 
-          EmptyExp())
+        j
+      )
     )
   )
   FunDecl(
@@ -2891,7 +2892,7 @@ DeclList(
       Decllist()
     ),
     DB6E3 = 
-      EmptyExp())
+      Explist())
   VarDecl(
     Type(
       Constant: true,
@@ -2900,7 +2901,7 @@ DeclList(
       Decllist()
     ),
     axQ = 
-      EmptyExp())
+      Explist())
   FunDecl(
     Type(
       Constant: false,
@@ -2994,16 +2995,16 @@ DeclList(
   StructDecl(
     FW,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 3,
           Decllist()
         ),
-        t = 
-          EmptyExp())
-      VarDecl(
+        t
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
@@ -3014,27 +3015,27 @@ DeclList(
             ]
           )
         ),
-        c = 
-          EmptyExp())
-      VarDecl(
+        c
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        q9 = 
-          EmptyExp())
-      VarDecl(
+        q9
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 1,
           Decllist()
         ),
-        p = 
-          EmptyExp())
-      VarDecl(
+        p
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
@@ -3045,9 +3046,9 @@ DeclList(
             ]
           )
         ),
-        S5 = 
-          EmptyExp())
-      VarDecl(
+        S5
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
@@ -3077,8 +3078,8 @@ DeclList(
             ]
           )
         ),
-        x6c7L = 
-          EmptyExp())
+        x6c7L
+      )
     )
   )
   VarDecl(
@@ -3165,11 +3166,11 @@ DeclList(
       Decllist()
     ),
     tO = 
-      EmptyExp())
+      Explist())
   UnionDecl(
   n,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
@@ -3189,26 +3190,26 @@ DeclList(
             ]
           )
         ),
-        BN = 
-          EmptyExp())
-      VarDecl(
+        BN
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        K = 
-          EmptyExp())
-      VarDecl(
+        K
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 1,
           Decllist()
         ),
-        DY = 
-          EmptyExp())
+        DY
+      )
     )
   )
 )
@@ -3279,16 +3280,16 @@ DeclList(
   UnionDecl(
   nW,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        npu1lS = 
-          EmptyExp())
-      VarDecl(
+        npu1lS
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -3329,8 +3330,8 @@ DeclList(
             ]
           )
         ),
-        L = 
-          EmptyExp())
+        L
+      )
     )
   )
 )
@@ -3461,7 +3462,7 @@ DeclList(
       )
     ),
     t47 = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef	int			T;union	Z97{	T D;  int*	WX6;	 	void J4;	 	int b;}
@@ -3481,42 +3482,42 @@ DeclList(
   UnionDecl(
   Z97,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        D = 
-          EmptyExp())
-      VarDecl(
+        D
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 1,
           Decllist()
         ),
-        WX6 = 
-          EmptyExp())
-      VarDecl(
+        WX6
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        J4 = 
-          EmptyExp())
-      VarDecl(
+        J4
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        b = 
-          EmptyExp())
+        b
+      )
     )
   )
 )
@@ -3567,7 +3568,7 @@ DeclList(
       Decllist()
     ),
     m = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef int	T;struct  u{	int	U;}fun	 		 int***[][][]	o	()return ""*""+""."";
@@ -3587,15 +3588,15 @@ DeclList(
   StructDecl(
     u,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        U = 
-          EmptyExp())
+        U
+      )
     )
   )
   FunDecl(
@@ -3652,25 +3653,25 @@ DeclList(
   UnionDecl(
   e,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 2,
           Decllist()
         ),
-        acd = 
-          EmptyExp())
-      VarDecl(
+        acd
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        U5E = 
-          EmptyExp())
-      VarDecl(
+        U5E
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
@@ -3691,8 +3692,8 @@ DeclList(
             ]
           )
         ),
-        H6CO18a = 
-          EmptyExp())
+        H6CO18a
+      )
     )
   )
   VarDecl(
@@ -3703,7 +3704,7 @@ DeclList(
       Decllist()
     ),
     Q = 
-      EmptyExp())
+      Explist())
   FunDecl(
     Type(
       Constant: false,
@@ -3743,7 +3744,7 @@ DeclList(
   StructDecl(
     Fp,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -3754,9 +3755,9 @@ DeclList(
             ]
           )
         ),
-        M54aE = 
-          EmptyExp())
-      VarDecl(
+        M54aE
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
@@ -3767,17 +3768,17 @@ DeclList(
             ]
           )
         ),
-        llw2 = 
-          EmptyExp())
-      VarDecl(
+        llw2
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 2,
           Decllist()
         ),
-        L9 = 
-          EmptyExp())
+        L9
+      )
     )
   )
   VarDecl(
@@ -3788,11 +3789,11 @@ DeclList(
       Decllist()
     ),
     R = 
-      EmptyExp())
+      Explist())
   UnionDecl(
   f,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
@@ -3831,17 +3832,17 @@ DeclList(
             ]
           )
         ),
-        O = 
-          EmptyExp())
-      VarDecl(
+        O
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        x = 
-          EmptyExp())
+        x
+      )
     )
   )
 )
@@ -3897,6 +3898,12 @@ DeclList(
             DecLit(0),
             ExpList(
               DecLit(0)
+              ArrayExp(
+                ID(v),
+                ExpList(
+                  StrLit()
+                )
+              )
             )
           ),
           !
@@ -3934,7 +3941,7 @@ DeclList(
       Decllist()
     ),
     ipA = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef int	 T;var const   	int***[]    U ;fun	     void**[][]  k	(	string[""][""][""]	 m,	 T***	b,	void  	z, void*	s, int[""] Dc)if(m6="".""&&"x\b")return	{""};struct	  		aE{		T	 q;	string*	 	 IsfVE; string[""&""][""||""][""+""][""]	K;}var const	 void*[""*""]	 q	;fun		 string	FI 		( string	  j6,	  string**[""][""][""] a, 	 void W0,  T u,	T****[][][]	C,  int*[][] 	T81ZLW)if(FV50|0<z5q+A)while(0&k)while(0)break;	else			""();struct		D{		int	 	 D;	T		c374;		T*	wtT;  void*[][]			oWs88;}var			const		int	C  =g854()();fun 	 void a 	  ( 		 void rx)break;
@@ -3963,7 +3970,7 @@ DeclList(
       )
     ),
     U = 
-      EmptyExp())
+      Explist())
   FunDecl(
     Type(
       Constant: false,
@@ -4067,25 +4074,25 @@ DeclList(
   StructDecl(
     aE,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        q = 
-          EmptyExp())
-      VarDecl(
+        q
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 1,
           Decllist()
         ),
-        IsfVE = 
-          EmptyExp())
-      VarDecl(
+        IsfVE
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
@@ -4117,8 +4124,8 @@ DeclList(
             ]
           )
         ),
-        K = 
-          EmptyExp())
+        K
+      )
     )
   )
   VarDecl(
@@ -4137,7 +4144,7 @@ DeclList(
       )
     ),
     q = 
-      EmptyExp())
+      Explist())
   FunDecl(
     Type(
       Constant: false,
@@ -4272,34 +4279,34 @@ DeclList(
   StructDecl(
     D,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        D = 
-          EmptyExp())
-      VarDecl(
+        D
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        c374 = 
-          EmptyExp())
-      VarDecl(
+        c374
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 1,
           Decllist()
         ),
-        wtT = 
-          EmptyExp())
-      VarDecl(
+        wtT
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: void,
@@ -4313,8 +4320,8 @@ DeclList(
             ]
           )
         ),
-        oWs88 = 
-          EmptyExp())
+        oWs88
+      )
     )
   )
   VarDecl(
@@ -4372,15 +4379,15 @@ DeclList(
   StructDecl(
     F6,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        h = 
-          EmptyExp())
+        h
+      )
     )
   )
 )
@@ -4402,34 +4409,34 @@ DeclList(
   UnionDecl(
   d7X,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        G = 
-          EmptyExp())
-      VarDecl(
+        G
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        j3 = 
-          EmptyExp())
-      VarDecl(
+        j3
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        Z = 
-          EmptyExp())
-      VarDecl(
+        Z
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
@@ -4440,31 +4447,31 @@ DeclList(
             ]
           )
         ),
-        x = 
-          EmptyExp())
+        x
+      )
     )
   )
   UnionDecl(
   G1,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        W0C = 
-          EmptyExp())
-      VarDecl(
+        W0C
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 2,
           Decllist()
         ),
-        s = 
-          EmptyExp())
+        s
+      )
     )
   )
   FunDecl(
@@ -4522,15 +4529,15 @@ DeclList(
   UnionDecl(
   OLRd973,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        ehs8O = 
-          EmptyExp())
+        ehs8O
+      )
     )
   )
 )
@@ -4635,33 +4642,33 @@ DeclList(
   StructDecl(
     u,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        H = 
-          EmptyExp())
-      VarDecl(
+        H
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 1,
           Decllist()
         ),
-        c = 
-          EmptyExp())
-      VarDecl(
+        c
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 1,
           Decllist()
         ),
-        FHz7 = 
-          EmptyExp())
+        FHz7
+      )
     )
   )
   FunDecl(
@@ -4724,15 +4731,15 @@ DeclList(
   StructDecl(
     o,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        F = 
-          EmptyExp())
+        F
+      )
     )
   )
   VarDecl(
@@ -4747,19 +4754,19 @@ DeclList(
       )
     ),
     Y = 
-      EmptyExp())
+      Explist())
   UnionDecl(
   Oe2,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        X = 
-          EmptyExp())
+        X
+      )
     )
   )
 )
@@ -4781,25 +4788,25 @@ DeclList(
   UnionDecl(
   w,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        F1U = 
-          EmptyExp())
-      VarDecl(
+        F1U
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 1,
           Decllist()
         ),
-        Y = 
-          EmptyExp())
-      VarDecl(
+        Y
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
@@ -4810,17 +4817,17 @@ DeclList(
             ]
           )
         ),
-        K = 
-          EmptyExp())
-      VarDecl(
+        K
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        g = 
-          EmptyExp())
+        g
+      )
     )
   )
   VarDecl(
@@ -4831,7 +4838,7 @@ DeclList(
       Decllist()
     ),
     x = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef	int 		T;fun  		void*   X3	 ( string m, 	void[""]	c482)return 		 {"",{""}};union y{ 	void	j;}
@@ -4892,15 +4899,15 @@ DeclList(
   UnionDecl(
   y,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        j = 
-          EmptyExp())
+        j
+      )
     )
   )
 )
@@ -4958,24 +4965,24 @@ DeclList(
   UnionDecl(
   R228,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        D6 = 
-          EmptyExp())
-      VarDecl(
+        D6
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        cA180 = 
-          EmptyExp())
+        cA180
+      )
     )
   )
 )
@@ -5133,7 +5140,7 @@ DeclList(
       )
     ),
     Lcl5 = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef 		 int	  T;var	const  	int		zg		;
@@ -5158,7 +5165,7 @@ DeclList(
       Decllist()
     ),
     zg = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef 	int   				 T;var   	 	 T****[""("")]["\40"] K34	={{0}};
@@ -5237,15 +5244,15 @@ DeclList(
   StructDecl(
     f,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        w43238 = 
-          EmptyExp())
+        w43238
+      )
     )
   )
   VarDecl(
@@ -5268,7 +5275,7 @@ DeclList(
   StructDecl(
     b3,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -5282,8 +5289,8 @@ DeclList(
             ]
           )
         ),
-        J = 
-          EmptyExp())
+        J
+      )
     )
   )
 )
@@ -5310,7 +5317,7 @@ DeclList(
       Decllist()
     ),
     x = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef	int T;struct j{ 	int***[][][]  ugN3;}struct	Y0{ int[""+""] e;}
@@ -5330,7 +5337,7 @@ DeclList(
   StructDecl(
     j,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -5347,14 +5354,14 @@ DeclList(
             ]
           )
         ),
-        ugN3 = 
-          EmptyExp())
+        ugN3
+      )
     )
   )
   StructDecl(
     Y0,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -5369,8 +5376,8 @@ DeclList(
             ]
           )
         ),
-        e = 
-          EmptyExp())
+        e
+      )
     )
   )
 )
@@ -5597,7 +5604,7 @@ DeclList(
   StructDecl(
     Jx,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: void,
@@ -5611,8 +5618,8 @@ DeclList(
             ]
           )
         ),
-        f = 
-          EmptyExp())
+        f
+      )
     )
   )
 )
@@ -5863,7 +5870,7 @@ DeclList(
   StructDecl(
     a,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
@@ -5878,17 +5885,17 @@ DeclList(
             ]
           )
         ),
-        wCMS5 = 
-          EmptyExp())
-      VarDecl(
+        wCMS5
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        T = 
-          EmptyExp())
+        T
+      )
     )
   )
 )
@@ -5923,6 +5930,13 @@ DeclList(
             StrLit(J	),
             ExpList(
               ID(u)
+              ID(I)
+              DecLit(0)
+              DecLit(0)
+              StrLit(O)
+              ID(y5xw)
+              DecLit(0)
+              ID(J4)
             )
           ),
           |,
@@ -6026,16 +6040,16 @@ DeclList(
   UnionDecl(
   b,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        q75 = 
-          EmptyExp())
-      VarDecl(
+        q75
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -6067,22 +6081,22 @@ DeclList(
             ]
           )
         ),
-        z = 
-          EmptyExp())
+        z
+      )
     )
   )
   StructDecl(
     A,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        v20D = 
-          EmptyExp())
+        v20D
+      )
     )
   )
 )
@@ -6104,30 +6118,30 @@ DeclList(
   StructDecl(
     p,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 1,
           Decllist()
         ),
-        R = 
-          EmptyExp())
+        R
+      )
     )
   )
   UnionDecl(
   D,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        iz1 = 
-          EmptyExp())
-      VarDecl(
+        iz1
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
@@ -6138,17 +6152,17 @@ DeclList(
             ]
           )
         ),
-        N0 = 
-          EmptyExp())
-      VarDecl(
+        N0
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        T = 
-          EmptyExp())
+        T
+      )
     )
   )
   VarDecl(
@@ -6159,7 +6173,7 @@ DeclList(
       Decllist()
     ),
     I = 
-      EmptyExp())
+      Explist())
   FunDecl(
     Type(
       Constant: false,
@@ -6286,24 +6300,24 @@ DeclList(
   StructDecl(
     cbg,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        k = 
-          EmptyExp())
-      VarDecl(
+        k
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        tC = 
-          EmptyExp())
+        tC
+      )
     )
   )
   FunDecl(
@@ -6331,24 +6345,24 @@ DeclList(
           StructDecl(
             fn,
             DeclList(
-              VarDecl(
+              StructMember(
                 Type(
                   Constant: false,
                   Base Type: void,
                   Pointer Stars: 0,
                   Decllist()
                 ),
-                o3F = 
-                  EmptyExp())
-              VarDecl(
+                o3F
+              )
+              StructMember(
                 Type(
                   Constant: false,
                   Base Type: T,
                   Pointer Stars: 0,
                   Decllist()
                 ),
-                y2 = 
-                  EmptyExp())
+                y2
+              )
             )
           )
         )
@@ -6405,20 +6419,20 @@ DeclList(
       Decllist()
     ),
     t = 
-      EmptyExp())
+      Explist())
   StructDecl(
     E1MYxdP6,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        j = 
-          EmptyExp())
-      VarDecl(
+        j
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
@@ -6429,8 +6443,8 @@ DeclList(
             ]
           )
         ),
-        m7 = 
-          EmptyExp())
+        m7
+      )
     )
   )
 )
@@ -6457,7 +6471,7 @@ DeclList(
       Decllist()
     ),
     y6 = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef	int	T;var 	  		 const				 		T****  y	 =Q+p&&0;
@@ -6672,15 +6686,15 @@ DeclList(
   UnionDecl(
   dHgD,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        D = 
-          EmptyExp())
+        D
+      )
     )
   )
 )
@@ -6702,42 +6716,42 @@ DeclList(
   UnionDecl(
   s,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        j77 = 
-          EmptyExp())
-      VarDecl(
+        j77
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 1,
           Decllist()
         ),
-        Y = 
-          EmptyExp())
-      VarDecl(
+        Y
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 1,
           Decllist()
         ),
-        v = 
-          EmptyExp())
-      VarDecl(
+        v
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        J3 = 
-          EmptyExp())
+        J3
+      )
     )
   )
 )
@@ -6821,16 +6835,16 @@ DeclList(
           StructDecl(
             V,
             DeclList(
-              VarDecl(
+              StructMember(
                 Type(
                   Constant: false,
                   Base Type: void,
                   Pointer Stars: 0,
                   Decllist()
                 ),
-                x33y = 
-                  EmptyExp())
-              VarDecl(
+                x33y
+              )
+              StructMember(
                 Type(
                   Constant: false,
                   Base Type: void,
@@ -6841,17 +6855,17 @@ DeclList(
                     ]
                   )
                 ),
-                F2 = 
-                  EmptyExp())
-              VarDecl(
+                F2
+              )
+              StructMember(
                 Type(
                   Constant: false,
                   Base Type: string,
                   Pointer Stars: 0,
                   Decllist()
                 ),
-                K = 
-                  EmptyExp())
+                K
+              )
             )
           )
         )
@@ -6935,7 +6949,7 @@ DeclList(
                     Decllist()
                   ),
                   F = 
-                    EmptyExp())
+                    Explist())
                 VarDecl(
                   Type(
                     Constant: false,
@@ -6944,7 +6958,7 @@ DeclList(
                     Decllist()
                   ),
                   y1R3n = 
-                    EmptyExp())
+                    Explist())
               )
             Statements:
                StmtList(
@@ -6958,24 +6972,24 @@ DeclList(
                       UnionDecl(
                       k2,
                         DeclList(
-                          VarDecl(
+                          UnionMember(
                             Type(
                               Constant: false,
                               Base Type: void,
                               Pointer Stars: 0,
                               Decllist()
                             ),
-                            nfc = 
-                              EmptyExp())
-                          VarDecl(
+                            nfc
+                          )
+                          UnionMember(
                             Type(
                               Constant: false,
                               Base Type: string,
                               Pointer Stars: 1,
                               Decllist()
                             ),
-                            u = 
-                              EmptyExp())
+                            u
+                          )
                         )
                       )
                       VarDecl(
@@ -6986,7 +7000,7 @@ DeclList(
                           Decllist()
                         ),
                         w = 
-                          EmptyExp())
+                          Explist())
                     )
                   Statements:
                      StmtList()
@@ -7052,15 +7066,15 @@ DeclList(
   UnionDecl(
   hH,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 1,
           Decllist()
         ),
-        M4 = 
-          EmptyExp())
+        M4
+      )
     )
   )
   FunDecl(
@@ -7190,15 +7204,15 @@ DeclList(
   UnionDecl(
   W,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        g49 = 
-          EmptyExp())
+        g49
+      )
     )
   )
 )
@@ -7290,7 +7304,7 @@ DeclList(
       Decllist()
     ),
     A = 
-      EmptyExp())
+      Explist())
   VarDecl(
     Type(
       Constant: false,
@@ -7299,7 +7313,7 @@ DeclList(
       Decllist()
     ),
     G1 = 
-      EmptyExp())
+      Explist())
   VarDecl(
     Type(
       Constant: true,
@@ -7324,16 +7338,16 @@ DeclList(
   UnionDecl(
   e8,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        x6 = 
-          EmptyExp())
-      VarDecl(
+        x6
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -7348,8 +7362,8 @@ DeclList(
             ]
           )
         ),
-        e = 
-          EmptyExp())
+        e
+      )
     )
   )
 )
@@ -7434,19 +7448,19 @@ DeclList(
       Decllist()
     ),
     Wd = 
-      EmptyExp())
+      Explist())
   StructDecl(
     T9,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        G29 = 
-          EmptyExp())
+        G29
+      )
     )
   )
 )
@@ -7468,33 +7482,33 @@ DeclList(
   UnionDecl(
   n,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        r = 
-          EmptyExp())
-      VarDecl(
+        r
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        X = 
-          EmptyExp())
-      VarDecl(
+        X
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        bX0t = 
-          EmptyExp())
+        bX0t
+      )
     )
   )
   FunDecl(
@@ -7552,15 +7566,15 @@ DeclList(
   StructDecl(
     b,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        Q = 
-          EmptyExp())
+        Q
+      )
     )
   )
 )
@@ -7629,16 +7643,16 @@ DeclList(
   UnionDecl(
   Md,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        B = 
-          EmptyExp())
-      VarDecl(
+        B
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -7653,8 +7667,8 @@ DeclList(
             ]
           )
         ),
-        Eq = 
-          EmptyExp())
+        Eq
+      )
     )
   )
 )
@@ -7676,24 +7690,24 @@ DeclList(
   UnionDecl(
   w,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        n = 
-          EmptyExp())
-      VarDecl(
+        n
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        Q = 
-          EmptyExp())
+        Q
+      )
     )
   )
   VarDecl(
@@ -7709,6 +7723,8 @@ DeclList(
           StrLit(),
           ExpList(
             StrLit()
+            StrLit()
+            StrLit()
           )
         )
         ExpList(
@@ -7718,7 +7734,7 @@ DeclList(
   UnionDecl(
   L4,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
@@ -7728,12 +7744,12 @@ DeclList(
               DecLit(2)
             ]
             [
-              DecLit(641032)
+              DecLit(213530)
             ]
           )
         ),
-        ZM = 
-          EmptyExp())
+        ZM
+      )
     )
   )
   VarDecl(
@@ -7744,11 +7760,11 @@ DeclList(
       Decllist()
     ),
     D = 
-      EmptyExp())
+      Explist())
   UnionDecl(
   l,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
@@ -7765,17 +7781,17 @@ DeclList(
             ]
           )
         ),
-        l = 
-          EmptyExp())
-      VarDecl(
+        l
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 4,
           Decllist()
         ),
-        H = 
-          EmptyExp())
+        H
+      )
     )
   )
   FunDecl(
@@ -7792,16 +7808,16 @@ DeclList(
   StructDecl(
     n,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        r = 
-          EmptyExp())
-      VarDecl(
+        r
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -7812,9 +7828,9 @@ DeclList(
             ]
           )
         ),
-        c2 = 
-          EmptyExp())
-      VarDecl(
+        c2
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
@@ -7835,17 +7851,17 @@ DeclList(
             ]
           )
         ),
-        M = 
-          EmptyExp())
-      VarDecl(
+        M
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        r = 
-          EmptyExp())
+        r
+      )
     )
   )
 )
@@ -7916,7 +7932,7 @@ DeclList(
       Decllist()
     ),
     y = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef   int  T;fun 			string****[][][]	K	( string 	O3TD)0||w55.W96&&"";var						string		e3	 	  ;var const 			 	T t6			 ="\xE\10z\26\x3";
@@ -7986,7 +8002,7 @@ DeclList(
       Decllist()
     ),
     e3 = 
-      EmptyExp())
+      Explist())
   VarDecl(
     Type(
       Constant: true,
@@ -8026,15 +8042,15 @@ DeclList(
   StructDecl(
     e1,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        J7oZ = 
-          EmptyExp())
+        J7oZ
+      )
     )
   )
   FunDecl(
@@ -8122,7 +8138,7 @@ DeclList(
               Decllist()
             ),
             zt = 
-              EmptyExp())
+              Explist())
         )
       Statements:
          StmtList()
@@ -8147,47 +8163,47 @@ DeclList(
   StructDecl(
     sm,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        u2n = 
-          EmptyExp())
-      VarDecl(
+        u2n
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        l = 
-          EmptyExp())
-      VarDecl(
+        l
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 0,
           Decllist()
         ),
-        S = 
-          EmptyExp())
+        S
+      )
     )
   )
   StructDecl(
     U9,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        M = 
-          EmptyExp())
+        M
+      )
     )
   )
 )
@@ -8254,7 +8270,7 @@ DeclList(
       Decllist()
     ),
     Js = 
-      EmptyExp())
+      Explist())
   FunDecl(
     Type(
       Constant: false,
@@ -8294,19 +8310,19 @@ DeclList(
                     Decllist()
                   ),
                   P = 
-                    EmptyExp())
+                    Explist())
                 StructDecl(
                   O9s,
                   DeclList(
-                    VarDecl(
+                    StructMember(
                       Type(
                         Constant: false,
                         Base Type: T,
                         Pointer Stars: 0,
                         Decllist()
                       ),
-                      S4 = 
-                        EmptyExp())
+                      S4
+                    )
                   )
                 )
                 FunDecl(
@@ -8431,7 +8447,7 @@ DeclList(
       )
     ),
     l = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef  int			   T;var 	const	  T	 Mow	;var const  	T h3 	={{"j"}};fun				  		  int***		 L 	()J->E*"".0;struct MW{ void	  L;}fun 		 string		 b6 (){	}var 		 	  	string Nx	;
@@ -8456,7 +8472,7 @@ DeclList(
       Decllist()
     ),
     Mow = 
-      EmptyExp())
+      Explist())
   VarDecl(
     Type(
       Constant: true,
@@ -8498,15 +8514,15 @@ DeclList(
   StructDecl(
     MW,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: void,
           Pointer Stars: 0,
           Decllist()
         ),
-        L = 
-          EmptyExp())
+        L
+      )
     )
   )
   FunDecl(
@@ -8533,7 +8549,7 @@ DeclList(
       Decllist()
     ),
     Nx = 
-      EmptyExp())
+      Explist())
 )
 ################################################################################
 typedef		int	T;struct 	lY7C0{ 	string*	H90;}
@@ -8553,15 +8569,15 @@ DeclList(
   StructDecl(
     lY7C0,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 1,
           Decllist()
         ),
-        H90 = 
-          EmptyExp())
+        H90
+      )
     )
   )
 )
@@ -8588,7 +8604,7 @@ DeclList(
       Decllist()
     ),
     pV = 
-      EmptyExp())
+      Explist())
   FunDecl(
     Type(
       Constant: false,
@@ -8603,30 +8619,30 @@ DeclList(
   StructDecl(
     C,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: int,
           Pointer Stars: 1,
           Decllist()
         ),
-        rl = 
-          EmptyExp())
+        rl
+      )
     )
   )
   StructDecl(
     b6I,
     DeclList(
-      VarDecl(
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        g = 
-          EmptyExp())
-      VarDecl(
+        g
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: void,
@@ -8644,41 +8660,41 @@ DeclList(
             ]
           )
         ),
-        ao6 = 
-          EmptyExp())
-      VarDecl(
+        ao6
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        z42 = 
-          EmptyExp())
-      VarDecl(
+        z42
+      )
+      StructMember(
         Type(
           Constant: false,
           Base Type: string,
           Pointer Stars: 0,
           Decllist()
         ),
-        Q = 
-          EmptyExp())
+        Q
+      )
     )
   )
   UnionDecl(
   P9,
     DeclList(
-      VarDecl(
+      UnionMember(
         Type(
           Constant: false,
           Base Type: T,
           Pointer Stars: 0,
           Decllist()
         ),
-        J = 
-          EmptyExp())
-      VarDecl(
+        J
+      )
+      UnionMember(
         Type(
           Constant: false,
           Base Type: string,
@@ -8689,8 +8705,8 @@ DeclList(
             ]
           )
         ),
-        Uv = 
-          EmptyExp())
+        Uv
+      )
     )
   )
 )
