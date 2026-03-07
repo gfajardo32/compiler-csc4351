@@ -252,7 +252,7 @@ public class ASTBuilder extends gParserBaseVisitor<Absyn> {
       if (text.startsWith("0x") || text.startsWith("0X")) {
          value = Integer.parseInt(text.substring(2), 16);
       } else if (text.startsWith("0") && text.length() > 1) {
-         value = Integer.parseInt(text, 8);  // octal
+         value = Integer.parseInt(text, 8);
       } else {
          value = Integer.parseInt(text);
       }
