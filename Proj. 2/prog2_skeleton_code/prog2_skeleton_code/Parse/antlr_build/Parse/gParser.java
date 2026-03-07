@@ -1,5 +1,4 @@
 // Generated from Parse/gParser.g4 by ANTLR 4.13.2
-package Parse.antlr_build;
 
    package Parse.antlr_build.Parse;
 
