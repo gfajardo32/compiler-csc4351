@@ -16,3 +16,287 @@ Binary files report.txt and solution_report.txt differ
 Binary files report.txt and solution_report.txt differ
 Binary files report.txt and solution_report.txt differ
 Binary files report.txt and solution_report.txt differ
+--- report.txt	2026-03-06 18:10:59.047668111 -0600
++++ solution_report.txt	2026-03-06 18:10:59.065253369 -0600
+@@ -4,58 +4,58 @@
+ 
+ 
+ ./tests/test_27.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ &	   {	 	__M9O ____k5 _s_	0xF "l\t\0\xf5\b\r" "s\r\12\x3\x0F"	"x\?\0\xd\xe5G\x7A\x16"	//hO! 
+ 
+ 
+ ./tests/test_69.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ const	_C   ____q	0xfF 	"b\a\17\xf\11" 				  //jT( 	
+ 
+ 
+ ./tests/test_35.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ void __BIf	 _lB 0  		 7 	 			"L\'\13\x5\'" "U\n\127\x8\xFFV"  //M		  ///*b.a(*/	
+ 
+ 
+ ./tests/test_5.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ while		 __yuz	  		_a 	   0x1	"m\?\114\x6\x7"  			 "N\\\10\xE\xD2\x1y\"o" "Y\b\11\xd2\b\125N\x2" "F\n\1\xCL" "i\r\1\xaa\001" 	  		 "m\?\12\x9c\02"	/*o~0c~}*//*4*///	/*GX*//**H*//*B3*//*UuM'E3*//*B*/ 
+ 
+ 
+ ./tests/test_38.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ if void	*	_h_	 ___xX	_gb	  _NV	  _DN				_xE	_Y 	0x8	07736  	 			  		"H\r\106\xa\116" 	/*B*/	//u/*S=*/	//f	/*0%7*//*F:*//*r2*//*hDw*/			//:/*]e*/	 
+ 
+ 
+ ./tests/test_90.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ {  struct	_l6	0XB		0X9	"S\?\00\x3S\a"					"l\"\106\x2\x8"	"R\t\13\xA\0" 	"R\a\101\x7F\b"		"W\n\000\x7\xCw\0"			"w\t\15\x8Cw" 	/*M*/ 
+ 
+ 
+ ./tests/test_16.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ | __H_ 0	0	"s\b\06\x72\?\\" /*m]*////*if*//*$!i*/ 
+ 
+ 
+ ./tests/test_78.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ ;   _r_6	   __t_ __o_ __U   __v2_ 	__xl 						 	____O6	_s_	 _WT    3 "v\'\1\x1\bZ\xd\x86\10" 	/*=o*//*ZG*//*+*//*y\*///	
+ 
+ 
+ ./tests/test_68.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ break _O0  2 "s\'\12\x79e"		 /*S~*//*\%*//*x*//*B*/		
+ 
+ 
+ ./tests/test_47.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+--- report.txt	2026-03-06 18:11:05.863111251 -0600
++++ solution_report.txt	2026-03-06 18:11:05.876561086 -0600
+@@ -4,58 +4,58 @@
+ 
+ 
+ ./tests/test_66.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ * 			| 	{ 	const 	 		___o6	 	   	5 0	"g\?\02\x6\10\n" 	//  //3 	 
+ 
+ 
+ ./tests/test_9.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ !		_C 	0	54 			"j\f\007\xE3\00" "y\'\003\xFo" "k\t\123\xa2o\12\r\xbdx\?\?\xE\"\xd\x6\a\fe"	//A//V 	///////*D*///	  	
+ 
+ 
+ ./tests/test_3.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ }	|		  __Y		12 		 0X89	0x6FCf		"M\a\0\x5A\?" 	 	/*o*//*w\*//*+_o*/	
+ 
+ 
+ ./tests/test_88.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ typedef ____Y2_t	_u	   ___W		_F5 	0	48046 "t\\\102\x5\xC\00"	/*@f9U*/		
+ 
+ 
+ ./tests/test_82.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ &&	union  __J6o_9	 	 0	04		 	0xc		"Q\"\10\x1d\xd"		/*)*/	    //Z	
+ 
+ 
+ ./tests/test_59.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ }	 _o	_BB	8 	 0X8 	 "g\'\1\xEc"	"Z\"\0\x4\?"	 /*]Q;]:*/ /*c*/	 
+ 
+ 
+ ./tests/test_52.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ &&	 	 &	 _I__	 		__I8  	_d0	_r _Q	   	  ___g__		 __A 0XDE	 0	 "X\v\01\x1\'cm\xEE"  	"L\v\0\xfD\12" 	/*G*///: /*Z*/ 		
+ 
+ 
+ ./tests/test_29.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ return	___q 	_X_		 	0XB		"M\b\10\x5\113"	//		
+ 
+ 
+ ./tests/test_14.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ void		____ru__				0X3e5	"R\t\16\xE\xb\b" //@,// /*4>*/ 
+ 
+ 
+ ./tests/test_91.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+--- report.txt	2026-03-06 18:11:51.206435410 -0600
++++ solution_report.txt	2026-03-06 18:11:51.226926907 -0600
+@@ -4,58 +4,58 @@
+ 
+ 
+ ./tests/test_48.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ break   	struct		 struct			_P___ 02  0X4 	02506	 4	0Xef6e  2 		 "B\'\0\xdb\x50F\00\"\01V\xc\013\12" ////  		 
+ 
+ 
+ ./tests/test_42.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ string union __C	 	7 2	03  	 	"r\v\02\x5W"	"z\r\117\x02\""	//D/*1*//*:2=*/ 	
+ 
+ 
+ ./tests/test_33.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ (	 	,  		if	 		____c 7  	"r\a\01\x81\""   "C\v\1\xb\"\1"	  "Q\a\12\x1e\xAi" 		"q\?\0\x4\x5a"			"A\n\10\x5\a\04" // //0 	
+ 
+ 
+ ./tests/test_89.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ void __BIf	 _lB 0  		 7 	 			"L\'\13\x5\'" "U\n\127\x8\xFFV"  //M		  ///*b.a(*/	
+ 
+ 
+ ./tests/test_5.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ [  *	[ ___C  	 _____I 	 _w _d 	 __p   0xf 		0XcC	0 05	"l\t\13\xA4\xDD\xa\xc5\xFf\n" 	/*V*//*[*///zq//SJO 	 
+ 
+ 
+ ./tests/test_26.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ }		void * return		&& 	_p			0xb  "r\a\00\x0J" "Y\?\07\x0\a"	"G\?\0\xFA\00\xe"   /*n*/  
+ 
+ 
+ ./tests/test_1.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ &&	 	 &	 _I__	 		__I8  	_d0	_r _Q	   	  ___g__		 __A 0XDE	 0	 "X\v\01\x1\'cm\xEE"  	"L\v\0\xfD\12" 	/*G*///: /*Z*/ 		
+ 
+ 
+ ./tests/test_29.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ {	) __C	_Be	066	06	"a\r\04\xaa\0\\\t\0" 	////kx/*<HA*///N/*d*/	 /*&*/  
+ 
+ 
+ ./tests/test_7.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ ||  return		_UZ_y	_Z	8	0 	  	 "C\n\02\xe\n"		"f\n\04\x54m"  	//k   /*7@<1j9*/  
+ 
+ 
+ ./tests/test_55.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+--- report.txt	2026-03-06 18:12:26.082974972 -0600
++++ solution_report.txt	2026-03-06 18:12:26.097584061 -0600
+@@ -4,58 +4,58 @@
+ 
+ 
+ ./tests/test_3.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ &&	_M	0xd	"N\n\0\xb\01a\xa7"	 	"N\a\01\x8\v"		  /*do*/	////	
+ 
+ 
+ ./tests/test_11.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ ) *	__R8	__n		35 	 "V\v\05\xd\17"	 /*y}.*///s//z 
+ 
+ 
+ ./tests/test_49.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ typedef 	while ! 	_Bf			  _b 04		 "L\n\0\x60\xf\0"		"I\b\01\x82\0\00\"\f\xFal\04"	"y\"\1\x0e\16\x2"		/*!IF*/ 
+ 
+ 
+ ./tests/test_6.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ const	_C   ____q	0xfF 	"b\a\17\xf\11" 				  //jT( 	
+ 
+ 
+ ./tests/test_35.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ &  _qj			21		"C\b\1\xCD\x3E"	"p\f\10\xE\a" "h\a\0\xD\0Q"  	   	"H\b\02\xAq\xbDN"	  	   		 			///*j*//*kjE*/ 
+ 
+ 
+ ./tests/test_17.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ ; 	=	__k	0	44 	 "z\f\0\x38\b"  	  /*t5*/	
+ 
+ 
+ ./tests/test_31.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ ;	if ______Z8 ____g 	11 	 7   25		0xBA2	0 "v\?\05\xf0\xFb" "q\\\023\xa\xb1\x1fc" 	"G\r\123\xa2\t"  ////  /*jD*/// 
+ 
+ 
+ ./tests/test_41.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ )   _Pg  0 1	0  "H\v\06\xED\x9\\\xAF"		/*GmI*/	///*G*///&Ye/*P*///t 	//	 
+ 
+ 
+ ./tests/test_79.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
+ ################################################################################
+ [ _S48 	41 0xEe  06144  4 	 		"U\v\10\xe\\\024\0"	"L\"\120\x6d\\\024"   // 
+ 
+ 
+ ./tests/test_75.g
+-./test.sh: line 15: ./run.sh: Permission denied
++./test.sh: line 24: ./run_solution.sh: Permission denied
