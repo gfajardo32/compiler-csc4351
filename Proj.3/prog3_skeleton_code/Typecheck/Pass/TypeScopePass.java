@@ -16,7 +16,6 @@ public class TypeScopePass extends ScopePass<Void> {
 // 4. Register the struct name in the current scope.
    @Override
 	public Void visitStructDecl(Absyn.StructDecl node) {
-		return null;
    }
 // Hint: Unions define a type that can be any of their member types.
 // 1. Visit the body so member types are resolved.
@@ -25,13 +24,11 @@ public class TypeScopePass extends ScopePass<Void> {
 // 4. Register the union name in the current scope.
    @Override
 	public Void visitUnionDecl(Absyn.UnionDecl node) {
-		return null;
    }
 // Hint: Typedef introduces a new name for an existing type.
 // Visit the type first, then register the alias in the current scope.
    @Override
 	public Void visitTypedef(Absyn.Typedef node) {
-		return null;
 	}
 // Hint: Replace ALIAS types with their real definition.
 // Remember that Types can be nested (IE ARRAY(ARRAY(ARRAY(...))) )
@@ -46,7 +43,6 @@ public class TypeScopePass extends ScopePass<Void> {
 // Hint: Visit the brackets and resolve the alias to a type (if the typeAnnotation contains ALIAS)
    @Override
    public Void visitType(Absyn.Type node) {
-		return null;
    }
 
 }
