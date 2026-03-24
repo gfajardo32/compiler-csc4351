@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.stream.*;
 import Typecheck.TypeCheckException;
 
+// Converts AST type nodes into the corresponding Type objects from 'Typecheck/Types/'.
 public class TypeAnnotationPass extends Pass<Void> {
 
     // Hint: Build the base type from the name, then wrap it for pointers and any [] modifiers.
@@ -44,6 +45,7 @@ public class TypeAnnotationPass extends Pass<Void> {
                   node.name.equals("void") ? new VOID() :
                   new ALIAS(node.name);
 
+      return null;
 
    }
 } 

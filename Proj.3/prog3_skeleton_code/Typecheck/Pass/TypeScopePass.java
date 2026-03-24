@@ -3,6 +3,7 @@ import Typecheck.Types.*;
 import Typecheck.SymbolTable.*;
 import java.util.ArrayList;
 
+// Walks the AST and registers declarations into the scope so that "undefined types fail" can be enforced.
 public class TypeScopePass extends ScopePass<Void> {
 
    public TypeScopePass(Scope s) {
