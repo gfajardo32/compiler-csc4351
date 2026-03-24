@@ -121,6 +121,10 @@ public class CreateScopePass extends Pass<Void> {
 
       // 3. Visit the condition and both branches.
       node.expression.accept(this);
+      node.if_statement.accept(this);
+      if (node.else_statement != null) {
+         node.else_statement.accept(this);
+      }
 
       // 4. Save this scope in node.scope.
       node.scope = this.currentscope;
