@@ -4,7 +4,6 @@ import Typecheck.SymbolTable.*;
 import Typecheck.TypeCheckException;
 import java.util.ArrayList;
 
-// Walks declarations and adds functions and variables into the correct scope. This is also where "no name collision between vars and funcs" gets checked.
 public class FunAndVarScopePass extends ScopePass<Void> {
 
    public FunAndVarScopePass(Scope s) {
@@ -21,6 +20,7 @@ public class FunAndVarScopePass extends ScopePass<Void> {
        if (this.currentscope.hasLocalFun(node.name)) {
            throw new TypeCheckException("Tried to define var ("+node.name+") but fun with same name already exists");
        }
+       
 	}
 // Hint: Functions must be registered in the current scope before visiting their body.
 // 1. Ensure no variable with the same name exists in the current scope.

@@ -183,4 +183,3 @@ public class Pass<T> implements Visitor<T> {
 		return defaultReturn;
 	}
 }
-

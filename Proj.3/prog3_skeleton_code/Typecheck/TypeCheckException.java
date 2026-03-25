@@ -7,4 +7,3 @@ public class TypeCheckException extends RuntimeException {
     }
 
 }
-
