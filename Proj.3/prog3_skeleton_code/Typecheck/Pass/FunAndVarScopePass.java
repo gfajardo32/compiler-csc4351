@@ -20,7 +20,16 @@ public class FunAndVarScopePass extends ScopePass<Void> {
        if (this.currentscope.hasLocalFun(node.name)) {
            throw new TypeCheckException("Tried to define var ("+node.name+") but fun with same name already exists");
        }
-       
+
+      // Prevent duplicate parameters
+      if (this.currentscope.hasLocalVar(node.name)) {
+         throw new TypeCheckException("Tried to define var ("+node.name+") but var with same name already exists");
+      }
+
+      // Add parameter to scope
+      currentscope.addVar(node.name, new VarSymbol(node.name, node.type.typeAnnotation));
+
+      return null;
 	}
 // Hint: Functions must be registered in the current scope before visiting their body.
 // 1. Ensure no variable with the same name exists in the current scope.
@@ -30,12 +39,53 @@ public class FunAndVarScopePass extends ScopePass<Void> {
 // 5. Enter the function’s scope and visit its contents.
    @Override
    public Void visitFunDecl(Absyn.FunDecl node) {
+         // 1. Check conflict with variable
+         if (currentscope.hasLocalVar(node.name)) {
+            throw new TypeCheckException("Function conflicts with variable: " + node.name);
+         }
+   
+         // 2. Collect parameter types
+         ArrayList<Type> paramTypes = new ArrayList<>();
+         for (Absyn.Parameter param : node.params.list) {
+            paramTypes.add(param.type.typeAnnotation);
+         }
+   
+         // 3. Build function type
+         FUN funType = new FUN(paramTypes, node.type.typeAnnotation);
+   
+         // 4. Register function
+         currentscope.addFun(node.name, new FunSymbol(node.name, funType));
+   
+         // 5. Enter function scope
+         Scope saved = currentscope;
+         currentscope = node.scope;
+   
+         node.type.accept(this);
+         for (Absyn.Parameter param : node.params.list) {
+            param.accept(this);
+         }
+         node.body.accept(this);
+   
+         currentscope = saved;
+   
+         return null;
    }
 // Hint: Struct members are variables within the struct's scope.
 // 1. Ensure no function with this name exists in the current scope.
 // 2. Add the member as a variable symbol using its annotated type.
    @Override
    public Void visitStructMember(Absyn.StructMember node) {
+      if (currentscope.hasLocalFun(node.name)) {
+         throw new TypeCheckException("Struct member conflicts with function: " + node.name);
+      }
+
+      if (currentscope.hasLocalVar(node.name)) {
+         throw new TypeCheckException("Duplicate struct member: " + node.name);
+      }
+
+      currentscope.addVar(node.name, new VarSymbol(node.name, node.type.typeAnnotation));
+
+      return null;   
    }
 // Hint: Union members behave like variables within the union scope.
 // 1. Ensure no function with this name exists in the current scope.
@@ -45,12 +95,34 @@ public class FunAndVarScopePass extends ScopePass<Void> {
     // later, but for now we treat them as the same as structs. 
    @Override
    public Void visitUnionMember(Absyn.UnionMember node) {
+      if (currentscope.hasLocalFun(node.name)) {
+         throw new TypeCheckException("Union member conflicts with function: " + node.name);
+      }
+
+      if (currentscope.hasLocalVar(node.name)) {
+         throw new TypeCheckException("Duplicate union member: " + node.name);
+      }
+
+      currentscope.addVar(node.name, new VarSymbol(node.name, node.type.typeAnnotation));
+
+      return null;
    }
 // Hint: Variable declarations introduce a new variable in the current scope.
 // 1. Ensure no function with this name exists in the current scope.
 // 2. Add the variable symbol using its annotated type.
    @Override
    public Void visitVarDecl(Absyn.VarDecl node) {
+      if (currentscope.hasLocalFun(node.name)) {
+         throw new TypeCheckException("Variable conflicts with function: " + node.name);
+      }
+
+      if (currentscope.hasLocalVar(node.name)) {
+         throw new TypeCheckException("Duplicate variable declaration: " + node.name);
+      }
+
+      currentscope.addVar(node.name, new VarSymbol(node.name, node.type.typeAnnotation));
+
+      return null;
    }
 
 }

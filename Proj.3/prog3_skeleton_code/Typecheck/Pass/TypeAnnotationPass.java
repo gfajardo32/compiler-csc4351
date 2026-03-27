@@ -45,5 +45,45 @@ public class TypeAnnotationPass extends Pass<Void> {
                   new ALIAS(node.name);
 
 
+      // Wrap pointers
+      for (int i = 0; i < node.pointerCount; i++) {
+         basetype = new POINTER(basetype);
+      }
+
+      // LIST case (e.g., [10][3])
+      if (isLIST) {
+         Type current = basetype;
+
+         for (Absyn.ArrayType arr : node.brackets.list.stream()
+               .map(e -> (Absyn.ArrayType)e).collect(Collectors.toList())) {
+
+            int size = Integer.parseInt(((Absyn.DecLit)arr.size).value);
+            ArrayList<Type> list = new ArrayList<>();
+
+            for (int i = 0; i < size; i++) {
+               list.add(current);
+            }
+
+            current = new LIST(list);
+         }
+
+         node.typeAnnotation = current;
+      }
+      // ARRAY case (e.g., [][][])
+      else if (isARRAY) {
+         Type current = basetype;
+
+         for (int i = 0; i < node.brackets.list.size(); i++) {
+            current = new ARRAY(current);
+         }
+
+         node.typeAnnotation = current;
+      }
+      // No brackets
+      else {
+         node.typeAnnotation = basetype;
+      }
+
+      return null;
    }
-} 
+}
