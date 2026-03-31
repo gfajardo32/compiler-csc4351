@@ -11,10 +11,10 @@ public class FunAndVarScopePass extends ScopePass<Void> {
         super(s);
     }
 
-    // Hint: Parameters behave like variables inside the function scope.
-    // 1. Ensure no function with this name already exists in the current scope.
-    // 2. Add the parameter as a variable symbol.
-    // 3. Use the parameter's typeAnnotation as its type.
+// Hint: Parameters behave like variables inside the function scope.
+// 1. Ensure no function with this name already exists in the current scope.
+// 2. Add the parameter as a variable symbol.
+// 3. Use the parameter's typeAnnotation as its type.
     @Override
     public Void visitParameter(Absyn.Parameter node) {
 
@@ -34,12 +34,12 @@ public class FunAndVarScopePass extends ScopePass<Void> {
         return null;
     }
 
-    // Hint: Functions must be registered in the current scope before visiting their body.
-    // 1. Ensure no variable with the same name exists in the current scope.
-    // 2. Collect the types of all parameters.
-    // 3. Construct the function type (parameter types → return type).
-    // 4. Add the function symbol to the current scope.
-    // 5. Enter the function’s scope and visit its contents.
+// Hint: Functions must be registered in the current scope before visiting their body.
+// 1. Ensure no variable with the same name exists in the current scope.
+// 2. Collect the types of all parameters.
+// 3. Construct the function type (parameter types → return type).
+// 4. Add the function symbol to the current scope.
+// 5. Enter the function’s scope and visit its contents.
     @Override
     public Void visitFunDecl(Absyn.FunDecl node) {
         // 1. Check conflict with variable
@@ -89,9 +89,9 @@ public class FunAndVarScopePass extends ScopePass<Void> {
         return null;
     }
 
-    // Hint: Struct members are variables within the struct's scope.
-    // 1. Ensure no function with this name exists in the current scope.
-    // 2. Add the member as a variable symbol using its annotated type.
+// Hint: Struct members are variables within the struct's scope.
+// 1. Ensure no function with this name exists in the current scope.
+// 2. Add the member as a variable symbol using its annotated type.
     @Override
     public Void visitStructMember(Absyn.StructMember node) {
         if (currentscope.hasLocalFun(node.name)) {
@@ -107,12 +107,12 @@ public class FunAndVarScopePass extends ScopePass<Void> {
         return null;
     }
 
-    // Hint: Union members behave like variables within the union scope.
-    // 1. Ensure no function with this name exists in the current scope.
-    // 2. Add the member as a variable symbol using its annotated type.
+// Hint: Union members behave like variables within the union scope.
+// 1. Ensure no function with this name exists in the current scope.
+// 2. Add the member as a variable symbol using its annotated type.
 
-    // Note: This is only true for now. Union's will get special treatement
-    // later, but for now we treat them as the same as structs. 
+// Note: This is only true for now. Union's will get special treatement
+// later, but for now we treat them as the same as structs. 
     @Override
     public Void visitUnionMember(Absyn.UnionMember node) {
         if (currentscope.hasLocalFun(node.name)) {
@@ -128,9 +128,9 @@ public class FunAndVarScopePass extends ScopePass<Void> {
         return null;
     }
 
-    // Hint: Variable declarations introduce a new variable in the current scope.
-    // 1. Ensure no function with this name exists in the current scope.
-    // 2. Add the variable symbol using its annotated type.
+// Hint: Variable declarations introduce a new variable in the current scope.
+// 1. Ensure no function with this name exists in the current scope.
+// 2. Add the variable symbol using its annotated type.
     @Override
     public Void visitVarDecl(Absyn.VarDecl node) {
         if (currentscope.hasLocalFun(node.name)) {

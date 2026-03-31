@@ -7,26 +7,26 @@ import Typecheck.TypeCheckException;
 
 public class TypeAnnotationPass extends Pass<Void> {
 
-    // Hint: Build the base type from the name, then wrap it for pointers and any [] modifiers.
-    // 1. Construct the base type ("string" -> STRING)
-    // 2. Wrap the base type in a POINTER Type if stars count > 0
-    // 3. If the Array has concrete values ([10][3][9]), Then construct a LIST
-    //         a. Loop over the List of brackets ([x][i][j]...)
-    //             For the first bracket ([x]) construct a List of "basetype"
-    //                   LIST(basetype, basetype, basetype,... x times)
-    //             For the next bracket ([i]) construct a List of the PREVIOUS List
-    //                   LIST(
-    //                      LIST(basetype, basetype, basetype,... x times),
-    //                      LIST(basetype, basetype, basetype,... x times),
-    //                      LIST(basetype, basetype, basetype,... x times),
-    //                      LIST(basetype, basetype, basetype,... x times),
-    //                      ... i times
-    //                   )
-    //             Keep repeating until no more brackets
-    // 4. If the Array does not have expressions ([][][]...), then construct an ARRAY
-    //         a. Pull the first bracket ([]) and construct an ARRAY(basetype)
-    //            Pull the next bracket and construct an ARRAY(ARRAY(basetype))
-    //            Keep repeating.
+// Hint: Build the base type from the name, then wrap it for pointers and any [] modifiers.
+// 1. Construct the base type ("string" -> STRING)
+// 2. Wrap the base type in a POINTER Type if stars count > 0
+// 3. If the Array has concrete values ([10][3][9]), Then construct a LIST
+//         a. Loop over the List of brackets ([x][i][j]...)
+//             For the first bracket ([x]) construct a List of "basetype"
+//                   LIST(basetype, basetype, basetype,... x times)
+//             For the next bracket ([i]) construct a List of the PREVIOUS List
+//                   LIST(
+//                      LIST(basetype, basetype, basetype,... x times),
+//                      LIST(basetype, basetype, basetype,... x times),
+//                      LIST(basetype, basetype, basetype,... x times),
+//                      LIST(basetype, basetype, basetype,... x times),
+//                      ... i times
+//                   )
+//             Keep repeating until no more brackets
+// 4. If the Array does not have expressions ([][][]...), then construct an ARRAY
+//         a. Pull the first bracket ([]) and construct an ARRAY(basetype)
+//            Pull the next bracket and construct an ARRAY(ARRAY(basetype))
+//            Keep repeating.
 
     @Override
     public Void visitType(Absyn.Type node) {
