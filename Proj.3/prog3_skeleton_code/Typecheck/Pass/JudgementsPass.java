@@ -1,5 +1,6 @@
 package Typecheck.Pass;
 import Typecheck.Types.*;
+import Typecheck.Types.Type;
 import Typecheck.SymbolTable.*;
 import Typecheck.TypeCheckException;
 import Absyn.*;
@@ -129,4 +130,5 @@ public class JudgementsPass extends ScopePass<Type> {
    //   visitUnaryExp   → Rule 14 (*, & special pointer handling)
    //   visitAssignExp  → (general assignment type check)
 
+}
 }
