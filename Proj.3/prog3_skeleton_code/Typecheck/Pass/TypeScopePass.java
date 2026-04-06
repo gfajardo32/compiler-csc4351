@@ -31,7 +31,9 @@ public class TypeScopePass extends ScopePass<Void> {
       ArrayList<Type> memberTypes = new ArrayList<>();
       
       for (Absyn.Decl member : node.body.list) {
-         memberTypes.add(member.typeAnnotation);
+         if (member instanceof Absyn.VarDecl) {
+            memberTypes.add(((Absyn.VarDecl) member).type.typeAnnotation);
+         }
       }
 
       LIST listType = new LIST(memberTypes);
@@ -53,7 +55,9 @@ public class TypeScopePass extends ScopePass<Void> {
       ArrayList<Type> memberTypes = new ArrayList<>();
 
       for (Absyn.Decl member : node.body.list) {
-         memberTypes.add(member.typeAnnotation);
+         if (member instanceof Absyn.Parameter) {
+            memberTypes.add(((Absyn.Parameter) member).type.typeAnnotation);
+         }
       }
 
       OR orType = new OR(memberTypes);
