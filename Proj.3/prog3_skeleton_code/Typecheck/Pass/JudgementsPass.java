@@ -122,60 +122,58 @@ public class JudgementsPass extends ScopePass<Type> {
       currentscope = saved;
       return null;
    }
+
+   // Rule 8: Math operations only accept numbers
+   @Override
+   public Type visitBinOp(BinOp node) {
+      Type leftType = node.left != null ? visit(node.left) : null;
+      Type rightType = node.right != null ? visit(node.right) : null;
+      
+      if (leftType != null && !(leftType instanceof INT)) {
+         throw new TypeCheckException(
+            "Left operand of binary operation must be a number, got: " + leftType
+         );
+      }
+      if (rightType != null && !(rightType instanceof INT)) {
+         throw new TypeCheckException(
+            "Right operand of binary operation must be a number, got: " + rightType
+         );
+      }
+      
+      return new INT();
+   }
+ 
+   // Rule 14: Unary operators (* dereference, & address-of)
+   @Override
+   public Type visitUnaryExp(UnaryExp node) {
+      Type expType = node.exp != null ? visit(node.exp) : null;
+      
+      if ("*".equals(node.prefix)) {
+         // Dereference: requires POINTER type, returns dereferenced type
+         if (expType != null && !(expType instanceof POINTER)) {
+            throw new TypeCheckException(
+               "Cannot dereference non-pointer type: " + expType
+            );
+         }
+         if (expType instanceof POINTER) {
+            return ((POINTER) expType).type;
+         }
+         return null;
+      } else if ("&".equals(node.prefix)) {
+         // Address-of: returns POINTER to the expression type
+         if (expType != null) {
+            return new POINTER(expType);
+         }
+         return null;
+      }
+      
+      return expType;
+   }
  
    // Person 4 stubs — fill these in:
-   //   visitBinOp      → Rule 8  (math ops require numbers)
    //   visitFunExp     → Rule 9  (function call types match params)
    //   visitReturnStmt → Rule 10 (return type matches function)
-   //   visitUnaryExp   → Rule 14 (*, & special pointer handling)
    //   visitAssignExp  → (general assignment type check)
 
-}
-
-// Rule 10
-
-@Override
-public Type visitFunExp(FunExp node) {
-
-    // Lookup function
-    if (!currentscope.hasFun(node.name)) {
-        throw new TypeCheckException("Undefined function: " + node.name);
-    }
-
-    FunSymbol fun = currentscope.getFun(node.name);
-
-    LIST paramTypes = fun.params;
-    ArrayList<Type> expected = (paramTypes != null && paramTypes.list != null)
-        ? paramTypes.list
-        : new ArrayList<>();
-
-    // Get argument types
-    ArrayList<Type> actual = new ArrayList<>();
-    if (node.args != null && node.args.list != null) {
-        for (Exp e : node.args.list) {
-            actual.add(visit(e));
-        }
-    }
-
-    // Check argument count
-    if (expected.size() != actual.size()) {
-        throw new TypeCheckException(
-            "Function '" + node.name + "' expected " + expected.size() +
-            " args but got " + actual.size()
-        );
-    }
-
-    // Check each parameter
-    for (int i = 0; i < expected.size(); i++) {
-        if (!expected.get(i).canAccept(actual.get(i))) {
-            throw new TypeCheckException(
-                "Function '" + node.name + "' argument " + (i + 1) +
-                " expected " + expected.get(i) +
-                " but got " + actual.get(i)
-            );
-        }
-    }
-
-    return fun.returnType;
 }
 
