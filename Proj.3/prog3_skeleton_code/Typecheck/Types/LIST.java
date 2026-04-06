@@ -22,7 +22,13 @@ public class LIST extends Type {
             }
             boolean ret = true;
             for (int i = 0; i < typelist.size(); i++) {
-               ret &= (this.typelist.get(i).canAccept(list.typelist.get(i)));
+               Type thisType = this.typelist.get(i);
+               Type thatType = list.typelist.get(i);
+               if (thisType == null || thatType == null) {
+                  ret = false;
+                  break;
+               }
+               ret &= thisType.canAccept(thatType);
             }
             if (ret == true) {return true;}
          }
@@ -34,7 +40,7 @@ public class LIST extends Type {
       String ret = "";
       ret += ("LIST(\n");
       for (Type t: this.typelist) {
-         ret += ("\t" + t.toString() + "\n");
+         ret += ("\t" + (t == null ? "null" : t.toString()) + "\n");
       }
       ret += (")");
       return ret;
