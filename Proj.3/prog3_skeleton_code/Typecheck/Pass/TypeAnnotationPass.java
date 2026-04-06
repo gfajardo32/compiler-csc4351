@@ -55,9 +55,9 @@ public class TypeAnnotationPass extends Pass<Void> {
 
         // 4. Handle Concrete LIST case (e.g., [10][3])
         if (isLIST && !node.brackets.list.isEmpty()) {
-            for (Object b : node.brackets.list) {
-                Absyn.ArrayType arr = (Absyn.ArrayType) b;
-                //*int size = Integer.parseInt(((Absyn.DecLit)arr.size).value);
+            // Process brackets in reverse order (innermost first)
+            for (int j = node.brackets.list.size() - 1; j >= 0; j--) {
+                Absyn.ArrayType arr = (Absyn.ArrayType) node.brackets.list.get(j);
                 int size = ((Absyn.DecLit) arr.size).value;
 
                 ArrayList<Type> listElements = new ArrayList<>();
