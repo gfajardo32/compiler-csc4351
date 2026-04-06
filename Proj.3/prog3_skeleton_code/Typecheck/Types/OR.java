@@ -17,7 +17,7 @@ public class OR extends Type {
    public boolean canAccept(Type tt) { 
       for (Type t: tt.getSynonyms()) {
          for (Type option : this.options) {
-            if (option.canAccept(t)) {
+            if (option != null && option.canAccept(t)) {
                return true;
             }
          }
@@ -28,7 +28,9 @@ public class OR extends Type {
    public Set<Type> getSynonyms() {
       Set<Type> set = new HashSet<>();
       for (Type o : this.options) {
-         set.add(o);
+         if (o != null) {
+            set.add(o);
+         }
       }
       return set;
    }
@@ -38,7 +40,7 @@ public class OR extends Type {
       String ret = "";
       ret += ("OR(\n");
       for (Type t: this.options) {
-         ret += ("\t" + t.toString() + "\n");
+         ret += ("\t" + (t == null ? "null" : t.toString()) + "\n");
       }
       ret += (")");
       return ret;
