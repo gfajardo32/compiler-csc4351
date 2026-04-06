@@ -12,8 +12,8 @@ public class Pass<T> implements Visitor<T> {
 	}
 	@Override
 	public T visitArrayExp(ArrayExp node) {
-      visit(node.name);
-      visit(node.index_list);
+      if (node.name != null) visit(node.name);
+      if (node.index_list != null) visit(node.index_list);
 		return defaultReturn;
 	}
 	@Override
@@ -23,14 +23,14 @@ public class Pass<T> implements Visitor<T> {
 	}
 	@Override
 	public T visitAssignExp(AssignExp node) {
-      visit(node.left);
-      visit(node.right);
+      if (node.left != null) visit(node.left);
+      if (node.right != null) visit(node.right);
 		return defaultReturn;
 	}
 	@Override
 	public T visitBinOp(BinOp node) {
-      visit(node.left);
-      visit(node.right);
+      if (node.left != null) visit(node.left);
+      if (node.right != null) visit(node.right);
 		return defaultReturn;
 	}
 	@Override
@@ -79,20 +79,20 @@ public class Pass<T> implements Visitor<T> {
 	}
 	@Override
 	public T visitExprStmt(ExprStmt node) {
-      visit(node.expression);
+      if (node.expression != null) visit(node.expression);
 		return defaultReturn;
 	}
 	@Override
 	public T visitFunDecl(FunDecl node) {
-      visit(node.type);
-      visit(node.params);
-      visit(node.body);
+      if (node.type != null) visit(node.type);
+      if (node.params != null) visit(node.params);
+      if (node.body != null) visit(node.body);
 		return defaultReturn;
 	}
 	@Override
 	public T visitFunExp(FunExp node) {
-      visit(node.name);
-      visit(node.params);
+      if (node.name != null) visit(node.name);
+      if (node.params != null) visit(node.params);
 		return defaultReturn;
 	}
 	@Override
@@ -101,9 +101,9 @@ public class Pass<T> implements Visitor<T> {
 	}
 	@Override
 	public T visitIfStmt(IfStmt node) {
-      visit(node.expression);
-      visit(node.if_statement);
-      visit(node.else_statement);
+      if (node.expression != null) visit(node.expression);
+      if (node.if_statement != null) visit(node.if_statement);
+      if (node.else_statement != null) visit(node.else_statement);
 		return defaultReturn;
 	}
 	@Override
@@ -117,7 +117,7 @@ public class Pass<T> implements Visitor<T> {
 	}
 	@Override
 	public T visitReturnStmt(ReturnStmt node) {
-      visit(node.expression);
+      if (node.expression != null) visit(node.expression);
 		return defaultReturn;
 	}
 	@Override
@@ -152,12 +152,12 @@ public class Pass<T> implements Visitor<T> {
 	}
 	@Override
 	public T visitType(Type node) {
-      visit(node.brackets);
+      if (node.brackets != null) visit(node.brackets);
 		return defaultReturn;
 	}
 	@Override
 	public T visitUnaryExp(UnaryExp node) {
-      visit(node.exp);
+      if (node.exp != null) visit(node.exp);
 		return defaultReturn;
 	}
 	@Override
@@ -172,14 +172,14 @@ public class Pass<T> implements Visitor<T> {
 	}
 	@Override
 	public T visitVarDecl(VarDecl node) {
-      visit(node.type);
-      visit(node.init);
+      if (node.type != null) visit(node.type);
+      if (node.init != null) visit(node.init);
 		return defaultReturn;
 	}
 	@Override
 	public T visitWhileStmt(WhileStmt node) {
-      visit(node.expression);
-      visit(node.statement);
+      if (node.expression != null) visit(node.expression);
+      if (node.statement != null) visit(node.statement);
 		return defaultReturn;
 	}
 }
