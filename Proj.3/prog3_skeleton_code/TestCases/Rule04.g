@@ -9,4 +9,4 @@ struct myStruct {
 var myStruct s = {{{1,2},{1,2}}, 1};
 
 //FAILS
-myStruct s1 = {1,2};
+var myStruct s1 = {1,2};

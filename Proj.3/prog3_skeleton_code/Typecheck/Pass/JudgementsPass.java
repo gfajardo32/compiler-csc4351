@@ -55,6 +55,90 @@ public class JudgementsPass extends ScopePass<Type> {
       return new LIST(types);
    }
  
+   // Helper: Validate that a nested array initializer has consistent dimensions
+   // For example, {{1,2},{1,2}} is valid for int[][], but {{1,2,3},{1,2}} is not
+   private void validateArrayDimensions(Type declaredType, Exp initExpr, String varName) {
+      if (!(declaredType instanceof ARRAY)) {
+         return; // Not an array, no validation needed
+      }
+      
+      ARRAY arrayType = (ARRAY) declaredType;
+      
+      // If the initializer is an ExpList, validate it
+      if (initExpr instanceof ExpList) {
+         ExpList list = (ExpList) initExpr;
+         
+         // If the element type is also an ARRAY, we need to check dimension consistency
+         if (arrayType.type instanceof ARRAY) {
+            // Check that all elements are ExpLists with the same length
+            Integer expectedLength = null;
+            
+            for (int i = 0; i < list.list.size(); i++) {
+               Exp element = list.list.get(i);
+               
+               if (!(element instanceof ExpList)) {
+                  throw new TypeCheckException(
+                     "Array element " + (i + 1) + " in declaration of '" + varName +
+                     "' is not a list (expected nested array)"
+                  );
+               }
+               
+               ExpList nestedList = (ExpList) element;
+               
+               // Check length consistency
+               if (expectedLength == null) {
+                  expectedLength = nestedList.list.size();
+               } else if (nestedList.list.size() != expectedLength) {
+                  throw new TypeCheckException(
+                     "Array initializer for '" + varName + "' cannot match array type " + 
+                     declaredType + ": initializer cannot be instantiated with consistent dimensions " +
+                     "(found sublists of length " + expectedLength + " and " + nestedList.list.size() + ")"
+                  );
+               }
+               
+               // Recursively validate nested dimensions
+               validateArrayDimensions(arrayType.type, nestedList, varName);
+            }
+         }
+      }
+   }
+
+   // Helper: Validate struct field initialization
+   // When a struct is initialized with a list, each element must match the corresponding field type
+   private void validateStructInit(Type declaredType, Exp initExpr, String varName) {
+      if (!(declaredType instanceof LIST)) {
+         return; // Not a struct type
+      }
+      
+      LIST structType = (LIST) declaredType;
+      
+      if (!(initExpr instanceof ExpList)) {
+         return; // Not initializing with a list, no validation needed
+      }
+      
+      ExpList initList = (ExpList) initExpr;
+      
+      // Check field count matches
+      if (initList.list.size() != structType.typelist.size()) {
+         throw new TypeCheckException(
+            "Struct initializer for '" + varName + "' has " + initList.list.size() +
+            " elements but struct has " + structType.typelist.size() + " fields"
+         );
+      }
+      
+      // Check each field type matches
+      for (int i = 0; i < initList.list.size(); i++) {
+         Type elementType = visit(initList.list.get(i));
+         Type expectedType = structType.typelist.get(i);
+         
+         if (elementType != null && !expectedType.canAccept(elementType)) {
+            throw new TypeCheckException(
+               "Struct field " + (i + 1) + " in '" + varName + "' " +
+               "expected type " + expectedType + " but got " + elementType
+            );
+         }
+      }
+   }
 
    // Person 3: Rules 1-7 and 12 — Variable Declarations
 
@@ -80,6 +164,12 @@ public class JudgementsPass extends ScopePass<Type> {
                "': cannot assign " + initType + " to " + declaredType
             );
          }
+         
+         // Rule 4: Validate struct field initialization
+         validateStructInit(declaredType, node.init, node.name);
+         
+         // Rule 7: Validate array dimension consistency
+         validateArrayDimensions(declaredType, node.init, node.name);
       }
  
       return null;

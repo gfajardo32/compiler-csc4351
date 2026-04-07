@@ -42,9 +42,14 @@ public class FunAndVarScopePass extends ScopePass<Void> {
 // 5. Enter the function’s scope and visit its contents.
     @Override
     public Void visitFunDecl(Absyn.FunDecl node) {
-        // 1. Check conflict with variable
-        if (currentscope.hasLocalVar(node.name)) {
+        // Rule 11: Check conflict with variable in ANY accessible scope
+        if (currentscope.hasVar(node.name)) {
             throw new TypeCheckException("Function conflicts with variable: " + node.name);
+        }
+        
+        // Check for duplicate function in current scope only
+        if (currentscope.hasLocalFun(node.name)) {
+            throw new TypeCheckException("Function " + node.name + " defined twice in the same scope");
         }
 
         // 2. Collect parameter types into a LIST object
@@ -133,10 +138,12 @@ public class FunAndVarScopePass extends ScopePass<Void> {
 // 2. Add the variable symbol using its annotated type.
     @Override
     public Void visitVarDecl(Absyn.VarDecl node) {
-        if (currentscope.hasLocalFun(node.name)) {
+        // Rule 11: Check conflict with function in ANY accessible scope
+        if (currentscope.hasFun(node.name)) {
             throw new TypeCheckException("Variable conflicts with function: " + node.name);
         }
 
+        // Check for duplicate variable in current scope only
         if (currentscope.hasLocalVar(node.name)) {
             throw new TypeCheckException("Duplicate variable declaration: " + node.name);
         }

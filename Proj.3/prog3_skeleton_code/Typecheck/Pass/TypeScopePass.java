@@ -25,14 +25,21 @@ public class TypeScopePass extends ScopePass<Void> {
 // 4. Register the struct name in the current scope.
    @Override
 	public Void visitStructDecl(Absyn.StructDecl node) {
-      //
       super.visitStructDecl(node);
 
       ArrayList<Type> memberTypes = new ArrayList<>();
       
       for (Absyn.Decl member : node.body.list) {
-         if (member instanceof Absyn.VarDecl) {
-            memberTypes.add(((Absyn.VarDecl) member).type.typeAnnotation);
+         if (member instanceof Absyn.StructMember) {
+            Absyn.StructMember structMember = (Absyn.StructMember) member;
+            Type annotationType = structMember.type.typeAnnotation;
+            if (annotationType == null) {
+               throw new Typecheck.TypeCheckException(
+                  "Struct member '" + structMember.name + "' in struct '" + node.name + 
+                  "' has unresolved type annotation"
+               );
+            }
+            memberTypes.add(annotationType);
          }
       }
 
