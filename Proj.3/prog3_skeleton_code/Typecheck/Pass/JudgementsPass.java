@@ -2,16 +2,21 @@ package Typecheck.Pass;
 import Typecheck.Types.*;
 import Typecheck.Types.Type;
 import Typecheck.SymbolTable.*;
+import Typecheck.SymbolTable.Scope;
 import Typecheck.TypeCheckException;
 import Absyn.*;
+
 import java.util.ArrayList;
  
 // This pass implements the type rules.
 // Some of the logic has been implemented for you in the Types.
 // Check out the "canAccept" functions.
 public class JudgementsPass extends ScopePass<Type> {
-   public JudgementsPass(Scope s) {
+   private Type currentReturnType; // Track return type for the current function
+   
+   public JudgementsPass(Typecheck.SymbolTable.Scope s) {
       super(s);
+      this.currentReturnType = null;
    }
  
    // Helpers: expression type inference
@@ -173,6 +178,108 @@ public class JudgementsPass extends ScopePass<Type> {
    // Person 4 stubs — fill these in:
    //   visitFunExp     → Rule 9  (function call types match params)
    //   visitReturnStmt → Rule 10 (return type matches function)
+   
+   // Rule 10: Function declarations and return statement type checking
+   @Override
+   public Type visitFunDecl(FunDecl node) {
+      // Save the current return type (for nested functions)
+      Type savedReturnType = currentReturnType;
+      
+      // Set the return type for this function
+      currentReturnType = node.type.typeAnnotation;
+      
+      // Call parent to handle scope switching and visiting children
+      super.visitFunDecl(node);
+      
+      // Restore the previous return type
+      currentReturnType = savedReturnType;
+      
+      return null;
+   }
+   
+   // Rule 10: Check return statements match function return type
+   @Override
+   public Type visitReturnStmt(ReturnStmt node) {
+      // Void functions cannot have return statements
+      if (currentReturnType instanceof VOID) {
+         throw new TypeCheckException(
+            "Function with void return type cannot have return statement"
+         );
+      }
+      
+      // Check return expression type matches function return type
+      if (node.expression instanceof EmptyExp) {
+         // Empty return (return with no value)
+         if (!(currentReturnType instanceof VOID)) {
+            throw new TypeCheckException(
+               "Function must return a value of type " + currentReturnType
+            );
+         }
+      } else {
+         Type retType = visit(node.expression);
+         if (retType != null && !currentReturnType.canAccept(retType)) {
+            throw new TypeCheckException(
+               "Return type mismatch: expected " + currentReturnType +
+               " but got " + retType
+            );
+         }
+      }
+      
+      return null;
+   }
+   // Rule 10
+
+@Override
+public Type visitFunExp(FunExp node) {
+    // Extract function name from the name Exp (should be ID)
+    String funName = null;
+    if (node.name instanceof ID) {
+        funName = ((ID) node.name).value;
+    } else {
+        throw new TypeCheckException("Invalid function name expression");
+    }
+
+    // Lookup function
+    if (!currentscope.hasFun(funName)) {
+        throw new TypeCheckException("Undefined function: " + funName);
+    }
+
+    FunSymbol fun = currentscope.getFun(funName);
+
+    LIST paramTypes = fun.params;
+    ArrayList<Type> expected = (paramTypes != null && paramTypes.typelist != null)
+        ? paramTypes.typelist
+        : new ArrayList<>();
+
+    // Get argument types from params (not args)
+    ArrayList<Type> actual = new ArrayList<>();
+    if (node.params != null && node.params.list != null) {
+        for (Exp e : node.params.list) {
+            actual.add(visit(e));
+        }
+    }
+
+    // Check argument count
+    if (expected.size() != actual.size()) {
+        throw new TypeCheckException(
+            "Function '" + funName + "' expected " + expected.size() +
+            " args but got " + actual.size()
+        );
+    }
+
+    // Check each parameter
+    for (int i = 0; i < expected.size(); i++) {
+        if (!expected.get(i).canAccept(actual.get(i))) {
+            throw new TypeCheckException(
+                "Function '" + funName + "' argument " + (i + 1) +
+                " expected " + expected.get(i) +
+                " but got " + actual.get(i)
+            );
+        }
+    }
+
+    return fun.returnType;
+}
    //   visitAssignExp  → (general assignment type check)
 
 }

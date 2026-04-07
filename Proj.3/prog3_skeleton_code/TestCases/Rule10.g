@@ -9,6 +9,6 @@ fun int fun1() {
 }
 
 //FAIL
-fun void fun1() {
+fun void badFun() {
     return 0;
 }
