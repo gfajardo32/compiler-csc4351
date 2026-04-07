@@ -2,11 +2,11 @@ package Typecheck.Pass;
 import Typecheck.Types.*;
 import Typecheck.Types.Type;
 import Typecheck.SymbolTable.*;
-import Typecheck.SymbolTable.Scope;
 import Typecheck.TypeCheckException;
 import Absyn.*;
 
 import java.util.ArrayList;
+import java.util.function.Function;
  
 // This pass implements the type rules.
 // Some of the logic has been implemented for you in the Types.
@@ -268,8 +268,7 @@ public class JudgementsPass extends ScopePass<Type> {
    // Person 4 stubs — fill these in:
    //   visitFunExp     → Rule 9  (function call types match params)
    //   visitReturnStmt → Rule 10 (return type matches function)
-   
-   // Rule 10: Function declarations and return statement type checking
+   // Rule 10
    @Override
    public Type visitFunDecl(FunDecl node) {
       // Save the current return type (for nested functions)
@@ -317,10 +316,10 @@ public class JudgementsPass extends ScopePass<Type> {
       
       return null;
    }
-   // Rule 10
-
-@Override
-public Type visitFunExp(FunExp node) {
+   
+   // Rule 9: Function call type checking
+   @Override
+   public Type visitFunExp(FunExp node) {
     // Extract function name from the name Exp (should be ID)
     String funName = null;
     if (node.name instanceof ID) {
