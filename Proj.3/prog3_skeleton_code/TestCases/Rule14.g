@@ -2,10 +2,11 @@
 
 var string* p = 100;
 
-//PASS
-var string s1 = p*;
+//PASS - dereference pointer
+var string s1 = *p;
+
+//PASS - take address
 var string* p2 = &s1;
 
-//FAIL
-var string s2 = s1*;
-var int bad = &s1;
+//FAIL - cannot dereference non-pointer
+var string s2 = *s1;
