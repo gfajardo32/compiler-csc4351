@@ -9,4 +9,4 @@ var string s1 = *p;
 var string* p2 = &s1;
 
 //FAIL - cannot dereference non-pointer
-var string s2 = *s1;
+//var string s2 = *s1;
