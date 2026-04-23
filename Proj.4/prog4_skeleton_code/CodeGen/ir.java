@@ -1,3 +1,9 @@
+//MAKES THE GOTO CODE
+
+//Defines the GOTO Intermediate Representation. Acts as a 
+// blueprint for the instructions the compiler can use once 
+// it leaves AST phase.
+
 package CodeGen;
 
 import java.util.ArrayList;
@@ -171,8 +177,42 @@ class Printf extends Builtin {
  * Remember, the idea is that Geaux should have a simple "readfromfile("file")"
  * function, and the Emitter turns that into C that actually reads from the file.
  */
-class ReadFromFile extends Builtin {}
-class WriteToFile extends Builtin {}
+class ReadFromFile extends Builtin {
+    public final String filename;
+    public final String format;
+    public final Var target;
+
+    //Constructor to create ReadFromFile object
+    public ReadFromFile(String filename, String format, Var target) {
+        this.filename = filename;
+        this.format = format;
+        this.target = target;
+    }
+
+
+    @Override
+    public <T> T accept(Visitor<T> v) {
+        return v.visitReadFromFile(this);
+    }
+}
+
+class WriteToFile extends Builtin {
+    public final String filename;
+    public final String data;
+    public final String mode;
+
+    public WriteToFile(String filename, String data, String mode) {
+        this.filename = filename;
+        this.data = data;
+        this.mode = mode;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> v) {
+        return v.visitWriteToFile(this);
+    }
+}
+
 class Input extends Builtin {}
 
 /**

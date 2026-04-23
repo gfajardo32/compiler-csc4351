@@ -1,3 +1,8 @@
+//MAKES THE C CODE
+
+//Takes GOTO instructions (produced by "ir.java") and produces valid C code.
+//We must implement the builtins.
+
 package CodeGen;
 import java.util.ArrayList;
 import java.util.List;
@@ -155,6 +160,17 @@ public class Emitter {
             return sb.toString();
         }
 
+        public String visitWriteToFile(WriteToFile instr) {
+
+        }
+
+        public String visitReadFromFile(ReadFromFile instr) {
+
+        }
+
+        public String visitInput(Input instr) {
+
+        }
     }
 
 
