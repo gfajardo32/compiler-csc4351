@@ -161,15 +161,63 @@ public class Emitter {
         }
 
         public String visitWriteToFile(WriteToFile instr) {
+            String cCode = String.format("""
 
+                    FILE* fptr;
+                    fptr = fopen("%s, "%s");
+
+                    if (fptr == NULL) {
+                        printf("The file is not opened."); 
+                    }else{
+                        fputs(%s);    
+                    }
+
+                    fclose(fptr);
+                    printf("Data successfully written in file.");
+
+                    """, instr.filename, instr.mode, instr.data);
+
+            return cCode;
         }
 
         public String visitReadFromFile(ReadFromFile instr) {
+            //should read the first word/string from a file into the target
 
+             String cCode = String.format("""
+
+                    char data[50];
+                    
+                    FILE* fptr;
+                    fptr = fopen("%s, "r");
+                    
+                    if (fptr == NULL) {
+                        printf("The file is not opened."); 
+                    }else{
+                        while (fgets(data, 50, fptr) != NULL) {
+                            printf(data);
+                        }
+                    }
+
+                    fclose(fptr);
+                    printf("Data successfully read.");
+
+                    """, instr.filename, instr.format, instr.target);
+
+            return cCode;
         }
 
         public String visitInput(Input instr) {
+            //use scanf to take input from the user and store it in target variable.
+            //use %d for integers and %s for strings depedning on target type
+            String type = (instr.target.type.toString().equals("int")) ? "%d" : "%s";
 
+            String cCode = String.format("""
+                    scanf(\"%s", &%s);
+             """, 
+             type, 
+             visit(instr.target));
+
+            return cCode;
         }
     }
 

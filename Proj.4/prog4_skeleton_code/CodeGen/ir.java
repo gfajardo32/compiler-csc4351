@@ -213,7 +213,18 @@ class WriteToFile extends Builtin {
     }
 }
 
-class Input extends Builtin {}
+class Input extends Builtin {
+    public final Var target;
+    
+    public Input(Var target) {
+        this.target = target;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> v) {
+        return v.visitInput(this);
+    }
+}
 
 /**
  * Variable reference.

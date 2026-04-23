@@ -18,6 +18,7 @@ public interface Visitor<T> {
     T visitGOTO(GOTO instr);
     T visitReadFromFile(ReadFromFile instr);
     T visitWriteToFile(WriteToFile instr);
+    T visitInput(Input instr);
 
 
 	default T visit(GOTO node) {
