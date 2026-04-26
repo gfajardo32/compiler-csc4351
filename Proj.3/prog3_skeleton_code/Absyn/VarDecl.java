@@ -3,6 +3,7 @@ public class VarDecl extends Decl{
     public Type type;
     public String name;
     public Exp init;
+	public String uniqueName;
 
     public VarDecl(int p, Type t, String n, Exp i) {
         pos=p;
