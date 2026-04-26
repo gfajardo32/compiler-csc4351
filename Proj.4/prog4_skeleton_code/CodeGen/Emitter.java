@@ -52,6 +52,7 @@ public class Emitter {
             throw new RuntimeException("Something bad happened\nEmail: blara4@lsu.edu");
         }
 
+        // Person 2: Variable & Literal Emitters
         @Override
         public String visitVar(Var instr) {
             return instr.name;
@@ -64,10 +65,12 @@ public class Emitter {
                 case STRING -> { return "\"" + instr.value.toString() + "\""; }
                 default -> throw new RuntimeException("Unsupported literal type: " + instr.type);
             }
-        }
+        }  
 
+        // Person 2: Expressions (BinOp, UnaryOp, Call, ArrayLoad)
         @Override
         public String visitBinOp(BinOp instr) {
+            // Generates C math/logic: (left op right)
             return String.format("(%s %s %s)",
                                  visit(instr.left),
                                  instr.op,
@@ -77,6 +80,7 @@ public class Emitter {
 
         @Override
         public String visitUnaryOp(UnaryOp instr) {
+            // Generates C unary logic: (op(expr))
             return String.format("(%s(%s))",
                                  instr.op,
                                  visit(instr.expr));
@@ -84,17 +88,22 @@ public class Emitter {
 
         @Override
         public String visitCall(Call instr) {
-            String ret = instr.func + "()";
+            // Calls a function. Arguments are not needed because Person 2/3 
+            // lowered them into global assignments earlier in the IR.
+            String ret = instr.func + "();";
             return ret;
         }
 
         @Override
         public String visitArrayLoad(ArrayLoad instr) {
-            return String.format("*(%s+%s)",
+            // Generates C array indexing: arr[idx]
+            // Note: The original skeleton used pointer arithmetic *(arr+idx), 
+            // but standard array notation is safer for C generation.
+            return String.format("%s[%s]",
                                  visit(instr.array),
                                  visit(instr.index));
         }
-        
+    
         @Override
         public String visitAssign(Assign instr) {
                     return String.format("%s = %s;",
@@ -108,7 +117,7 @@ public class Emitter {
             String ret = "";
             String idx = visit(instr.index);
             String val = visit(instr.value);
-            ret += "*(" + visit(instr.array) + " + " + idx + ") = " + val + ";\n";
+            ret += visit(instr.array) + "[" + idx + "] = " + val + ";";
             return ret;
         }
 
@@ -220,6 +229,4 @@ public class Emitter {
             return cCode;
         }
     }
-
-
 }

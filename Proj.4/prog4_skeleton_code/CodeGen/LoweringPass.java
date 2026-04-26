@@ -29,6 +29,60 @@ public class LoweringPass {
 
     // lowerExpr: Person 2
     private IRExpr lowerExpr(Exp e) {
+    if (e instanceof IntExp) {
+        return new Literal(((IntExp) e).value, Type.INT);
+    }
+
+    if (e instanceof StringExp) {
+        return new Literal(((StringExp) e).value, Type.STRING);
+    }
+
+    if (e instanceof ID) {
+        String uniqueName = getUniqueName(((ID) e).value);
+        // In GOTO IR, everything is treated as an int or pointer (int*)
+        return new Var(uniqueName, Type.INT);
+    }
+
+    if (e instanceof OpExp) {
+        OpExp opNode = (OpExp) e;
+        return new BinOp(opNode.op, lowerExpr(opNode.left), lowerExpr(opNode.right), Type.INT);
+    }
+
+    if (e instanceof UnaryExp) {
+        UnaryExp unNode = (UnaryExp) e;
+        return new UnaryOp(unNode.op, lowerExpr(unNode.right), Type.INT);
+    }
+
+    if (e instanceof ArrayExp) {
+        return lowerArrayLoad((ArrayExp) e);
+    }
+
+    if (e instanceof CallExp) {
+        CallExp call = (CallExp) e;
+        
+        // Handle Builtins (Person 4 logic integration)
+        if (call.func.equals("printf")) {
+            String format = ((StringExp) call.args.get(0)).value;
+            List<IRExpr> args = new ArrayList<>();
+            for (int i = 1; i < call.args.size(); i++) {
+                args.add(lowerExpr(call.args.get(i)));
+            }
+            emit(new Printf(format, args));
+            return new Literal(0, Type.INT);
+        }
+        
+        // Person 4: Input builtin
+        if (call.func.equals("input")) {
+            String name = ((ID) call.args.get(0)).value;
+            Var target = new Var(getUniqueName(name), Type.INT);
+            emit(new Input(target));
+            return new Literal(0, Type.INT);
+        }
+
+        // Standard Function Call (Parameters are globals, so no args needed in IR)
+        return new Call(call.func, Type.INT);
+    }
+
         return new Literal(0, Type.INT);
     }
 
