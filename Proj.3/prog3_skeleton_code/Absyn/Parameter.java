@@ -4,6 +4,7 @@ import java.util.ArrayList;
 public class Parameter extends Decl {
     public Type type;
     public String name;
+	public String uniqueName;
     public Parameter(int p, Type t, String n) {
         pos=p;
         name = n;
