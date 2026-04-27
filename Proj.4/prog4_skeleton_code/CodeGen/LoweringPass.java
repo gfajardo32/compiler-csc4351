@@ -2,6 +2,7 @@ package CodeGen;
 
 import Absyn.*;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Deque;
 import java.util.ArrayDeque;
@@ -29,12 +30,12 @@ public class LoweringPass {
 
     // lowerExpr: Person 2
     private IRExpr lowerExpr(Exp e) {
-    if (e instanceof IntExp) {
-        return new Literal(((IntExp) e).value, Type.INT);
+    if (e instanceof DecLit) {
+        return new Literal(((DecLit) e).value, Type.INT);
     }
 
-    if (e instanceof StringExp) {
-        return new Literal(((StringExp) e).value, Type.STRING);
+    if (e instanceof StrLit) {
+        return new Literal(((StrLit) e).value, Type.STRING);
     }
 
     if (e instanceof ID) {
@@ -43,9 +44,9 @@ public class LoweringPass {
         return new Var(uniqueName, Type.INT);
     }
 
-    if (e instanceof OpExp) {
-        OpExp opNode = (OpExp) e;
-        return new BinOp(opNode.op, lowerExpr(opNode.left), lowerExpr(opNode.right), Type.INT);
+    if (e instanceof Absyn.BinOp) {
+        Absyn.BinOp opNode = (Absyn.BinOp) e;
+        return new BinOp(opNode.oper, lowerExpr(opNode.left), lowerExpr(opNode.right), Type.INT);
     }
 
     if (e instanceof UnaryExp) {
@@ -57,30 +58,31 @@ public class LoweringPass {
         return lowerArrayLoad((ArrayExp) e);
     }
 
-    if (e instanceof CallExp) {
-        CallExp call = (CallExp) e;
+    if (e instanceof FunExp) {
+        FunExp call = (FunExp) e;
+        String funcName = getFunctionName(call.name);
         
         // Handle Builtins (Person 4 logic integration)
-        if (call.func.equals("printf")) {
-            String format = ((StringExp) call.args.get(0)).value;
+        if (funcName.equals("printf")) {
+            String format = ((StrLit) call.params.list.get(0)).value;
             List<IRExpr> args = new ArrayList<>();
-            for (int i = 1; i < call.args.size(); i++) {
-                args.add(lowerExpr(call.args.get(i)));
+            for (int i = 1; i < call.params.list.size(); i++) {
+                args.add(lowerExpr(call.params.list.get(i)));
             }
             emit(new Printf(format, args));
             return new Literal(0, Type.INT);
         }
         
         // Person 4: Input builtin
-        if (call.func.equals("input")) {
-            String name = ((ID) call.args.get(0)).value;
+        if (funcName.equals("input")) {
+            String name = ((ID) call.params.list.get(0)).value;
             Var target = new Var(getUniqueName(name), Type.INT);
             emit(new Input(target));
             return new Literal(0, Type.INT);
         }
 
         // Standard Function Call (Parameters are globals, so no args needed in IR)
-        return new Call(call.func, Type.INT);
+        return new Call(funcName, Type.INT);
     }
 
         return new Literal(0, Type.INT);
@@ -89,6 +91,17 @@ public class LoweringPass {
     // getUniqueName: renamedVars, originalName
     private String getUniqueName(String originalName) {
         return renamedVars.getOrDefault(originalName, originalName);
+    }
+
+    // getFunctionName: Exp name
+    private String getFunctionName(Exp name) {
+        if (name instanceof ID) {
+            return ((ID) name).value;
+        }
+        if (name instanceof StrLit) {
+            return ((StrLit) name).value;
+        }
+        throw new IllegalArgumentException("Unsupported function name expression: " + name.getClass().getSimpleName());
     }
 
     // emit: currentFunction.instr, instr
