@@ -3,18 +3,15 @@ package CodeGen;
 
 import java.util.HashMap;
 import java.util.Stack;
-
 import Typecheck.Pass;
 
 public class RenamingPass implements Pass.Visitor<Void> {
 
-    // 🔥 Scope stack (like Project 3)
     private Stack<HashMap<String, String>> scopes = new Stack<>();
-
-    private int uniqueCounter = 0;
+    private int counter = 0;
 
     public RenamingPass() {
-        beginScope(); // global scope
+        beginScope();
     }
 
     private void beginScope() {
@@ -39,100 +36,85 @@ public class RenamingPass implements Pass.Visitor<Void> {
     }
 
     private String makeUnique(String base) {
-        return base + "_" + (uniqueCounter++);
+        return base + "_" + (counter++);
     }
 
-    // =============================
     // 🔥 VARIABLE DECLARATION
-    // =============================
     @Override
-    public Void visitVarDecl(VarDecl node) {
-        String unique = makeUnique(node.name);
+    public Void visit(VarDecl d) {
+        String unique = makeUnique(d.name);
 
-        put(node.name, unique);
+        put(d.name, unique);
+        d.uniqueName = unique;
 
-        // attach renamed variable to AST
-        node.uniqueName = unique;
-
-        if (node.init != null) {
-            node.init.accept(this);
-        }
+        if (d.init != null)
+            d.init.accept(this);
 
         return null;
     }
 
-    // =============================
     // 🔥 VARIABLE USAGE
-    // =============================
     @Override
-    public Void visitVarExpr(VarExpr node) {
-        String unique = lookup(node.name);
+    public Void visit(VarExp e) {
+        String unique = lookup(e.name);
 
-        if (unique == null) {
-            throw new RuntimeException("Undefined variable: " + node.name);
-        }
+        if (unique == null)
+            throw new RuntimeException("Undefined variable: " + e.name);
 
-        node.uniqueName = unique;
+        e.uniqueName = unique;
         return null;
     }
 
-    // =============================
-    // 🔥 BLOCK (SCOPE)
-    // =============================
+    // 🔥 BLOCK
     @Override
-    public Void visitBlock(Block node) {
+    public Void visit(Block b) {
         beginScope();
 
-        for (Stmt stmt : node.statements) {
-            stmt.accept(this);
-        }
+        for (Stmt s : b.statements)
+            s.accept(this);
 
         endScope();
         return null;
     }
 
-    // =============================
-    // 🔥 FUNCTION (VERY IMPORTANT)
-    // =============================
+    // 🔥 FUNCTION
     @Override
-    public Void visitFunction(Function node) {
+    public Void visit(Function f) {
         beginScope();
 
-        // parameters
-        for (Param p : node.params) {
+        for (Param p : f.params) {
             String unique = makeUnique(p.name);
             put(p.name, unique);
             p.uniqueName = unique;
         }
 
-        node.body.accept(this);
+        f.body.accept(this);
 
         endScope();
         return null;
     }
 
-    // =============================
-    // 🔥 DEFAULT FALLBACKS
-    // =============================
+    // 🔥 ASSIGN
     @Override
-    public Void visitAssign(Assign node) {
-        node.target.accept(this);
-        node.value.accept(this);
+    public Void visit(Assign a) {
+        a.target.accept(this);
+        a.value.accept(this);
         return null;
     }
 
+    // 🔥 BINARY OP (NOT "Op")
     @Override
-    public Void visitOp(Op node) {
-        node.left.accept(this);
-        node.right.accept(this);
+    public Void visit(BinOp b) {
+        b.left.accept(this);
+        b.right.accept(this);
         return null;
     }
 
+    // 🔥 FUNCTION CALL (NOT "Call")
     @Override
-    public Void visitCall(Call node) {
-        for (Expr arg : node.args) {
+    public Void visit(FunExp f) {
+        for (Expr arg : f.args)
             arg.accept(this);
-        }
         return null;
     }
 }
