@@ -173,7 +173,7 @@ public class Emitter {
             String cCode = String.format("""
 
                     FILE* fptr;
-                    fptr = fopen("%s, "%s");
+                    fptr = fopen("%s", "%s");
 
                     if (fptr == NULL) {
                         printf("The file is not opened."); 
@@ -197,7 +197,7 @@ public class Emitter {
                     char data[50];
                     
                     FILE* fptr;
-                    fptr = fopen("%s, "r");
+                    fptr = fopen("%s", "r");
                     
                     if (fptr == NULL) {
                         printf("The file is not opened."); 
