@@ -4,7 +4,9 @@ package CodeGen;
 import java.util.HashMap;
 import java.util.Stack;
 
-public class RenamingPass implements Visitor<Void> {
+import Typecheck.Pass;
+
+public class RenamingPass implements Pass.Visitor<Void> {
 
     // 🔥 Scope stack (like Project 3)
     private Stack<HashMap<String, String>> scopes = new Stack<>();
