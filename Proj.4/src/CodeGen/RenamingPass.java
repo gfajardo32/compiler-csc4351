@@ -1,11 +1,20 @@
-
 package CodeGen;
 
+import Absyn.VarDecl;
+import Absyn.ID;
+import Absyn.CompStmt;
+import Absyn.FunDecl;
+import Absyn.Parameter;
+import Absyn.AssignExp;
+import Absyn.FunExp;
+import Absyn.Decl;
+import Absyn.Stmt;
+import Absyn.Exp;
 import java.util.HashMap;
 import java.util.Stack;
-import Typecheck.Pass;
+import Typecheck.Pass.Pass;
 
-public class RenamingPass implements Pass.Visitor<Void> {
+public class RenamingPass extends Pass<Void> {
 
     private Stack<HashMap<String, String>> scopes = new Stack<>();
     private int counter = 0;
@@ -39,11 +48,10 @@ public class RenamingPass implements Pass.Visitor<Void> {
         return base + "_" + (counter++);
     }
 
-    // 🔥 VARIABLE DECLARATION
+    // visitVarDecl: d.name, d.uniqueName, d.init
     @Override
-    public Void visit(VarDecl d) {
+    public Void visitVarDecl(VarDecl d) {
         String unique = makeUnique(d.name);
-
         put(d.name, unique);
         d.uniqueName = unique;
 
@@ -53,39 +61,46 @@ public class RenamingPass implements Pass.Visitor<Void> {
         return null;
     }
 
-    // 🔥 VARIABLE USAGE
+    // visitID: e.value, e.uniqueName
     @Override
-    public Void visit(VarExp e) {
-        String unique = lookup(e.name);
+    public Void visitID(ID e) {
+        String unique = lookup(e.value);
 
-        if (unique == null)
-            throw new RuntimeException("Undefined variable: " + e.name);
+        if (unique != null)
+            e.uniqueName = unique;
 
-        e.uniqueName = unique;
         return null;
     }
 
-    // 🔥 BLOCK
+    // visitCompStmt: b.decl_list, b.stmt_list
     @Override
-    public Void visit(Block b) {
+    public Void visitCompStmt(CompStmt b) {
         beginScope();
 
-        for (Stmt s : b.statements)
-            s.accept(this);
+        if (b.decl_list != null)
+            for (Decl d : b.decl_list.list)
+                d.accept(this);
+
+        if (b.stmt_list != null)
+            for (Stmt s : b.stmt_list.list)
+                s.accept(this);
 
         endScope();
         return null;
     }
 
-    // 🔥 FUNCTION
+    // visitFunDecl: f.params, f.body
     @Override
-    public Void visit(Function f) {
+    public Void visitFunDecl(FunDecl f) {
         beginScope();
 
-        for (Param p : f.params) {
-            String unique = makeUnique(p.name);
-            put(p.name, unique);
-            p.uniqueName = unique;
+        for (Decl d : f.params.list) {
+            if (d instanceof Parameter) {
+                Parameter p = (Parameter) d;
+                String unique = makeUnique(p.name);
+                put(p.name, unique);
+                p.uniqueName = unique;
+            }
         }
 
         f.body.accept(this);
@@ -94,26 +109,26 @@ public class RenamingPass implements Pass.Visitor<Void> {
         return null;
     }
 
-    // 🔥 ASSIGN
+    // visitAssignExp: a.left, a.right
     @Override
-    public Void visit(Assign a) {
-        a.target.accept(this);
-        a.value.accept(this);
+    public Void visitAssignExp(AssignExp a) {
+        a.left.accept(this);
+        a.right.accept(this);
         return null;
     }
 
-    // 🔥 BINARY OP (NOT "Op")
+    // visitBinOp: b.left, b.right
     @Override
-    public Void visit(BinOp b) {
+    public Void visitBinOp(Absyn.BinOp b) {
         b.left.accept(this);
         b.right.accept(this);
         return null;
     }
 
-    // 🔥 FUNCTION CALL (NOT "Call")
+    // visitFunExp: f.params.list
     @Override
-    public Void visit(FunExp f) {
-        for (Expr arg : f.args)
+    public Void visitFunExp(FunExp f) {
+        for (Exp arg : f.params.list)
             arg.accept(this);
         return null;
     }

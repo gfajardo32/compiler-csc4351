@@ -1,6 +1,8 @@
 package Absyn;
 
 public class ID extends Literal<String> {
+   public String uniqueName = null;
+
    public ID(int p, String v) {
       super(p,v);
    }

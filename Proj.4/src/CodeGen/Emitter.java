@@ -26,14 +26,25 @@ public class Emitter {
 
             sb.append("#include <stdlib.h>\n");
             sb.append("#include <stdio.h>\n");
+            sb.append("#include <string.h>\n");
 
             // 1. Emit global variable declarations
-                for (Var v : globals) {
+            for (Var v : globals) {
+                if (v.type == Type.STRING) {
+                    sb.append("char* ").append(v.name).append(" = NULL;\n");
+                } else {
                     sb.append(v.type.toString()).append(" ").append(v.name).append(";\n");
                 }
+            }
             sb.append("\n");
 
-            // 2. Emit functions
+            // 2. Emit forward declarations so functions can call each other
+            for (Function f : funcs) {
+                sb.append(f.returntype + " ").append(f.name).append("();\n");
+            }
+            sb.append("\n");
+
+            // 3. Emit functions
             for (Function f : funcs) {
                 sb.append(f.returntype + " ").append(f.name).append("() {\n");
                 for (GOTO instr : f.instr) {
@@ -62,7 +73,13 @@ public class Emitter {
         public String visitLiteral(Literal instr) {
             switch (instr.type) {
                 case INT -> { return instr.value.toString(); }
-                case STRING -> { return "\"" + instr.value.toString() + "\""; }
+                case STRING -> {
+                    String s = instr.value.toString()
+                        .replace("\n", "\\n")
+                        .replace("\t", "\\t")
+                        .replace("\"", "\\\"");
+                    return "\"" + s + "\"";
+                }
                 default -> throw new RuntimeException("Unsupported literal type: " + instr.type);
             }
         }  
@@ -125,12 +142,11 @@ public class Emitter {
         public String visitArrayAlloc(ArrayAlloc instr) {
             String arrayName = visit(instr.array);
             String size = visit(instr.size);
-            String type = instr.array.type.toString();
-                return String.format("%s = realloc(%s, sizeof(%s) * %s);\n",
-                                     arrayName,
-                                     arrayName,
-                                     type,
-                                     size);
+            // sizeof(int) — element size, not pointer size
+            return String.format("%s = realloc(%s, sizeof(int) * %s);\n",
+                                 arrayName,
+                                 arrayName,
+                                 size);
         }
 
         @Override
@@ -142,7 +158,7 @@ public class Emitter {
         }
 
         @Override
-        public String visitGoto(Goto instr) {
+        public String visitGotoJmp(GotoJmp instr) {
             return String.format("goto %s;",
                                  instr.label);
         }
@@ -161,7 +177,8 @@ public class Emitter {
 
         public String visitPrintf(Printf instr) {
             StringBuilder sb = new StringBuilder();
-            sb.append("printf(\"").append(instr.format).append("\"");
+            String format = instr.format.replace("\n", "\\n").replace("\t", "\\t").replace("\"", "\\\"");
+            sb.append("printf(\"").append(format).append("\"");
             for (IRExpr arg : instr.args) {
                 sb.append(", ").append(visit(arg));
             }
@@ -170,35 +187,20 @@ public class Emitter {
         }
 
         public String visitWriteToFile(WriteToFile instr) {
-            String cCode = String.format("""
-                FILE* fptr = fopen("%s", "%s");
-
-                if (fptr == NULL) {
-                    printf("The file is not opened.\\n"); 
-                } else {
-                    fputs(%s, fptr);
-                    fclose(fptr);
-                }
-                """, instr.filename, instr.mode, visit(instr.data));
-
-            return cCode;
+            return String.format(
+                "{ FILE* fptr = fopen(%s, \"%s\"); if (fptr == NULL) { printf(\"The file is not opened.\\n\"); } else { fputs(%s, fptr); fclose(fptr); } }",
+                visit(instr.filename), instr.mode, visit(instr.data));
         }
 
         public String visitReadFromFile(ReadFromFile instr) {
-            String cCode = String.format("""
-                FILE* fptr = fopen("%s", "r");
+            // Use a static buffer so the pointer remains valid after the function returns
+            return String.format(
+                "{ static char _rbuf[256]; FILE* fptr = fopen(%s, \"r\"); if (fptr == NULL) { printf(\"The file is not opened.\\n\"); } else { fgets(_rbuf, 256, fptr); fclose(fptr); } %s = _rbuf; }",
+                visit(instr.filename), visit(instr.target));
+        }
 
-                if (fptr == NULL) {
-                    printf("The file is not opened.\\n");
-                } else {
-                    if (fscanf(fptr, "%%49s", %s) != 1) {
-                        printf("No data read.\\n");
-                    }
-                    fclose(fptr);
-                }
-                """, instr.filename, visit(instr.target));
-
-            return cCode;
+        public String visitCallStmt(CallStmt instr) {
+            return instr.func + "();";
         }
 
         public String visitInput(Input instr) {

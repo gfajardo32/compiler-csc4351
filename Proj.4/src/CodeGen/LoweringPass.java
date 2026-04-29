@@ -1,6 +1,25 @@
 package CodeGen;
 
-import Absyn.*;
+import Absyn.DecLit;
+import Absyn.StrLit;
+import Absyn.ID;
+import Absyn.UnaryExp;
+import Absyn.ArrayExp;
+import Absyn.FunExp;
+import Absyn.AssignExp;
+import Absyn.CompStmt;
+import Absyn.ExprStmt;
+import Absyn.WhileStmt;
+import Absyn.BreakStmt;
+import Absyn.VarDecl;
+import Absyn.ArrayType;
+import Absyn.FunDecl;
+import Absyn.Parameter;
+import Absyn.Decl;
+import Absyn.Exp;
+import Absyn.Stmt;
+import Absyn.EmptyStmt;
+import Absyn.EmptyExp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -30,60 +49,78 @@ public class LoweringPass {
 
     // lowerExpr: Person 2
     private IRExpr lowerExpr(Exp e) {
-    if (e instanceof DecLit) {
-        return new Literal(((DecLit) e).value, Type.INT);
-    }
+        if (e instanceof DecLit) {
+            return new Literal(((DecLit) e).value, Type.INT);
+        }
 
-    if (e instanceof StrLit) {
-        return new Literal(((StrLit) e).value, Type.STRING);
-    }
+        if (e instanceof StrLit) {
+            return new Literal(((StrLit) e).value, Type.STRING);
+        }
 
-    if (e instanceof ID) {
-        String uniqueName = getUniqueName(((ID) e).value);
-        // In GOTO IR, everything is treated as an int or pointer (int*)
-        return new Var(uniqueName, Type.INT);
-    }
+        if (e instanceof ID) {
+            ID id = (ID) e;
+            String uniqueName = id.uniqueName != null ? id.uniqueName : id.value;
+            return new Var(uniqueName, Type.INT);
+        }
 
-    if (e instanceof Absyn.BinOp) {
-        Absyn.BinOp opNode = (Absyn.BinOp) e;
-        return new BinOp(opNode.oper, lowerExpr(opNode.left), lowerExpr(opNode.right), Type.INT);
-    }
+        if (e instanceof Absyn.BinOp) {
+            Absyn.BinOp opNode = (Absyn.BinOp) e;
+            return new BinOp(opNode.oper, lowerExpr(opNode.left), lowerExpr(opNode.right), Type.INT);
+        }
 
-    if (e instanceof UnaryExp) {
-        UnaryExp unNode = (UnaryExp) e;
-        return new UnaryOp(unNode.op, lowerExpr(unNode.right), Type.INT);
-    }
+        if (e instanceof UnaryExp) {
+            UnaryExp unNode = (UnaryExp) e;
+            return new UnaryOp(unNode.prefix, lowerExpr(unNode.exp), Type.INT);
+        }
 
-    if (e instanceof ArrayExp) {
-        return lowerArrayLoad((ArrayExp) e);
-    }
+        if (e instanceof ArrayExp) {
+            return lowerArrayLoad((ArrayExp) e);
+        }
 
-    if (e instanceof FunExp) {
-        FunExp call = (FunExp) e;
-        String funcName = getFunctionName(call.name);
-        
-        // Handle Builtins (Person 4 logic integration)
-        if (funcName.equals("printf")) {
-            String format = ((StrLit) call.params.list.get(0)).value;
-            List<IRExpr> args = new ArrayList<>();
-            for (int i = 1; i < call.params.list.size(); i++) {
-                args.add(lowerExpr(call.params.list.get(i)));
+        if (e instanceof FunExp) {
+            FunExp call = (FunExp) e;
+            String funcName = getFunctionName(call.name);
+
+            // Handle Builtins
+            if (funcName.equals("printf")) {
+                String format = ((StrLit) call.params.list.get(0)).value;
+                List<IRExpr> args = new ArrayList<>();
+                for (int i = 1; i < call.params.list.size(); i++) {
+                    args.add(lowerExpr(call.params.list.get(i)));
+                }
+                emit(new Printf(format, args));
+                return new Literal(0, Type.INT);
             }
-            emit(new Printf(format, args));
-            return new Literal(0, Type.INT);
-        }
-        
-        // Person 4: Input builtin
-        if (funcName.equals("input")) {
-            String name = ((ID) call.params.list.get(0)).value;
-            Var target = new Var(getUniqueName(name), Type.INT);
-            emit(new Input(target));
-            return new Literal(0, Type.INT);
-        }
 
-        // Standard Function Call (Parameters are globals, so no args needed in IR)
-        return new Call(funcName, Type.INT);
-    }
+            // Input builtin
+            if (funcName.equals("input")) {
+                ID inputId = (ID) call.params.list.get(0);
+                String name = inputId.uniqueName != null ? inputId.uniqueName : inputId.value;
+                Var target = new Var(name, Type.INT);
+                emit(new Input(target));
+                return new Literal(0, Type.INT);
+            }
+
+            // writeToFile builtin
+            if (funcName.equals("writeToFile")) {
+                IRExpr filename = lowerExpr(call.params.list.get(0));
+                IRExpr content  = lowerExpr(call.params.list.get(1));
+                emit(new WriteToFile(filename, content, "w"));
+                return new Literal(0, Type.INT);
+            }
+
+            // readFromFile builtin
+            if (funcName.equals("readFromFile")) {
+                IRExpr filename = lowerExpr(call.params.list.get(0));
+                Var result = new Var(program.getUniqueVarName(), Type.STRING);
+                program.globals.add(result);
+                emit(new ReadFromFile(filename, result));
+                return result;
+            }
+
+            // Standard Function Call
+            return new Call(funcName, Type.INT);
+        }
 
         return new Literal(0, Type.INT);
     }
@@ -131,19 +168,53 @@ public class LoweringPass {
         }
     }
 
-    // lowerCompStmt: s.stmt_list
+    // lowerCompStmt: s.decl_list, s.stmt_list
     private void lowerCompStmt(CompStmt s) {
+        if (s.decl_list != null) {
+            for (Decl d : s.decl_list.list) {
+                if (d instanceof VarDecl) {
+                    VarDecl vd = (VarDecl) d;
+                    String uname = vd.uniqueName != null ? vd.uniqueName : vd.name;
+                    if (vd.type.brackets != null && !vd.type.brackets.list.isEmpty()) {
+                        lowerArrayAlloc(vd);
+                    } else {
+                        Type irType = (vd.type.name != null && vd.type.name.equals("string"))
+                                      ? Type.STRING : Type.INT;
+                        Var v = new Var(uname, irType);
+                        program.globals.add(v);
+                        if (vd.init != null && !(vd.init instanceof EmptyExp)) {
+                            emit(new Assign(v, lowerExpr(vd.init)));
+                        }
+                    }
+                } else if (d instanceof FunDecl) {
+                    // Nested function — lift to top level
+                    FunDecl f = (FunDecl) d;
+                    Function func = new Function(f.name, f.type.name);
+                    program.funcs.add(func);
+                    Function saved = currentFunction;
+                    currentFunction = func;
+                    lowerFunDecl(f);
+                    currentFunction = saved;
+                }
+            }
+        }
         if (s.stmt_list != null) {
-            for (Stmt stmt : s.stmt_list.stmts) {
+            for (Stmt stmt : s.stmt_list.list) {
                 lowerStmt(stmt);
             }
         }
     }
 
-    // lowerExprStmt: s.expression, AssignExp
+    // lowerExprStmt: s.expression, AssignExp, FunExp
     private void lowerExprStmt(ExprStmt s) {
         if (s.expression instanceof AssignExp) {
             lowerAssign((AssignExp) s.expression);
+        } else {
+            IRExpr result = lowerExpr(s.expression);
+            if (result instanceof Call) {
+                // Emit as a standalone call — avoids void-return assignment issue
+                emit(new CallStmt(((Call) result).func));
+            }
         }
     }
 
@@ -153,7 +224,7 @@ public class LoweringPass {
 
         if (e.left instanceof ID) {
             ID id = (ID) e.left;
-            String uniqueName = getUniqueName(id.value);
+            String uniqueName = id.uniqueName != null ? id.uniqueName : id.value;
             Var target = new Var(uniqueName, Type.INT);
             emit(new Assign(target, value));
 
@@ -166,10 +237,11 @@ public class LoweringPass {
     // if index >= arr_size: resize then store
     // if index <  arr_size: store directly
     private void lowerArrayStore(ArrayExp arrayExp, IRExpr value) {
-        String uniqueName = getUniqueName(arrayExp.name.value);
+        ID arrId = (ID) arrayExp.name;
+        String uniqueName = arrId.uniqueName != null ? arrId.uniqueName : arrId.value;
         Var arrayVar = new Var(uniqueName, Type.INTARRAY);
         Var sizeVar  = getSizeVar(uniqueName);
-        IRExpr index = lowerExpr(arrayExp.index_list.get(0));
+        IRExpr index = lowerExpr(arrayExp.index_list.list.get(0));
 
         String doStore = program.getUniqueLabelName();
         String resize  = program.getUniqueLabelName();
@@ -191,12 +263,12 @@ public class LoweringPass {
     // lowerArrayLoad: arrayExp.name, arrayExp.index_list, sizeVar
     // if index >= arr_size: print error
     // if index <  arr_size: load safely
-    // public so Person 2 can call it from lowerExpr
     public IRExpr lowerArrayLoad(ArrayExp arrayExp) {
-        String uniqueName = getUniqueName(arrayExp.name.value);
+        ID arrId = (ID) arrayExp.name;
+        String uniqueName = arrId.uniqueName != null ? arrId.uniqueName : arrId.value;
         Var arrayVar = new Var(uniqueName, Type.INTARRAY);
         Var sizeVar  = getSizeVar(uniqueName);
-        IRExpr index = lowerExpr(arrayExp.index_list.get(0));
+        IRExpr index = lowerExpr(arrayExp.index_list.list.get(0));
 
         String safeLabel  = program.getUniqueLabelName();
         String errorLabel = program.getUniqueLabelName();
@@ -207,7 +279,7 @@ public class LoweringPass {
         // ERROR:
         emit(new Label(errorLabel));
         emit(new Printf("Array index out of bounds\\n", new ArrayList<>()));
-        emit(new Goto(safeLabel));
+        emit(new GotoJmp(safeLabel));
 
         // SAFE:
         emit(new Label(safeLabel));
@@ -234,7 +306,7 @@ public class LoweringPass {
         // BODY:
         emit(new Label(bodyLabel));
         lowerStmt(s.statement);
-        emit(new Goto(loopStart));
+        emit(new GotoJmp(loopStart));
 
         // LOOP_END:
         emit(new Label(loopEnd));
@@ -244,7 +316,7 @@ public class LoweringPass {
 
     // lowerBreak: breakStack
     private void lowerBreak() {
-        emit(new Goto(breakStack.peek()));
+        emit(new GotoJmp(breakStack.peek()));
     }
 
     // lowerIf: s.expression, s.if_statement, s.else_statement
@@ -265,7 +337,7 @@ public class LoweringPass {
             // TRUE:
             emit(new Label(trueLabel));
             lowerStmt(s.if_statement);
-            emit(new Goto(endLabel));
+            emit(new GotoJmp(endLabel));
 
             // FALSE:
             emit(new Label(falseLabel));
@@ -295,7 +367,7 @@ public class LoweringPass {
 
     // lowerArrayAlloc: d.name, d.type, ArrayType.size, sizeVar
     public void lowerArrayAlloc(VarDecl d) {
-        String uniqueName = getUniqueName(d.name);
+        String uniqueName = d.uniqueName != null ? d.uniqueName : d.name;
         Var arrayVar = new Var(uniqueName, Type.INTARRAY);
         Var sizeVar  = getSizeVar(uniqueName);
 
@@ -303,8 +375,9 @@ public class LoweringPass {
         program.globals.add(sizeVar);
 
         IRExpr size;
-        if (d.type instanceof ArrayType && ((ArrayType) d.type).size != null) {
-            size = lowerExpr(((ArrayType) d.type).size);
+        if (d.type.brackets != null && !d.type.brackets.list.isEmpty()) {
+            ArrayType at = (ArrayType) d.type.brackets.list.get(0);
+            size = lowerExpr(at.size);
         } else {
             size = new Literal(0, Type.INT);
         }
@@ -313,4 +386,21 @@ public class LoweringPass {
         emit(new ArrayAlloc(arrayVar, size));
     }
 
+    // lowerFunDecl: f.params, f.body
+    public void lowerFunDecl(FunDecl f) {
+        for (Decl d : f.params.list) {
+            Parameter p = (Parameter) d;
+            String uname = p.uniqueName != null ? p.uniqueName : p.name;
+            program.globals.add(new Var(uname, Type.INT));
+        }
+        lowerStmt(f.body);
+    }
+
+    // lowerGlobalVarInit: d.uniqueName, d.init
+    public void lowerGlobalVarInit(VarDecl d) {
+        if (d.init == null || d.init instanceof EmptyExp) return;
+        String uname = d.uniqueName != null ? d.uniqueName : d.name;
+        Var v = new Var(uname, Type.INT);
+        emit(new Assign(v, lowerExpr(d.init)));
+    }
 }
