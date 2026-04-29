@@ -190,27 +190,22 @@ public class Emitter {
         }
 
         public String visitReadFromFile(ReadFromFile instr) {
-            //should read the first word/string from a file into the target
+            String cCode = String.format("""
+                char data[50];
 
-             String cCode = String.format("""
+                FILE* fptr = fopen("%s", "r");
 
-                    char data[50];
-                    
-                    FILE* fptr;
-                    fptr = fopen("%s", "r");
-                    
-                    if (fptr == NULL) {
-                        printf("The file is not opened."); 
-                    }else{
-                        while (fgets(data, 50, fptr) != NULL) {
-                            printf(data);
-                        }
+                if (fptr == NULL) {
+                    printf("The file is not opened.\\n");
+                } else {
+                    if (fscanf(fptr, "%%49s", data) == 1) {
+                        printf("First word: %%s\\n", data);
+                    } else {
+                        printf("No data read.\\n");
                     }
-
                     fclose(fptr);
-                    printf("Data successfully read.");
-
-                    """, instr.filename, instr.format, instr.target);
+                }
+                """, instr.filename);
 
             return cCode;
         }
