@@ -198,10 +198,10 @@ class ReadFromFile extends Builtin {
 
 class WriteToFile extends Builtin {
     public final String filename;
-    public final String data;
+    public final IRExpr data;
     public final String mode;
 
-    public WriteToFile(String filename, String data, String mode) {
+    public WriteToFile(String filename, IRExpr data, String mode) {
         this.filename = filename;
         this.data = data;
         this.mode = mode;

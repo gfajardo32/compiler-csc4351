@@ -171,55 +171,47 @@ public class Emitter {
 
         public String visitWriteToFile(WriteToFile instr) {
             String cCode = String.format("""
+                FILE* fptr = fopen("%s", "%s");
 
-                    FILE* fptr;
-                    fptr = fopen("%s", "%s");
-
-                    if (fptr == NULL) {
-                        printf("The file is not opened."); 
-                    }else{
-                        fputs(%s);    
-                    }
-
+                if (fptr == NULL) {
+                    printf("The file is not opened.\\n"); 
+                } else {
+                    fputs(%s, fptr);
                     fclose(fptr);
-                    printf("Data successfully written in file.");
-
-                    """, instr.filename, instr.mode, instr.data);
+                }
+                """, instr.filename, instr.mode, visit(instr.data));
 
             return cCode;
         }
 
         public String visitReadFromFile(ReadFromFile instr) {
             String cCode = String.format("""
-                char data[50];
-
                 FILE* fptr = fopen("%s", "r");
 
                 if (fptr == NULL) {
                     printf("The file is not opened.\\n");
                 } else {
-                    if (fscanf(fptr, "%%49s", data) == 1) {
-                        printf("First word: %%s\\n", data);
-                    } else {
+                    if (fscanf(fptr, "%%49s", %s) != 1) {
                         printf("No data read.\\n");
                     }
                     fclose(fptr);
                 }
-                """, instr.filename);
+                """, instr.filename, visit(instr.target));
 
             return cCode;
         }
 
         public String visitInput(Input instr) {
-            //use scanf to take input from the user and store it in target variable.
-            //use %d for integers and %s for strings depedning on target type
-            String type = (instr.target.type.toString().equals("int")) ? "%d" : "%s";
+            boolean isInt = instr.target.type.toString().equals("int");
+
+            String format = isInt ? "%d" : "%s";
+            String target = visit(instr.target);
+
+            String argument = isInt ? "&" + target : target;
 
             String cCode = String.format("""
-                    scanf(\"%s", &%s);
-             """, 
-             type, 
-             visit(instr.target));
+                scanf("%s", %s);
+                """, format, argument);
 
             return cCode;
         }
