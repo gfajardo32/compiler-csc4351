@@ -178,17 +178,13 @@ class Printf extends Builtin {
  * function, and the Emitter turns that into C that actually reads from the file.
  */
 class ReadFromFile extends Builtin {
-    public final String filename;
-    public final String format;
+    public final IRExpr filename;
     public final Var target;
 
-    //Constructor to create ReadFromFile object
-    public ReadFromFile(String filename, String format, Var target) {
+    public ReadFromFile(IRExpr filename, Var target) {
         this.filename = filename;
-        this.format = format;
         this.target = target;
     }
-
 
     @Override
     public <T> T accept(Visitor<T> v) {
@@ -197,11 +193,11 @@ class ReadFromFile extends Builtin {
 }
 
 class WriteToFile extends Builtin {
-    public final String filename;
+    public final IRExpr filename;
     public final IRExpr data;
     public final String mode;
 
-    public WriteToFile(String filename, IRExpr data, String mode) {
+    public WriteToFile(IRExpr filename, IRExpr data, String mode) {
         this.filename = filename;
         this.data = data;
         this.mode = mode;
@@ -210,6 +206,20 @@ class WriteToFile extends Builtin {
     @Override
     public <T> T accept(Visitor<T> v) {
         return v.visitWriteToFile(this);
+    }
+}
+
+// Standalone function call as a statement (for void calls)
+class CallStmt extends IRStmt {
+    public final String func;
+
+    public CallStmt(String func) {
+        this.func = func;
+    }
+
+    @Override
+    public <T> T accept(Visitor<T> v) {
+        return v.visitCallStmt(this);
     }
 }
 
@@ -482,16 +492,16 @@ class IfStmt extends IRStmt {
  * Example emitted C:
  * goto LABEL;
  */
-class Goto extends IRStmt {
+class GotoJmp extends IRStmt {
     public final String label;
 
-    public Goto(String label) { 
-        this.label = label; 
+    public GotoJmp(String label) {
+        this.label = label;
     }
 
     @Override
     public <T> T accept(Visitor<T> v) {
-        return v.visitGoto(this);
+        return v.visitGotoJmp(this);
     }
 }
 

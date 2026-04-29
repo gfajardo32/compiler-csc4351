@@ -11,7 +11,7 @@ public interface Visitor<T> {
     T visitArrayStore(ArrayStore instr);
     T visitArrayAlloc(ArrayAlloc instr);
     T visitIfStmt(IfStmt instr);
-    T visitGoto(Goto instr);
+    T visitGotoJmp(GotoJmp instr);
     T visitLabel(Label instr);
     T visitReturnStmt(ReturnStmt instr);
     T visitPrintf(Printf instr);
@@ -19,6 +19,7 @@ public interface Visitor<T> {
     T visitReadFromFile(ReadFromFile instr);
     T visitWriteToFile(WriteToFile instr);
     T visitInput(Input instr);
+    T visitCallStmt(CallStmt instr);
 
 
 	default T visit(GOTO node) {
