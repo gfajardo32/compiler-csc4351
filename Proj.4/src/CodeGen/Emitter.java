@@ -193,11 +193,11 @@ public class Emitter {
         }
 
         public String visitReadFromFile(ReadFromFile instr) {
-            // Use a static buffer so the pointer remains valid after the function returns
             return String.format(
-                "{ static char _rbuf[256]; FILE* fptr = fopen(%s, \"r\"); if (fptr == NULL) { printf(\"The file is not opened.\\n\"); } else { fgets(_rbuf, 256, fptr); fclose(fptr); } %s = _rbuf; }",
-                visit(instr.filename), visit(instr.target));
+            "{ static char _rbuf[256]; FILE* fptr = fopen(%s, \"r\"); if (fptr == NULL) { printf(\"The file is not opened.\\n\"); } else { fgets(_rbuf, 256, fptr); fclose(fptr); } %s = _rbuf; }",
+            visit(instr.filename), visit(instr.target));
         }
+
 
         public String visitCallStmt(CallStmt instr) {
             return instr.func + "();";

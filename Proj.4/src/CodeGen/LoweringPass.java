@@ -102,7 +102,7 @@ public class LoweringPass {
             }
 
             // writeToFile builtin
-            if (funcName.equals("writeToFile")) {
+            if (funcName.equals("writefile")) {
                 IRExpr filename = lowerExpr(call.params.list.get(0));
                 IRExpr content  = lowerExpr(call.params.list.get(1));
                 emit(new WriteToFile(filename, content, "w"));
@@ -110,13 +110,14 @@ public class LoweringPass {
             }
 
             // readFromFile builtin
-            if (funcName.equals("readFromFile")) {
-                IRExpr filename = lowerExpr(call.params.list.get(0));
-                Var result = new Var(program.getUniqueVarName(), Type.STRING);
-                program.globals.add(result);
-                emit(new ReadFromFile(filename, result));
-                return result;
-            }
+            if (funcName.equals("readfile")) {
+            IRExpr filename = lowerExpr(call.params.list.get(0));
+            ID targetId = (ID) call.params.list.get(1);
+            String name = targetId.uniqueName != null ? targetId.uniqueName : targetId.value;
+            Var target = new Var(name, Type.STRING);
+            emit(new ReadFromFile(filename, target));
+            return new Literal(0, Type.INT);
+             }
 
             // Standard Function Call
             return new Call(funcName, Type.INT);
